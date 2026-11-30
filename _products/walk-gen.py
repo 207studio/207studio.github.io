@@ -29,10 +29,22 @@ def row(app, lang):
     tag = escape(app["tag"][lang])
     description = escape(app["line"][lang])
     say = escape(app["say"][lang], quote=True)
+    title = (
+        f'<div class="row-title">{escape(name)}<span class="chip" data-status="{status}"><i class="dot"></i>{tag}</span></div>'
+        f'<div class="row-desc">{description}</div>'
+    )
+    if app.get("home_install"):
+        install = app["link"]
+        return (
+            f'<div class="row" data-stop data-say="{say}">{tile}<div>{title}'
+            f'<div class="actions row-actions">'
+            f'<a class="btn btn-primary btn-small"{link_attrs(href_for(install, lang))}>{escape(install[lang])}</a>'
+            f'<a class="btn btn-small"{link_attrs(href)}>{escape(app["page"][lang])}</a>'
+            f'</div></div></div>'
+        )
     return (
         f'<a class="row" data-stop data-say="{say}"{link_attrs(href)}>{tile}'
-        f'<div><div class="row-title">{escape(name)}<span class="chip" data-status="{status}"><i class="dot"></i>{tag}</span></div>'
-        f'<div class="row-desc">{description}</div></div><span class="row-go" aria-hidden="true">→</span></a>'
+        f'<div>{title}</div><span class="row-go" aria-hidden="true">→</span></a>'
     )
 
 

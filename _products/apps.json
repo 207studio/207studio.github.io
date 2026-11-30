@@ -65,14 +65,15 @@
     },
     {
       "id": "chalkieboard",
-      "status": "beta",
+      "status": "available",
+      "home_install": true,
       "name": {
         "en": "Chalkieboard",
         "ko": "초키보드"
       },
       "tag": {
-        "en": "Beta (TestFlight) · iPad",
-        "ko": "베타 (TestFlight) · iPad"
+        "en": "On the App Store · iPad",
+        "ko": "App Store · iPad"
       },
       "line": {
         "en": "A lesson board app for teachers on iPad.",
@@ -113,10 +114,9 @@
         ]
       },
       "link": {
-        "href": "https://chalkieboard.207studio.dev/",
-        "href_ko": "https://chalkieboard.207studio.dev/ko/",
-        "en": "Chalkieboard site",
-        "ko": "초키보드 사이트"
+        "href": "https://apps.apple.com/kr/app/id6806718565",
+        "en": "Download on the App Store",
+        "ko": "App Store에서 받기"
       },
       "page": {
         "href": "https://chalkieboard.207studio.dev/",

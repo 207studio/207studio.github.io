@@ -18,6 +18,7 @@
 /* What we make: two groups of rows, each in its own card. */
 .work-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-3) var(--space-7); margin-bottom: var(--space-8); }
 .work-head p { margin: 0; color: var(--muted); }
+.row-actions { margin-top: var(--space-4); }
 .work-end { margin: var(--space-8) 0 0; color: var(--muted); font-size: var(--text-m); }
 
 /* The walk (assets/walk.js). Without script, and on a screen under 440px tall, the rows above are the page. With script the
