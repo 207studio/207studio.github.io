@@ -1,0 +1,66 @@
+{
+  "eyebrow": {
+    "en": "Constellation for Mac and Windows",
+    "ko": "별채 데스크톱"
+  },
+  "title": {
+    "en": "A workspace where a team of AI bots works together.",
+    "ko": "AI 봇들이 한 팀으로 일하는 작업실."
+  },
+  "lead": {
+    "en": "Download the app for Mac or Windows. The button picks the file for the system you are on, and the app updates itself after you install it.",
+    "ko": "Mac과 Windows용 앱을 내려받을 수 있어요. 버튼은 지금 쓰는 운영체제에 맞는 파일을 고르고, 설치한 뒤에는 앱이 스스로 업데이트해요."
+  },
+  "more": {
+    "en": "Other systems",
+    "ko": "다른 운영체제"
+  },
+  "downloads": [
+    {
+      "os": "mac",
+      "name": {
+        "en": "macOS",
+        "ko": "macOS"
+      },
+      "detail": {
+        "en": "Apple silicon, macOS 14 or later. Notarized with Developer ID.",
+        "ko": "Apple 실리콘, macOS 14 이상. Developer ID로 공증했어요."
+      },
+      "button": {
+        "en": "Download for Mac",
+        "ko": "Mac용 다운로드"
+      },
+      "href": "https://github.com/207studio/constellation-releases/releases/latest/download/Constellation-mac-arm64.zip"
+    },
+    {
+      "os": "windows",
+      "name": {
+        "en": "Windows installer",
+        "ko": "Windows 설치 파일"
+      },
+      "detail": {
+        "en": "Windows 10 and 11, x64",
+        "ko": "Windows 10·11 (x64)"
+      },
+      "button": {
+        "en": "Download for Windows",
+        "ko": "Windows용 다운로드"
+      },
+      "href": "https://github.com/207studio/constellation-releases/releases/latest/download/Constellation-windows-x64-setup.exe",
+      "note": {
+        "en": "If Windows shows “Windows protected your PC”, choose More info, then Run anyway.",
+        "ko": "Windows가 ‘Windows의 PC 보호’를 띄우면 ‘추가 정보’를 누른 뒤 ‘실행’을 누르세요."
+      }
+    }
+  ],
+  "releases": {
+    "href": "https://github.com/207studio/constellation-releases/releases",
+    "en": "All versions",
+    "ko": "모든 버전 보기"
+  },
+  "checksums": {
+    "href": "https://github.com/207studio/constellation-releases/releases/latest/download/SHA256SUMS",
+    "en": "SHA256SUMS (file checksums)",
+    "ko": "SHA256SUMS (파일 검증값)"
+  }
+}

@@ -19,6 +19,9 @@ def page(app, lang, body):
     if app['id'] == 'ttoryeot':
         download = '내려받기 ↓' if ko else 'Download ↓'
         actions = f'<div class="actions"><a class="btn btn-primary" href="#ttoryeot">{download}</a></div>'
+    if app['id'] == 'byeolchae':
+        download = '내려받기 ↓' if ko else 'Download ↓'
+        actions = f'<div class="actions"><a class="btn btn-primary" href="#download">{download}</a></div>'
     return f'''<!doctype html>
 <html lang="{lang}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -44,7 +47,7 @@ def page(app, lang, body):
 '''
 
 for app in APPS:
-    if app['id'] not in ('ttoryeot','checkyboard','kiwi','dekiduck'):
+    if app['id'] not in ('ttoryeot','checkyboard','kiwi','dekiduck','byeolchae'):
         continue
     for lang in ('en','ko'):
         if app['id']=='ttoryeot':
@@ -56,6 +59,8 @@ for app in APPS:
                   + '  <!-- compare:start -->\n  <!-- compare:end -->')
             overview='<section class="project-content wrap" id="engine"><div class="card"><h2>'+('엔진' if ko else 'Engine')+'</h2><p>'+escape(app['what'][lang])+'</p><p>'+('대상: ' if ko else 'For: ')+escape(app['for'][lang])+'</p><ul>'+''.join('<li>'+escape(x)+'</li>' for x in app['points'][lang])+'</ul></div></section>\n'
             body=nav+overview+body
+        elif app['id']=='byeolchae':
+            body='  <!-- constellation-download:start -->\n  <!-- constellation-download:end -->'
         else:
             text=escape(app.get('what',app['line'])[lang])
             body=f'<section class="project-content wrap"><div class="card"><h2>{"소개" if lang=="ko" else "About"}</h2><p>{text}</p>'
@@ -72,6 +77,6 @@ for app in APPS:
 # Generate all dependent sections after writing their page scaffolds.
 import subprocess
 import sys
-for script in ("ttoryeot-gen.py", "compare-gen.py", "walk-gen.py"):
+for script in ("ttoryeot-gen.py", "constellation-gen.py", "compare-gen.py", "walk-gen.py"):
     subprocess.run([sys.executable, str(ROOT / "_products" / script)], check=True)
 subprocess.run([sys.executable, str(ROOT / "_products" / "chrome-gen.py")], check=True)

@@ -71,7 +71,7 @@ for app in APPS:
         route = href_for(app["page"], lang)
         if "#" in route:
             continue  # the row links into a home section; it has no page of its own
-        scripts = ["compare.js", "tt-download.js"] if app["id"] == "ttoryeot" else []
+        scripts = {"ttoryeot": ["compare.js", "tt-download.js"], "byeolchae": ["tt-download.js"]}.get(app["id"], [])
         PAGES[route] = {"kind": "project", "scripts": scripts}
 
 
