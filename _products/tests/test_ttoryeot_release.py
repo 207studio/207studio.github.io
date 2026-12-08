@@ -64,13 +64,13 @@ class DesktopReleaseTest(unittest.TestCase):
             self.assertEqual(template_line.replace("{{downloads}}", ""), line)
             for phrase in (mac, windows, "offers an x64 installer at", "v0.3.3"):
                 self.assertIn(phrase, line)
-            for phrase in ("two-page view", "print preview", "PDF with numbered pins", "font replacement"):
+            for phrase in ("two-page view", "print preview", "PDF with numbered pins", "font replacement", "releases/tag/v0.2.11", "HWPX and HML files in place"):
                 self.assertIn(phrase, line)
             self.assertNotIn("portable ZIP", line)
 
     def test_windows_only_features_are_labelled(self):
-        phrases = {"en": ("On Windows, view two consecutive pages side by side", "On Windows, the Font menu of an HWPX file"),
-                   "ko": ("Windows에서는 연속된 두 쪽을 나란히 보고", "Windows에서는 HWPX의 ‘글꼴’ 메뉴로")}
+        phrases = {"en": ("On Windows, view two consecutive pages side by side", "On Windows, the Font menu of an HWPX file", "On Windows (v0.2.11), HWPX and HML files are edited and saved in place", "On macOS, ⌘S saves under a new name"),
+                   "ko": ("Windows에서는 연속된 두 쪽을 나란히 보고", "Windows에서는 HWPX의 ‘글꼴’ 메뉴로", "Windows(v0.2.11)에서는 HWPX와 HML 파일을 그 자리에서 고치고 저장해요", "macOS에서는 ⌘S가 원본 파일을 덮지 않고")}
         for lang, page in PAGES.items():
             html = unescape(page.read_text())
             for phrase in phrases[lang]:

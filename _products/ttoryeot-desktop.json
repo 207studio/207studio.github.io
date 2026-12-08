@@ -30,8 +30,8 @@
       "ko": "Windows에서는 Ctrl, macOS에서는 Command(⌘)를 누른 채 마우스 휠을 돌려 문서를 25~400%로 확대·축소해요."
     },
     {
-      "en": "⌘S or Ctrl+S saves under a new name, never over the original file.",
-      "ko": "⌘S/Ctrl+S는 원본 파일을 덮지 않고 새 이름으로 저장해요."
+      "en": "On macOS, ⌘S saves under a new name, never over the original file.",
+      "ko": "macOS에서는 ⌘S가 원본 파일을 덮지 않고 새 이름으로 저장해요."
     },
     {
       "en": "File > Print (⌘P on Mac, Ctrl+P on Windows) opens the system print dialog. It prints the current document body, including unsaved edits, without comments.",
@@ -48,6 +48,18 @@
     {
       "en": "On Windows, the Font menu of an HWPX file replaces a font across the whole document or applies a new font to the characters you select in a paragraph. Ctrl+Z undoes it and Ctrl+Shift+S saves a copy under another name.",
       "ko": "Windows에서는 HWPX의 ‘글꼴’ 메뉴로 문서 전체의 글꼴을 바꾸거나, 한 문단에서 고른 글자에 새 글꼴을 적용해요. Ctrl+Z로 되돌리고 Ctrl+Shift+S로 다른 이름의 사본을 저장해요."
+    },
+    {
+      "en": "On Windows (v0.2.11), HWPX and HML files are edited and saved in place. Before saving, the app checks whether the file changed on disk, so nothing is overwritten. HML documents are drawn in full, with connector lines, resized shapes and table cell zones.",
+      "ko": "Windows(v0.2.11)에서는 HWPX와 HML 파일을 그 자리에서 고치고 저장해요. 저장 전에 파일이 바깥에서 바뀌었는지 확인해서 덮어쓰지 않아요. HML 문서는 연결선, 크기를 바꾼 도형, 표의 셀 영역까지 그려요."
+    },
+    {
+      "en": "On Windows, change character and paragraph formatting, add or delete table rows and columns (merged tables too), merge or split cells, and resize or move pictures and shapes.",
+      "ko": "Windows에서는 글자 모양·문단 모양을 바꾸고, 표의 줄·칸을 넣거나 지우고(합친 표 포함), 셀을 합치거나 나누고, 그림·도형의 크기와 자리를 바꿔요."
+    },
+    {
+      "en": "On Windows, pages draw faster and use less memory, and the body text of an HWP 5 file can be exported to an editable HWPX copy.",
+      "ko": "Windows에서는 쪽을 더 빠르게, 메모리를 덜 쓰며 그리고, HWP 5 파일의 본문 글을 고칠 수 있는 HWPX 사본으로 내보내요."
     },
     {
       "en": "With the MCP server (v0.3.3), an AI agent such as Claude Code or Codex can open a document in the app, read the comments you leave there, edit the HWPX in place and mark each comment resolved.",
