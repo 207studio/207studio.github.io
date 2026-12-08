@@ -36,7 +36,7 @@ class DesktopReleaseTest(unittest.TestCase):
 
     def test_cli_mcp_versions(self):
         for kind in ("windows-cli", "windows-cli-zip", "linux"):
-            self.assertIn("v0.3.2", ITEMS[kind]["href"])
+            self.assertIn("v0.3.3", ITEMS[kind]["href"])
         for page in PAGES.values():
             html = unescape(page.read_text())
             for kind in ("windows-cli", "windows-cli-zip", "linux"):
@@ -62,15 +62,19 @@ class DesktopReleaseTest(unittest.TestCase):
             line = next(line for line in output.splitlines() if "- [Ttoryeot]" in line)
             template_line = next(line for line in template.splitlines() if "- [Ttoryeot]" in line)
             self.assertEqual(template_line.replace("{{downloads}}", ""), line)
-            for phrase in (mac, windows, "offers an x64 installer at", "v0.3.2"):
+            for phrase in (mac, windows, "offers an x64 installer at", "v0.3.3"):
                 self.assertIn(phrase, line)
-            for phrase in ("portable ZIP", "two-page view", "annotated PDF"):
-                self.assertNotIn(phrase, line)
+            for phrase in ("two-page view", "print preview", "PDF with numbered pins", "font replacement"):
+                self.assertIn(phrase, line)
+            self.assertNotIn("portable ZIP", line)
+
+    def test_windows_only_features_are_labelled(self):
+        phrases = {"en": ("On Windows, view two consecutive pages side by side", "On Windows, the Font menu of an HWPX file"),
+                   "ko": ("Windows에서는 연속된 두 쪽을 나란히 보고", "Windows에서는 HWPX의 ‘글꼴’ 메뉴로")}
         for lang, page in PAGES.items():
-            html = unescape(page.read_text()).lower()
-            excluded = ("two-page view", "annotated pdf") if lang == "en" else ("두 쪽 보기", "주석 pdf")
-            for phrase in excluded:
-                self.assertNotIn(phrase, html)
+            html = unescape(page.read_text())
+            for phrase in phrases[lang]:
+                self.assertIn(phrase, html)
 
 
 if __name__ == "__main__":
