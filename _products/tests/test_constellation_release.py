@@ -6,7 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 DATA = json.loads((ROOT / "_products/constellation-download.json").read_text())
 ITEMS = {item["os"]: item for item in DATA["downloads"]}
-PAGES = {"en": ROOT / "constellation/index.html", "ko": ROOT / "ko/constellation/index.html"}
+PAGES = {"en": ROOT / "constellation-app/index.html", "ko": ROOT / "ko/constellation/index.html"}
 BASE = "https://github.com/207studio/constellation-releases/releases/latest/download"
 
 

@@ -4,6 +4,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = json.loads((ROOT / "_products/constellation-download.json").read_text(encoding="utf-8"))
+PAGE = next(a["page"] for a in json.loads((ROOT / "_products/apps.json").read_text(encoding="utf-8"))["apps"] if a["id"] == "byeolchae")
 START, END = "  <!-- constellation-download:start -->\n", "  <!-- constellation-download:end -->"
 
 
@@ -49,5 +50,5 @@ def write(path, lang):
     print("wrote", path.relative_to(ROOT))
 
 
-write(ROOT / "constellation/index.html", "en")
-write(ROOT / "ko/constellation/index.html", "ko")
+write(ROOT / PAGE["href"].strip("/") / "index.html", "en")
+write(ROOT / PAGE["href_ko"].strip("/") / "index.html", "ko")
