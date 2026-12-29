@@ -1,0 +1,16 @@
+{
+  "protocol_version": "1.0",
+  "organization": {
+    "name": "207 Studio",
+    "domain": "207studio.dev",
+    "logo_uri": "https://207studio.dev/assets/logo.png"
+  },
+  "web": {},
+  "apis": [
+    {
+      "type": "openapi",
+      "url": "https://207studio.dev/ttoryeot/openapi.json",
+      "description": "Ttoryeot Document Engine v1.0 HTTP API (self-hosted HWP 5, HWPX, and HWPML structured extraction, PDF/PNG rendering, format-preserving text replacement, and ActivityPub federation)."
+    }
+  ]
+}

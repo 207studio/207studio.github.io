@@ -1,0 +1,239 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Ttoryeot Document Engine API",
+    "version": "1.0.0",
+    "description": "Air-gapped Linux server for structured extraction, PDF/PNG rendering, and format-preserving text replacement in HWP 5, HWPX, and HWPML documents."
+  },
+  "components": {
+    "requestBodies": {
+      "Document": {
+        "required": true,
+        "content": {
+          "application/octet-stream": {
+            "schema": { "type": "string", "format": "binary" }
+          },
+          "multipart/form-data": {
+            "schema": {
+              "type": "object",
+              "required": ["file"],
+              "properties": {
+                "file": { "type": "string", "format": "binary" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "parameters": {
+      "Password": {
+        "name": "X-Ttoryeot-Password",
+        "in": "header",
+        "description": "ASCII document password.",
+        "schema": { "type": "string" }
+      },
+      "PasswordBase64": {
+        "name": "X-Ttoryeot-Password-Base64",
+        "in": "header",
+        "description": "Standard Base64 of the UTF-8 document password. Takes precedence over X-Ttoryeot-Password.",
+        "schema": { "type": "string", "contentEncoding": "base64" }
+      }
+    }
+  },
+  "paths": {
+    "/healthz": {
+      "get": {
+        "summary": "Liveness, font count, and offline license status",
+        "responses": { "200": { "description": "Healthy" } }
+      }
+    },
+    "/version": {
+      "get": {
+        "summary": "Engine and schema versions",
+        "responses": { "200": { "description": "Version metadata" } }
+      }
+    },
+    "/metrics": {
+      "get": {
+        "summary": "Prometheus text metrics",
+        "responses": { "200": { "description": "Prometheus metrics" } }
+      }
+    },
+    "/.well-known/poppy.json": {
+      "get": {
+        "summary": "Personal Agent Protocol (Poppy v1.0) discovery document when TTORYEOT_PUBLIC_ORIGIN uses https://",
+        "responses": {
+          "200": { "description": "Poppy v1.0 discovery JSON" },
+          "404": { "description": "Poppy discovery not configured" }
+        }
+      }
+    },
+    "/.well-known/webfinger": {
+      "get": {
+        "summary": "RFC 7033 WebFinger discovery for the configured ActivityPub Service actor",
+        "parameters": [
+          { "name": "resource", "in": "query", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "JRD JSON", "content": { "application/jrd+json": {} } },
+          "404": { "description": "ActivityPub federation disabled or resource not found" }
+        }
+      }
+    },
+    "/users/{handle}": {
+      "get": {
+        "summary": "W3C ActivityPub Service actor document with Ed25519 PEM and Multikey assertionMethod",
+        "parameters": [
+          { "name": "handle", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "ActivityPub Service actor", "content": { "application/activity+json": {} } },
+          "404": { "description": "ActivityPub federation disabled or actor not found" }
+        }
+      }
+    },
+    "/inbox": {
+      "post": {
+        "summary": "ActivityPub shared inbox requiring peer allowlist and Ed25519 HTTP Signature (RFC 9421 or draft-cavage)",
+        "responses": {
+          "202": { "description": "Activity accepted" },
+          "401": { "description": "Missing or invalid HTTP signature or body digest" },
+          "403": { "description": "Sender host not in peer allowlist" },
+          "404": { "description": "ActivityPub federation disabled" }
+        }
+      }
+    },
+    "/v1/federation/messages": {
+      "get": {
+        "summary": "List verified incoming ActivityPub messages received in the inbox",
+        "parameters": [
+          { "name": "after", "in": "query", "schema": { "type": "integer", "minimum": 0, "default": 0 } },
+          { "name": "limit", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 200, "default": 50 } },
+          { "name": "status", "in": "query", "schema": { "type": "string", "enum": ["all"] } }
+        ],
+        "responses": {
+          "200": { "description": "Verified ActivityPub messages" },
+          "404": { "description": "ActivityPub federation disabled" }
+        }
+      }
+    },
+    "/v1/federation/messages/ack": {
+      "post": {
+        "summary": "Acknowledge processed ActivityPub inbox message sequence numbers",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["seqs"],
+                "properties": {
+                  "seqs": { "type": "array", "items": { "type": "integer", "minimum": 1 } }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Ack count" },
+          "404": { "description": "ActivityPub federation disabled" }
+        }
+      }
+    },
+    "/v1/info": {
+      "post": {
+        "summary": "Inspect HWP/HWPX metadata, encryption, page count, and font availability",
+        "requestBody": { "$ref": "#/components/requestBodies/Document" },
+        "parameters": [
+          { "$ref": "#/components/parameters/Password" },
+          { "$ref": "#/components/parameters/PasswordBase64" }
+        ],
+        "responses": { "200": { "description": "DocumentReport JSON" } }
+      }
+    },
+    "/v1/extract": {
+      "post": {
+        "summary": "Extract structured RAG JSON (ttoryeot.doc/v1) or merged-cell Markdown",
+        "requestBody": { "$ref": "#/components/requestBodies/Document" },
+        "parameters": [
+          { "$ref": "#/components/parameters/Password" },
+          { "$ref": "#/components/parameters/PasswordBase64" },
+          { "name": "format", "in": "query", "schema": { "type": "string", "enum": ["json", "markdown", "md"], "default": "json" } },
+          { "name": "mode", "in": "query", "schema": { "type": "string", "enum": ["fast", "layout"], "default": "layout" } }
+        ],
+        "responses": { "200": { "description": "Extracted document" } }
+      }
+    },
+    "/v1/render/pdf": {
+      "post": {
+        "summary": "Render HWP/HWPX to PDF",
+        "requestBody": { "$ref": "#/components/requestBodies/Document" },
+        "parameters": [
+          { "$ref": "#/components/parameters/Password" },
+          { "$ref": "#/components/parameters/PasswordBase64" },
+          { "name": "pages", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "PDF bytes", "content": { "application/pdf": {} } } }
+      }
+    },
+    "/v1/render/png": {
+      "post": {
+        "summary": "Render a single page (1-based) to PNG",
+        "requestBody": { "$ref": "#/components/requestBodies/Document" },
+        "parameters": [
+          { "$ref": "#/components/parameters/Password" },
+          { "$ref": "#/components/parameters/PasswordBase64" },
+          { "name": "page", "in": "query", "schema": { "type": "integer", "minimum": 1, "default": 1 } },
+          { "name": "dpi", "in": "query", "schema": { "type": "integer", "minimum": 1, "maximum": 1200, "default": 144 } }
+        ],
+        "responses": { "200": { "description": "PNG image", "content": { "image/png": {} } } }
+      }
+    },
+    "/v1/fill": {
+      "post": {
+        "summary": "Replace text in HWPX, HWPML (.hml), or unencrypted HWP 5 while preserving formatting",
+        "description": "Replacements run in order. Encrypted, distribution-only, and change-tracked documents cannot be edited.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["document_base64", "replacements"],
+                "properties": {
+                  "document_base64": { "type": "string", "contentEncoding": "base64" },
+                  "replacements": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": ["search", "replacement"],
+                      "properties": {
+                        "search": { "type": "string", "minLength": 1 },
+                        "replacement": { "type": "string" },
+                        "occurrence": { "type": ["integer", "null"], "minimum": 1, "description": "One-based match index. Required for ambiguous matches." }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Updated document in the input format. HWPML is returned as UTF-8 XML.",
+            "headers": {
+              "X-Ttoryeot-Applied": { "schema": { "type": "integer", "minimum": 0 } }
+            },
+            "content": {
+              "application/x-hwp": {},
+              "application/xml; charset=utf-8": {},
+              "application/vnd.hancom.hwpx": {}
+            }
+          },
+          "422": { "description": "Document or replacement could not be processed" }
+        }
+      }
+    }
+  }
+}
