@@ -47,7 +47,7 @@
     <h1>Instant Quote &amp; Tax Invoice</h1>
     <p>Select a plan and enter your organization details to print or save a PDF quotation right away. Everything is calculated locally in your browser.</p>
     <div class="actions">
-      <a class="btn btn-small" href="/ttoryeot/#commercial">← Back to Ttoryeot Commercial</a>
+      <a class="btn btn-small" href="/ttoryeot/engine/">← Back to Ttoryeot Document Engine</a>
       <a class="text-link" href="https://github.com/207studio-oss/ttoryeot/blob/main/COMMERCIAL-LICENSE.md" target="_blank" rel="noopener">Full commercial license <span aria-hidden="true">↗</span></a>
     </div>
   </header>
@@ -59,10 +59,8 @@
           <div class="qt-field">
             <label for="qt-plan">Plan</label>
             <select id="qt-plan" name="plan">
-              <option value="starter-year">Starter Annual — KRW 190,000 / yr (excl. VAT, 2 months off)</option>
-              <option value="starter-month">Starter Monthly — KRW 19,000 / mo (excl. VAT)</option>
-              <option value="business-year">Business Annual — KRW 990,000 / yr (excl. VAT, 2 months off)</option>
-              <option value="business-month">Business Monthly — KRW 99,000 / mo (excl. VAT)</option>
+              <option value="starter-year">Starter Annual — KRW 190,000 / yr (excl. VAT, 2 months off, invoice supported)</option>
+              <option value="business-year">Business Annual — KRW 990,000 / yr (excl. VAT, 2 months off, invoice supported)</option>
               <option value="evaluation">Evaluation (30-day free key) — KRW 0</option>
               <option value="enterprise">Enterprise / SI / OEM — Custom</option>
             </select>
@@ -96,7 +94,7 @@
             <textarea id="qt-note" name="note" placeholder="Air-gapped offline bundle, deployment schedule, OEM/SI requirements"></textarea>
           </div>
         </form>
-        <p class="qt-note">Instant domestic KRW card checkout links are being prepared. In the meantime, save a PDF quote or request a tax invoice or 30-day evaluation key below.</p>
+        <p class="qt-note">Monthly plans (KRW 19,000 / 99,000) are card-checkout only (domestic KRW links coming soon). Tax invoices and bank transfers are supported for annual plans (2 months off) and Enterprise/SI/OEM.</p>
       </div>
       <div class="qt-sheet" aria-live="polite">
         <div class="qt-sheet-head">
@@ -157,7 +155,7 @@
         <ul class="qt-terms">
           <li>Delivery: Offline Ed25519 license file (<code>ttoryeot.lic</code>) plus Docker server &amp; SDK instructions by email (zero phone-home, air-gap safe).</li>
           <li>Terms: Unlimited pages/documents, 0% revenue royalty, no financial audit rights.</li>
-          <li>Payment: Electronic tax invoice and bank transfer supported. Business registration copy and bank account details are included in our reply.</li>
+          <li>Payment: Bank transfer and tax invoice supported for annual and Enterprise plans. Business registration copy and bank account details are included in our reply.</li>
         </ul>
         <div class="qt-actions">
           <button type="button" class="btn btn-primary" data-qt-print>Save PDF / Print Quote</button>

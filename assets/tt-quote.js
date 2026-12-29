@@ -7,42 +7,22 @@
     "starter-year": {
       nameKo: "또렷 상용 엔진 Starter (연간 · 2개월 할인)",
       nameEn: "Ttoryeot Commercial Engine Starter (Annual, 2 months off)",
-      specKo: "프로덕션 서버 1대 (8 vCPU 이하) · RAG JSON/Markdown · PDF/PNG · Python/Node SDK · C ABI v1 · AGPL 면제",
-      specEn: "1 production server (up to 8 vCPU), RAG JSON/Markdown, PDF/PNG, Python/Node SDK, C ABI v1, AGPL exemption",
+      specKo: "프로덕션 서버 1대 (8 vCPU 이하) · RAG JSON/Markdown · PDF/PNG · Python/Node SDK · C ABI v1 · AGPL 면제 · 이메일 3영업일 이내 답변",
+      specEn: "1 production server (up to 8 vCPU), RAG JSON/Markdown, PDF/PNG, Python/Node SDK, C ABI v1, AGPL exemption, email reply within 3 business days",
       unitKrw: 190000,
       custom: false,
       unitLabelKo: "식/년",
       unitLabelEn: "yr"
     },
-    "starter-month": {
-      nameKo: "또렷 상용 엔진 Starter (월간)",
-      nameEn: "Ttoryeot Commercial Engine Starter (Monthly)",
-      specKo: "프로덕션 서버 1대 (8 vCPU 이하) · RAG JSON/Markdown · PDF/PNG · Python/Node SDK · C ABI v1 · AGPL 면제",
-      specEn: "1 production server (up to 8 vCPU), RAG JSON/Markdown, PDF/PNG, Python/Node SDK, C ABI v1, AGPL exemption",
-      unitKrw: 19000,
-      custom: false,
-      unitLabelKo: "식/월",
-      unitLabelEn: "mo"
-    },
     "business-year": {
       nameKo: "또렷 상용 엔진 Business (연간 · 2개월 할인)",
       nameEn: "Ttoryeot Commercial Engine Business (Annual, 2 months off)",
-      specKo: "프로덕션 서버 4대 (32 vCPU 이하) · Starter 전 기능 + HWP 5/HWPX/HML 치환 API(/v1/fill) · 우선 지원",
-      specEn: "4 production servers (up to 32 vCPU), Starter + HWP 5/HWPX/HML fill API (/v1/fill), priority support",
+      specKo: "프로덕션 서버 4대 (32 vCPU 이하) · Starter 전 기능 + HWP 5/HWPX/HML 치환 API(/v1/fill) · 익영업일 답변 및 재현 문서 우선 검토",
+      specEn: "4 production servers (up to 32 vCPU), Starter + HWP 5/HWPX/HML fill API (/v1/fill), next-business-day reply & priority repro review",
       unitKrw: 990000,
       custom: false,
       unitLabelKo: "식/년",
       unitLabelEn: "yr"
-    },
-    "business-month": {
-      nameKo: "또렷 상용 엔진 Business (월간)",
-      nameEn: "Ttoryeot Commercial Engine Business (Monthly)",
-      specKo: "프로덕션 서버 4대 (32 vCPU 이하) · Starter 전 기능 + HWP 5/HWPX/HML 치환 API(/v1/fill) · 우선 지원",
-      specEn: "4 production servers (up to 32 vCPU), Starter + HWP 5/HWPX/HML fill API (/v1/fill), priority support",
-      unitKrw: 99000,
-      custom: false,
-      unitLabelKo: "식/월",
-      unitLabelEn: "mo"
     },
     "evaluation": {
       nameKo: "또렷 상용 엔진 Evaluation (30일 무료 평가키)",
