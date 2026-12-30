@@ -3,9 +3,10 @@
 
   python3 _products/tools/check-tokens.py            # run from the repo root
 
-1. The night role block exists twice (the attribute rule and the prefers-color-scheme rule). They must be identical.
+1. Night is the default look, so its roles live in :root. The daylight block overrides every one of them exactly once.
 2. Every pair of colours a page puts words on is measured in both looks (WCAG relative luminance contrast) and must pass.
-3. No page stylesheet writes its own colour: every #hex / rgb() / hsl() outside site-tokens.css is listed (see --colours).
+3. Words on the translucent header and on glass cards are measured over the brightest and darkest scene behind them.
+4. No page stylesheet writes its own colour: every #hex / rgb() / hsl() outside site-tokens.css is listed (see --colours).
 
 Exit code 1 on any failure. No dependencies beyond the standard library.
 """
@@ -196,7 +197,7 @@ PAIRS = [
     ("--on-band", "--band", 7.0), ("--band-soft", "--band", 4.5),
 ]
 SHAPES = [("--ink", "--bg", 3.0), ("--accent-ink", "--bg", 3.0), ("--accent-ink", "--side", 3.0), ("--star", "--bg", 3.0), ("--star", "--side", 3.0), ("--working", "--bg", 3.0)]
-BACKDROPS = [(255, 255, 255, 1.0), (0, 0, 0, 1.0), "--light-text", "--dark", "--paper", "--obsidian"]
+BACKDROPS = [(255, 255, 255, 1.0), (0, 0, 0, 1.0), "--ivory", "--abyss", "--paper", "--obsidian", "--scene-high", "--scene-low"]
 
 
 def glass_pairs(env, look, failures):
@@ -212,7 +213,20 @@ def glass_pairs(env, look, failures):
             worst = min(worst, c)
             if c < 4.5:
                 failures.append(f"{look}: words on {label} over backdrop {bd if isinstance(bd, str) else bd[:3]} are {c:.2f} : 1, need 4.5")
-    print(f"{look}: header glass, words over 6 backdrops (x2 with the selected tint): tightest {worst:.2f} : 1 (needs 4.5)")
+    print(f"{look}: header glass, words over {len(BACKDROPS)} backdrops (x2 with the selected tint): tightest {worst:.2f} : 1 (needs 4.5)")
+
+
+def card_pairs(env, look, failures):
+    worst = 99.0
+    card = parse_color(expand(env, env["--card"]))
+    for scene in ("--scene-high", "--scene-low"):
+        ground = over(card, parse_color(expand(env, env[scene])))
+        for words in ("--ink", "--muted", "--accent-ink"):
+            c = ratio(over(parse_color(expand(env, env[words])), ground), ground)
+            worst = min(worst, c)
+            if c < 4.5:
+                failures.append(f"{look}: {words} on a glass card over {scene} is {c:.2f} : 1, needs 4.5")
+    print(f"{look}: glass cards over the brightest and darkest scene: tightest {worst:.2f} : 1 (needs 4.5)")
 
 
 def main() -> int:
@@ -220,26 +234,20 @@ def main() -> int:
     rules = blocks(css)
     failures = []
 
-    attr = [d for s, d in rules if s == ':root[data-look="night"]']
-    media = [d for s, d in rules if s.startswith("@media (prefers-color-scheme: dark) ::") and ":root:not([data-look])" in s]
-    if len(attr) != 1 or len(media) != 1:
-        failures.append("the night block must exist once as :root[data-look=\"night\"] and once inside @media (prefers-color-scheme: dark)")
-    else:
-        a, m = declarations(attr[0]), declarations(media[0])
-        a.pop("color-scheme", None)
-        if a != m:
-            diff = sorted(set(a.items()) ^ set(m.items()))
-            failures.append("the two night blocks differ: " + "; ".join(f"{k}: {v}" for k, v in diff[:6]))
-        else:
-            print(f"ok: the two night blocks are identical ({len(a)} roles)")
-
     base = {}
-    for s, d in rules:
-        if s == ":root":
-            base.update(declarations(d))
-    looks = {"paper": dict(base), "night": dict(base)}
-    if attr:
-        looks["night"].update(declarations(attr[0]))
+    for selector, body in rules:
+        if selector == ":root":
+            base.update(declarations(body))
+    night = [declarations(body) for selector, body in rules if selector == ":root" and "--bg:" in body]
+    paper = [declarations(body) for selector, body in rules if selector == ':root[data-look="paper"]']
+    if len(night) != 1 or len(paper) != 1:
+        failures.append('the night roles must exist once in :root and the daylight roles once in :root[data-look="paper"]')
+        paper = paper or [{}]
+    elif set(night[0]) != set(paper[0]):
+        failures.append("the two looks name different roles: " + ", ".join(sorted(set(night[0]) ^ set(paper[0]))))
+    else:
+        print(f"ok: both looks define the same {len(night[0])} roles")
+    looks = {"night": dict(base), "paper": {**base, **paper[0]}}
 
     for look, env in looks.items():
         results = []
@@ -259,6 +267,7 @@ def main() -> int:
             if c < need:
                 failures.append(f"{look}: {fg_name} against {bg_name} is {c:.2f} : 1, needs {need}")
         glass_pairs(env, look, failures)
+        card_pairs(env, look, failures)
         worst = min(results, key=lambda r: r[2] / r[3])
         print(f"{look}: {len(results)} text pairs measured; tightest {worst[0]} on {worst[1]} = {worst[2]:.2f} : 1 (needs {worst[3]})")
 

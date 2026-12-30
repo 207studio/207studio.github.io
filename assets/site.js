@@ -2,7 +2,7 @@
   var menu = document.querySelector("[data-menu]");
   function each(selector, run) { [].forEach.call(document.querySelectorAll(selector), run); }
   function sync() {
-    var pref = window.__look ? window.__look.get() : "system";
+    var pref = window.__look ? window.__look.get() : "night";
     each("[data-look-set]", function (b) {
       b.setAttribute("aria-pressed", String(b.getAttribute("data-look-set") === pref));
     });

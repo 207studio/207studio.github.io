@@ -3,7 +3,7 @@ from html import escape
 
 from parts import BRAND, ROOT
 
-ASSET_V = "20261230-6"
+ASSET_V = "20261230-7"
 CATALOG = json.loads((ROOT / "_products/apps.json").read_text(encoding="utf-8"))
 APPS = CATALOG["apps"]
 CLASSROOM = CATALOG["classroom"]
@@ -60,10 +60,10 @@ S = {
         other_lang="ko",
         other_href="/ko/",
         look="Theme",
-        look_toggle="Switch between light and dark",
+        look_toggle="Switch between cosmic night and desert day",
         system="System",
-        light="Light",
-        night="Dark",
+        light="Desert day",
+        night="Cosmic night",
         studio="Studio",
         legal="Legal",
         privacy="Privacy Policy",
@@ -88,10 +88,10 @@ S = {
         other_lang="en",
         other_href="/",
         look="화면",
-        look_toggle="밝은 화면과 어두운 화면 바꾸기",
+        look_toggle="우주의 밤과 사막의 낮 바꾸기",
         system="시스템",
-        light="밝게",
-        night="어둡게",
+        light="사막의 낮",
+        night="우주의 밤",
         studio="스튜디오",
         legal="법적 고지",
         privacy="개인정보 처리방침",
@@ -130,11 +130,10 @@ for app in APPS:
 def head(kind, route):
     if PAGES[route]["kind"] != kind:
         raise ValueError(f"{route}: unexpected page kind {kind}")
-    return f'''<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+    return f'''<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#05060b">
 <link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<script src="/assets/look.js"></script>
+<script src="/assets/look.js?v={ASSET_V}"></script>
 <link rel="stylesheet" href="/assets/fonts/pretendard.css">
 <link rel="stylesheet" href="/assets/site-tokens.css?v={ASSET_V}">
 <link rel="stylesheet" href="/assets/site.css?v={ASSET_V}">
@@ -162,7 +161,7 @@ def legal_links(strings):
 
 
 def look_control(strings):
-    options = (("system", "system"), ("paper", "light"), ("night", "night"))
+    options = (("night", "night"), ("paper", "light"), ("system", "system"))
     buttons = "".join(
         f'<button type="button" data-look-set="{value}" aria-pressed="false">{strings[label]}</button>'
         for value, label in options
@@ -209,6 +208,10 @@ def foot(lang, route, kind):
         f'<script src="/assets/{name}?v={ASSET_V}" defer></script>'
         for name in ("site.js", *PAGES[route]["scripts"])
     )
+    stage = "read" if route.endswith("/quote/") else kind
+    scripts += f'\n<script src="/assets/cosmos.js?v={ASSET_V}" data-stage="{stage}" defer></script>'
+    if kind != "read":
+        scripts += f'\n<script src="/assets/cinema.js?v={ASSET_V}" defer></script>'
     engine = "".join(f'<a href="{href}">{label}</a>' for href, label in s["engine_links"])
     return f'''<footer class="foot"><div class="wrap">
 <div class="foot-brand"><a class="foot-home" href="{home}"><span class="brand-mark">{BRAND}</span>207 Studio</a><p>{s['tagline']}</p><a class="foot-mail" href="mailto:support@207studio.dev">support@207studio.dev</a></div>
