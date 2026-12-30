@@ -4,6 +4,8 @@ from html import escape
 sys.dont_write_bytecode = True
 from chrome import APPS, CLASSROOM, OSS, ROOT, href_for, link_attrs
 
+PAIRY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="4.5" width="13.5" height="10" rx="2"/><path d="M6.5 18h5.5"/><rect x="15.5" y="9" width="6" height="10.5" rx="1.5"/></svg>'
+
 
 def replace_block(text, name, html):
     start, end = f"<!-- {name}:start -->", f"<!-- {name}:end -->"
@@ -17,9 +19,11 @@ def replace_block(text, name, html):
 
 
 def tile_html(app, lang):
+    if app["id"] == "pairy":
+        return f'<span class="tile" aria-hidden="true">{PAIRY_SVG}</span>'
     icon = app.get("icon")
     if icon:
-        size = 64 if app.get("featured") else 56
+        size = 62 if app.get("featured") else 54
         return f'<span class="tile"><img src="{escape(icon)}" alt="" width="{size}" height="{size}" loading="lazy" decoding="async"></span>'
     mono = app.get("monogram", {}).get(lang) or app["name"][lang][0]
     return f'<span class="tile" aria-hidden="true">{escape(mono)}</span>'
@@ -125,10 +129,9 @@ def render_oss(lang):
         if lang == "ko"
         else 'Ttoryeot’s core HWP/HWPX parser, renderer, CLI, and MCP server are also open source under AGPL-3.0.'
     )
-    note_cta = '207studio-oss/ttoryeot ↗'
     note = (
         f'<div class="oss-note"><p>{note_text}</p>'
-        f'<a class="text-link" href="https://github.com/207studio-oss/ttoryeot" target="_blank" rel="noopener">{note_cta}</a></div>'
+        f'<a class="text-link" href="https://github.com/207studio-oss/ttoryeot" target="_blank" rel="noopener">207studio-oss/ttoryeot ↗</a></div>'
     )
     return f'<div class="oss-list">{"".join(rows)}</div>\n{note}'
 

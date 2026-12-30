@@ -3,30 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>207 Studio — Apps, Classroom Games &amp; Open-Source Systems</title>
-<meta name="description" content="207 Studio is an independent software studio in South Korea building native apps, elementary classroom web games, and open-source developer tools.">
+<title>207 Studio — Deterministic Software, Document Engines &amp; Systems Lab</title>
+<meta name="description" content="207 Studio is an independent software and systems lab in South Korea building Ttoryeot HWP document engines, Constellation, classroom web games, and zero-fallback open-source tools.">
 <link rel="canonical" href="https://207studio.dev/">
 <link rel="alternate" hreflang="en" href="https://207studio.dev/">
 <link rel="alternate" hreflang="ko" href="https://207studio.dev/ko/">
 <link rel="alternate" hreflang="x-default" href="https://207studio.dev/">
 <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
 <meta property="og:type" content="website">
-<meta property="og:title" content="207 Studio — Apps, Classroom Games &amp; Open-Source Systems">
-<meta property="og:description" content="Independent software studio in South Korea building native apps, classroom web games, and open-source systems tools.">
+<meta property="og:title" content="207 Studio — Deterministic Software, Document Engines &amp; Systems Lab">
+<meta property="og:description" content="Independent software and systems lab in South Korea building document engines, local-first multi-agent workspaces, classroom web games, and zero-fallback open-source compilers.">
 <meta property="og:url" content="https://207studio.dev/">
 <meta property="og:image" content="https://207studio.dev/assets/og-home-207studio.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:site_name" content="207 Studio">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="207 Studio — Apps, Classroom Games &amp; Open-Source Systems">
-<meta name="twitter:description" content="Independent software studio in South Korea building native apps, classroom web games, and open-source systems tools.">
+<meta name="twitter:title" content="207 Studio — Deterministic Software, Document Engines &amp; Systems Lab">
+<meta name="twitter:description" content="Independent software and systems lab in South Korea building document engines, local-first multi-agent workspaces, classroom web games, and zero-fallback open-source compilers.">
 <meta name="twitter:image" content="https://207studio.dev/assets/og-home-207studio.png">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script src="/assets/project-redirects.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://207studio.dev/#org","name":"207 Studio","url":"https://207studio.dev","description":"Independent software studio in South Korea making native apps, classroom web games, and open-source systems tools.","email":"support@207studio.dev","contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"support@207studio.dev","availableLanguage":["en","ko","ja"]},"address":{"@type":"PostalAddress","addressCountry":"KR"},"logo":"https://207studio.dev/assets/logo.png","sameAs":["https://github.com/207studio","https://github.com/207studio-oss","https://dev.to/207studio"]},{"@type":"WebSite","@id":"https://207studio.dev/#website","name":"207 Studio","url":"https://207studio.dev/","publisher":{"@id":"https://207studio.dev/#org"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://207studio.dev/#org","name":"207 Studio","url":"https://207studio.dev","description":"Independent software and systems lab in South Korea building document engines, native apps, classroom web games, and open-source compilers.","email":"support@207studio.dev","contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"support@207studio.dev","availableLanguage":["en","ko","ja"]},"address":{"@type":"PostalAddress","addressCountry":"KR"},"logo":"https://207studio.dev/assets/logo.png","sameAs":["https://github.com/207studio","https://github.com/207studio-oss","https://dev.to/207studio"]},{"@type":"WebSite","@id":"https://207studio.dev/#website","name":"207 Studio","url":"https://207studio.dev/","publisher":{"@id":"https://207studio.dev/#org"}}]}</script>
 <!-- chrome:head:start -->
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
@@ -35,9 +35,9 @@
 <link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/assets/look.js"></script>
 <link rel="stylesheet" href="/assets/fonts/pretendard.css">
-<link rel="stylesheet" href="/assets/site-tokens.css">
-<link rel="stylesheet" href="/assets/site.css">
-<link rel="stylesheet" href="/assets/site-home.css">
+<link rel="stylesheet" href="/assets/site-tokens.css?v=20261230-2">
+<link rel="stylesheet" href="/assets/site.css?v=20261230-2">
+<link rel="stylesheet" href="/assets/site-home.css?v=20261230-2">
 <!-- chrome:head:end -->
 </head>
 <body class="home">
@@ -45,47 +45,283 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="head" data-head><div class="head-in">
 <a class="pill brand" href="/" aria-label="207 Studio"><span class="brand-star"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1c.4 5.6 2.6 8 11 11-8.4 3-10.6 5.4-11 11-.4-5.6-2.6-8-11-11 8.4-3 10.6-5.4 11-11z"/></svg></span><span class="brand-word">207 Studio</span></a>
-<nav class="pill head-nav" aria-label="Main navigation"><a href="/#work">Apps</a><a href="/#classroom">Classroom</a><a href="/#open-source">Open Source</a><a href="/blog/">Writing</a><a href="/about/">About</a></nav>
+<nav class="pill head-nav" aria-label="Main navigation"><a href="/#onboarding">Start</a><a href="/#work">Apps</a><a href="/#classroom">Classroom</a><a href="/#open-source">Open Source</a><a href="/about/">About</a></nav>
 <span class="head-gap"></span>
 <a class="pill" href="/ko/" lang="ko" hreflang="ko">한국어</a>
 <details class="menu" data-menu><summary class="round" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14M5 12h14M5 16h14"/></svg></summary>
 <div class="menu-pop">
-<div class="menu-nav-only"><a href="/#work">Apps</a><a href="/#classroom">Classroom</a><a href="/#open-source">Open Source</a><a href="/blog/">Writing</a><a href="/about/">About</a></div>
+<div class="menu-nav-only"><a href="/#onboarding">Start</a><a href="/#work">Apps</a><a href="/#classroom">Classroom</a><a href="/#open-source">Open Source</a><a href="/about/">About</a></div>
 <p class="menu-label js-only">Theme</p>
 <div class="seg js-only" role="group" aria-label="Theme"><button type="button" data-look-set="system" aria-pressed="false">System</button><button type="button" data-look-set="paper" aria-pressed="false">Light</button><button type="button" data-look-set="night" aria-pressed="false">Dark</button></div>
 <p class="menu-label">Studio</p>
+<a href="/blog/">Writing</a>
 <a href="https://github.com/207studio" target="_blank" rel="noopener">GitHub</a><a href="mailto:support@207studio.dev">Support</a><a href="/llms.txt">llms.txt</a>
 <p class="menu-label">Legal</p>
 <a href="/legal/privacy/">Privacy Policy</a><a href="/legal/terms/">Terms of Use</a><a href="/legal/refunds/">Refund Policy</a>
 </div></details></div></header>
 <!-- chrome:top:end -->
 <main id="main">
-  <section class="home-hero" id="top">
+  <section class="lab-hero" id="top">
     <div class="wrap">
-      <p class="hero-kicker"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1c.4 5.6 2.6 8 11 11-8.4 3-10.6 5.4-11 11-.4-5.6-2.6-8-11-11 8.4-3 10.6-5.4 11-11z"/></svg>Independent Software Studio · South Korea</p>
-      <h1>Small studio.<br>Sharp software.</h1>
-      <p class="hero-sub">207 Studio builds native desktop and iPad apps, zero-install classroom web games, and deterministic open-source systems tools.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#work">Explore apps ↓</a>
-        <a class="btn" href="/ttoryeot/engine/">Ttoryeot Engine →</a>
-        <a class="hero-link" href="https://github.com/207studio-oss" target="_blank" rel="noopener">GitHub OSS ↗</a>
+      <div class="hero-split">
+        <div>
+          <p class="hero-kicker"><i class="live-dot" aria-hidden="true"></i>207 Studio · Independent Systems &amp; Product Lab</p>
+          <h1>Deterministic software,<br>built from first principles.</h1>
+          <p class="hero-sub">We build air-gapped HWP/HWPX document engines, local-first multi-agent workspaces, zero-install classroom web games, and SMT-verified systems compilers from South Korea.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#onboarding">Start in 30 seconds ↓</a>
+            <a class="btn" href="/ttoryeot/engine/">Ttoryeot Engine →</a>
+            <a class="hero-link" href="https://github.com/207studio-oss" target="_blank" rel="noopener">GitHub OSS ↗</a>
+          </div>
+        </div>
+
+        <div class="lab-console" data-tabs>
+          <div class="console-bar">
+            <div class="console-tabs" role="tablist" aria-label="Quickstart examples">
+              <button type="button" role="tab" id="tab-c-docker" aria-controls="panel-c-docker" aria-selected="true" tabindex="0">Docker B2B</button>
+              <button type="button" role="tab" id="tab-c-mcp" aria-controls="panel-c-mcp" aria-selected="false" tabindex="-1">AI Agent MCP</button>
+              <button type="button" role="tab" id="tab-c-oss" aria-controls="panel-c-oss" aria-selected="false" tabindex="-1">Aether · WORD</button>
+            </div>
+            <span class="console-status"><i aria-hidden="true"></i>Air-gap ready</span>
+          </div>
+
+          <div class="console-panel" role="tabpanel" id="panel-c-docker" aria-labelledby="tab-c-docker">
+            <div class="console-meta">
+              <span class="console-caption">Ttoryeot Document Engine v1.0 · Linux Docker</span>
+              <button type="button" class="copy-btn" data-copy-target="cmd-docker">Copy</button>
+            </div>
+            <pre class="console-code" id="cmd-docker">docker run --rm --network none -p 127.0.0.1:8080:8080 \
+  -e TTORYEOT_EVAL_UNLICENSED=true \
+  ttoryeot/engine:1.0 serve
+
+curl -s --data-binary @notice.hwp \
+  "http://localhost:8080/v1/extract?format=markdown&amp;mode=layout"</pre>
+            <pre class="console-out"><b>200 OK</b> · format=hwp5 · merged_tables=preserved · outbound_bytes=0
+layout_delta_vs_hancom_12_30 = 0.33pt</pre>
+            <div class="console-foot">
+              <a href="/ttoryeot/engine/">Engine docs &amp; OpenAPI 3.1 →</a>
+              <a href="/ttoryeot/quote/">1-min PDF quote →</a>
+            </div>
+          </div>
+
+          <div class="console-panel" role="tabpanel" id="panel-c-mcp" aria-labelledby="tab-c-mcp" hidden>
+            <div class="console-meta">
+              <span class="console-caption">Ttoryeot CLI &amp; MCP Server · AGPL-3.0</span>
+              <button type="button" class="copy-btn" data-copy-target="cmd-mcp">Copy</button>
+            </div>
+            <pre class="console-code" id="cmd-mcp">ttoryeot mcp
+# Open HWP/HWPX in desktop viewer, read human pins,
+# apply format-preserving HWPX edits, mark resolved.</pre>
+            <pre class="console-out"><b>ready</b> · tools=[open, read_comments, edit_hwpx, resolve]
+images(80) = 7ms · 20x_large_open_peak = 125MB</pre>
+            <div class="console-foot">
+              <a href="/ttoryeot/#ttoryeot">Free Mac &amp; Windows app →</a>
+              <a href="https://github.com/207studio-oss/ttoryeot/tree/main/skills/hangul-documents" target="_blank" rel="noopener">Agent skill ↗</a>
+            </div>
+          </div>
+
+          <div class="console-panel" role="tabpanel" id="panel-c-oss" aria-labelledby="tab-c-oss" hidden>
+            <div class="console-meta">
+              <span class="console-caption">207studio-oss · Zero-fallback systems stack</span>
+              <button type="button" class="copy-btn" data-copy-target="cmd-oss">Copy</button>
+            </div>
+            <pre class="console-code" id="cmd-oss">hstn cargo test --workspace
+wordc --version   # wordc 3.6.0 (WORD v3.6.0)</pre>
+            <pre class="console-out"><b>aether</b>   202 Turn-0 tok · 0.79ms Linux cold start · 3.3MB RSS
+<b>houston</b>  zero-fallback Rust driver · Warp Remote CAS
+<b>wordc</b>    27 zero-dep crates · QF_LIA solver · native &amp; WASM</pre>
+            <div class="console-foot">
+              <a href="#open-source">All 5 open-source systems ↓</a>
+              <a href="https://207studio-oss.github.io/aether/" target="_blank" rel="noopener">Aether Live Explorer ↗</a>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="index-strip" aria-label="Catalog index">
-        <a class="index-cell" href="#work">
-          <span class="index-num">01</span>
-          <span class="index-title"><span>Apps</span><span class="index-count">6 products</span></span>
-          <span class="index-desc">Ttoryeot, Constellation, Chalkieboard, Pairy, CheckyBoard, StoneWars</span>
-        </a>
-        <a class="index-cell" href="#classroom">
-          <span class="index-num">02</span>
-          <span class="index-title"><span>Classroom</span><span class="index-count">6 web games</span></span>
-          <span class="index-desc">Browser lesson games for elementary science, Korean, and AI literacy</span>
-        </a>
-        <a class="index-cell" href="#open-source">
-          <span class="index-num">03</span>
-          <span class="index-title"><span>Open Source</span><span class="index-count">5 systems</span></span>
-          <span class="index-desc">Aether, Houston, VEIN, WORD, and Starfall built for agents and builds</span>
-        </a>
+
+      <div class="telemetry" aria-label="Measured engineering benchmarks">
+        <div class="metric-cell">
+          <span class="metric-val">0.33 pt</span>
+          <span class="metric-lbl">Max layout delta vs Hancom 한글 12.30</span>
+          <span class="metric-src">Ttoryeot</span>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-val">0.79 ms</span>
+          <span class="metric-lbl">Linux cold start · 202 Turn-0 tokens</span>
+          <span class="metric-src">Aether</span>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-val">0 B</span>
+          <span class="metric-lbl">Outbound network calls in air-gap mode</span>
+          <span class="metric-src">Ttoryeot Engine</span>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-val">27 crates</span>
+          <span class="metric-lbl">Zero-dep SMT compiler emitting native &amp; WASM</span>
+          <span class="metric-src">WORD v3.6.0</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="onboard-sec" id="onboarding" aria-labelledby="onboard-title">
+    <div class="wrap" data-tabs>
+      <div class="sec-head">
+        <div>
+          <span class="sec-index">00 / ONBOARDING</span>
+          <h2 id="onboard-title">Start on your track in 30 seconds.</h2>
+        </div>
+        <p class="sec-desc">Pick what you came to run — desktop apps, enterprise HWP pipelines, classroom lessons, or open-source systems.</p>
+      </div>
+
+      <div class="track-tabs" role="tablist" aria-label="Onboarding tracks">
+        <button type="button" class="track-tab" role="tab" id="tab-t-doc" aria-controls="panel-t-doc" aria-selected="true" tabindex="0">
+          <span class="track-num">TRACK 01</span>
+          <span class="track-name">Documents &amp; B2B</span>
+          <span class="track-hint">Ttoryeot Desktop · CLI/MCP · Docker</span>
+        </button>
+        <button type="button" class="track-tab" role="tab" id="tab-t-ai" aria-controls="panel-t-ai" aria-selected="false" tabindex="-1">
+          <span class="track-num">TRACK 02</span>
+          <span class="track-name">AI Workspace</span>
+          <span class="track-hint">Constellation · macOS &amp; Windows</span>
+        </button>
+        <button type="button" class="track-tab" role="tab" id="tab-t-class" aria-controls="panel-t-class" aria-selected="false" tabindex="-1">
+          <span class="track-num">TRACK 03</span>
+          <span class="track-name">Classroom</span>
+          <span class="track-hint">Chalkieboard iPad · 6 Web Games</span>
+        </button>
+        <button type="button" class="track-tab" role="tab" id="tab-t-oss" aria-controls="panel-t-oss" aria-selected="false" tabindex="-1">
+          <span class="track-num">TRACK 04</span>
+          <span class="track-name">Open Source</span>
+          <span class="track-hint">Aether · Houston · VEIN · WORD</span>
+        </button>
+      </div>
+
+      <div class="onboard-panel" role="tabpanel" id="panel-t-doc" aria-labelledby="tab-t-doc">
+        <div class="onboard-steps">
+          <div class="step-box">
+            <span class="step-k">STEP 01 · PERSONAL</span>
+            <h3>Open HWP &amp; edit HWPX free</h3>
+            <p>Install the native desktop app for macOS or Windows — no Hancom Office license needed.</p>
+            <div class="step-actions">
+              <a class="btn btn-primary btn-small" data-os-dl data-href-mac="https://github.com/207studio-oss/ttoryeot-desktop/releases/download/v0.2.5/ttoryeot-desktop-0.2.5-macos-universal.dmg" data-label-mac="Download for Mac ↓" data-href-windows="https://github.com/207studio-oss/ttoryeot-desktop/releases/latest" data-label-windows="Download for Windows ↓" href="/ttoryeot/#ttoryeot">Download Ttoryeot ↓</a>
+              <a class="btn btn-small" href="/ttoryeot/">Details →</a>
+            </div>
+          </div>
+          <div class="step-box">
+            <span class="step-k">STEP 02 · SERVER / RAG</span>
+            <h3>Evaluate air-gapped Docker API</h3>
+            <p>Run HWP 5, HWPX, and HML extraction, PDF/PNG rendering, and text fill locally on Linux.</p>
+            <pre class="step-cmd">curl -s http://127.0.0.1:8080/healthz</pre>
+            <div class="step-actions">
+              <a class="btn btn-small" href="/ttoryeot/engine/">Commercial Engine →</a>
+              <a class="btn btn-small" href="/ttoryeot/openapi.json" target="_blank" rel="noopener">OpenAPI ↗</a>
+            </div>
+          </div>
+          <div class="step-box">
+            <span class="step-k">STEP 03 · PROCUREMENT</span>
+            <h3>1-minute PDF quote &amp; trial key</h3>
+            <p>Generate an instant quotation in your browser and request a 30-day evaluation or annual invoice.</p>
+            <div class="step-actions">
+              <a class="btn btn-primary btn-small" href="/ttoryeot/quote/">Open Quote Builder →</a>
+              <a class="btn btn-small" href="/ttoryeot/#compare">Compare vs 한글</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="onboard-panel" role="tabpanel" id="panel-t-ai" aria-labelledby="tab-t-ai" hidden>
+        <div class="onboard-steps">
+          <div class="step-box">
+            <span class="step-k">STEP 01 · INSTALL</span>
+            <h3>Get Constellation desktop</h3>
+            <p>Signed for Apple Silicon macOS 14+ and Windows 10/11 x64 with built-in auto-updates.</p>
+            <div class="step-actions">
+              <a class="btn btn-primary btn-small" data-os-dl data-href-mac="https://github.com/207studio/constellation-releases/releases/latest/download/Constellation-mac-arm64.zip" data-label-mac="Download for Mac ↓" data-href-windows="https://github.com/207studio/constellation-releases/releases/latest/download/Constellation-windows-x64-setup.exe" data-label-windows="Download for Windows ↓" href="/constellation-app/">Download Constellation ↓</a>
+            </div>
+          </div>
+          <div class="step-box">
+            <span class="step-k">STEP 02 · LOCAL-FIRST</span>
+            <h3>Coordinate your AI bot team</h3>
+            <p>Runs directly on your machine with no 207 Studio relay server handling your files or OAuth tokens.</p>
+            <div class="step-actions">
+              <a class="btn btn-small" href="/constellation-app/">Onboarding &amp; checksums →</a>
+            </div>
+          </div>
+          <div class="step-box">
+            <span class="step-k">STEP 03 · PRIVACY</span>
+            <h3>Verify Google Limited Use</h3>
+            <p>Optional Gmail, Calendar, and Drive tokens remain encrypted locally on your device.</p>
+            <div class="step-actions">
+              <a class="btn btn-small" href="/legal/privacy/#constellation">Privacy Section 7 →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="onboard-panel" role="tabpanel" id="panel-t-class" aria-labelledby="tab-t-class" hidden>
+        <div class="onboard-steps">
+          <div class="step-box">
+            <span class="step-k">STEP 01 · TEACHER IPAD</span>
+            <h3>Teach with Chalkieboard</h3>
+            <p>All-in-one lesson board on the Korean App Store: handwriting, PPTX/HWP files, and AirPlay.</p>
+            <div class="step-actions">
+              <a class="btn btn-primary btn-small" href="https://apps.apple.com/kr/app/id6806718565" target="_blank" rel="noopener">App Store ↗</a>
+              <a class="btn btn-small" href="https://chalkieboard.207studio.dev/" target="_blank" rel="noopener">Website ↗</a>
+            </div>
+          </div>
+          <div class="step-box">
+            <span class="step-k">STEP 02 · ZERO INSTALL</span>
+            <h3>Open games in any browser</h3>
+            <p>No student accounts, no installs, no ads. Share the lesson URL and play immediately in class.</p>
+            <div class="step-actions">
+              <a class="btn btn-small" href="#classroom">Browse all 6 games ↓</a>
+            </div>
+          </div>
+          <div class="step-box">
+            <span class="step-k">STEP 03 · DIRECT LAUNCH</span>
+            <h3>Jump straight into a lesson</h3>
+            <div class="quick-pills">
+              <a href="https://207studio.dev/gas-island-play/" target="_blank" rel="noopener">Gas Island ↗</a>
+              <a href="https://207studio.dev/eco-rescue/" target="_blank" rel="noopener">Eco Rescue ↗</a>
+              <a href="https://207studio.dev/polar-bear-guard/" target="_blank" rel="noopener">Polar Bear ↗</a>
+              <a href="https://207studio.dev/orbit-gate-academy/" target="_blank" rel="noopener">Orbit Gate ↗</a>
+              <a href="https://207studio.dev/ongi-postbox/" target="_blank" rel="noopener">Ongi Postbox ↗</a>
+              <a href="https://207studio.dev/toto-class/" target="_blank" rel="noopener">Toto ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="onboard-panel" role="tabpanel" id="panel-t-oss" aria-labelledby="tab-t-oss" hidden>
+        <div class="onboard-steps">
+          <div class="step-box">
+            <span class="step-k">STEP 01 · AGENT HARNESS</span>
+            <h3>Inspect Aether benchmarks</h3>
+            <p>202 Turn-0 tokens, 0.79 ms Linux cold start, and 3.3–3.8 MB idle RSS in Blood.</p>
+            <div class="step-actions">
+              <a class="btn btn-primary btn-small" href="https://207studio-oss.github.io/aether/" target="_blank" rel="noopener">Live Explorer ↗</a>
+              <a class="btn btn-small" href="https://github.com/207studio-oss/aether" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+          </div>
+          <div class="step-box">
+            <span class="step-k">STEP 02 · BUILD &amp; CACHE</span>
+            <h3>Zero-fallback Rust &amp; Blood</h3>
+            <p>Use Houston (`hstn`) for Cargo swarms and VEIN for content-addressed Blood builds with Warp CAS.</p>
+            <div class="step-actions">
+              <a class="btn btn-small" href="https://github.com/207studio-oss/houston" target="_blank" rel="noopener">Houston ↗</a>
+              <a class="btn btn-small" href="https://github.com/207studio-oss/vein" target="_blank" rel="noopener">VEIN ↗</a>
+            </div>
+          </div>
+          <div class="step-box">
+            <span class="step-k">STEP 03 · LANGUAGE &amp; RUNTIME</span>
+            <h3>Explore WORD &amp; Starfall</h3>
+            <p>SMT-verified direct-native compiler (WORD v3.6.0) and local desktop perception runtime (Starfall).</p>
+            <div class="step-actions">
+              <a class="btn btn-small" href="https://github.com/207studio-oss/word" target="_blank" rel="noopener">WORD ↗</a>
+              <a class="btn btn-small" href="https://207studio.dev/starfall/" target="_blank" rel="noopener">Starfall ↗</a>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -100,8 +336,8 @@
         <p class="sec-desc">Six focused products for documents, AI collaboration, classroom teaching, and play — built natively for macOS, iPad, Windows, and iPhone.</p>
       </div>
       <!-- apps:start -->
-<div class="app-featured"><article class="app-card app-card-featured"><div class="app-card-top"><div class="app-card-head"><span class="tile"><img src="/assets/apps/ttoryeot/icon-216.webp" alt="" width="64" height="64" loading="lazy" decoding="async"></span><div><h3>Ttoryeot</h3><p class="app-sub">HWP · HWPX · HML Document Engine</p></div></div><span class="chip" data-status="available"><i class="dot"></i>Free · macOS, Windows</span></div><p class="app-line">Open HWP files and edit HWPX as you see it, without 한글 installed.</p><ul class="app-specs"><li>Desktop App</li><li>CLI · MCP</li><li>Commercial Docker Engine</li></ul><div class="app-foot"><a class="btn btn-primary btn-small" href="/ttoryeot/">Desktop &amp; CLI →</a><a class="btn btn-small" href="/ttoryeot/engine/">Commercial Engine →</a></div></article><article class="app-card app-card-featured"><div class="app-card-top"><div class="app-card-head"><span class="tile"><img src="/assets/apps/byeolchae/icon-216.webp" alt="" width="64" height="64" loading="lazy" decoding="async"></span><div><h3>Constellation</h3><p class="app-sub">Local-first Multi-Agent Workspace</p></div></div><span class="chip" data-status="available"><i class="dot"></i>macOS · Windows</span></div><p class="app-line">Our own workspace where a team of AI bots works together, on Mac and Windows.</p><ul class="app-specs"><li>Apple Silicon macOS</li><li>Windows x64</li><li>Auto-Updating</li></ul><div class="app-foot"><a class="app-link" href="/constellation-app/">Download &amp; details →</a></div></article></div>
-<div class="app-grid"><article class="app-card"><div class="app-card-top"><div class="app-card-head"><span class="tile"><img src="/assets/apps/chalkieboard/icon-168.webp" alt="" width="56" height="56" loading="lazy" decoding="async"></span><div><h3>Chalkieboard</h3><p class="app-sub">Elementary Lesson Board</p></div></div><span class="chip" data-status="available"><i class="dot"></i>App Store · iPad</span></div><p class="app-line">An all-in-one lesson board app for elementary teachers on iPad — handwriting, PPTX/HWP files, and AirPlay.</p><div class="app-foot"><a class="btn btn-primary btn-small" href="https://apps.apple.com/kr/app/id6806718565" target="_blank" rel="noopener">App Store ↗</a><a class="app-link" href="https://chalkieboard.207studio.dev/" target="_blank" rel="noopener">Website ↗</a></div></article><article class="app-card"><div class="app-card-top"><div class="app-card-head"><span class="tile"><img src="/assets/apps/pairy/icon-168.webp" alt="" width="56" height="56" loading="lazy" decoding="async"></span><div><h3>Pairy</h3><p class="app-sub">Mac-to-iPad Remote Desktop</p></div></div><span class="chip" data-status="available"><i class="dot"></i>App Store · Mac</span></div><p class="app-line">A live Mac screen on your iPad up to 120 Hz, with touch, keyboard, clipboard, and iPhone remote control.</p><div class="app-foot"><a class="app-link" href="/pairy/">Download &amp; setup →</a><a class="app-link app-link-muted" href="https://apps.apple.com/app/id6815584225" target="_blank" rel="noopener">App Store ↗</a></div></article><article class="app-card"><div class="app-card-top"><div class="app-card-head"><span class="tile" aria-hidden="true">CB</span><div><h3>CheckyBoard</h3><p class="app-sub">Paper Exam Grader</p></div></div><span class="chip" data-status="development"><i class="dot"></i>In development · Windows</span></div><p class="app-line">Grade paper exams one question at a time across the whole class, with scan splitting and score reports.</p><div class="app-foot"><a class="app-link" href="/checkyboard/">Details →</a></div></article><article class="app-card"><div class="app-card-top"><div class="app-card-head"><span class="tile" aria-hidden="true">SW</span><div><h3>StoneWars</h3><p class="app-sub">3D Tactical Five-in-a-Row</p></div></div><span class="chip" data-status="development"><i class="dot"></i>In development · iPhone</span></div><p class="app-line">Five in a row on a 15×15 3D board where eight stone classes each carry their own tactical skill.</p><div class="app-foot"><a class="app-link" href="/stonewars/">Details →</a></div></article></div>
+<div class="app-featured"><article class="app-card app-card-featured"><div class="app-card-top"><div class="app-card-head"><span class="tile"><img src="/assets/apps/ttoryeot/icon-216.webp" alt="" width="62" height="62" loading="lazy" decoding="async"></span><div><h3>Ttoryeot</h3><p class="app-sub">HWP · HWPX · HML Document Engine</p></div></div><span class="chip" data-status="available"><i class="dot"></i>Free · macOS, Windows</span></div><p class="app-line">Open HWP files and edit HWPX as you see it, without 한글 installed.</p><ul class="app-specs"><li>Desktop App</li><li>CLI · MCP</li><li>Commercial Docker Engine</li></ul><div class="app-foot"><a class="btn btn-primary btn-small" href="/ttoryeot/">Desktop &amp; CLI →</a><a class="btn btn-small" href="/ttoryeot/engine/">Commercial Engine →</a></div></article><article class="app-card app-card-featured"><div class="app-card-top"><div class="app-card-head"><span class="tile"><img src="/assets/apps/byeolchae/icon-216.webp" alt="" width="62" height="62" loading="lazy" decoding="async"></span><div><h3>Constellation</h3><p class="app-sub">Local-first Multi-Agent Workspace</p></div></div><span class="chip" data-status="available"><i class="dot"></i>macOS · Windows</span></div><p class="app-line">Our own workspace where a team of AI bots works together, on Mac and Windows.</p><ul class="app-specs"><li>Apple Silicon macOS</li><li>Windows x64</li><li>Auto-Updating</li></ul><div class="app-foot"><a class="app-link" href="/constellation-app/">Download &amp; details →</a></div></article></div>
+<div class="app-grid"><article class="app-card"><div class="app-card-top"><div class="app-card-head"><span class="tile"><img src="/assets/apps/chalkieboard/icon-168.webp" alt="" width="54" height="54" loading="lazy" decoding="async"></span><div><h3>Chalkieboard</h3><p class="app-sub">Elementary Lesson Board</p></div></div><span class="chip" data-status="available"><i class="dot"></i>App Store · iPad</span></div><p class="app-line">An all-in-one lesson board app for elementary teachers on iPad — handwriting, PPTX/HWP files, and AirPlay.</p><div class="app-foot"><a class="btn btn-primary btn-small" href="https://apps.apple.com/kr/app/id6806718565" target="_blank" rel="noopener">App Store ↗</a><a class="app-link" href="https://chalkieboard.207studio.dev/" target="_blank" rel="noopener">Website ↗</a></div></article><article class="app-card"><div class="app-card-top"><div class="app-card-head"><span class="tile" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="4.5" width="13.5" height="10" rx="2"/><path d="M6.5 18h5.5"/><rect x="15.5" y="9" width="6" height="10.5" rx="1.5"/></svg></span><div><h3>Pairy</h3><p class="app-sub">Mac-to-iPad Remote Desktop</p></div></div><span class="chip" data-status="available"><i class="dot"></i>App Store · Mac</span></div><p class="app-line">A live Mac screen on your iPad up to 120 Hz, with touch, keyboard, clipboard, and iPhone remote control.</p><div class="app-foot"><a class="app-link" href="/pairy/">Download &amp; setup →</a><a class="app-link app-link-muted" href="https://apps.apple.com/app/id6815584225" target="_blank" rel="noopener">App Store ↗</a></div></article><article class="app-card"><div class="app-card-top"><div class="app-card-head"><span class="tile" aria-hidden="true">CB</span><div><h3>CheckyBoard</h3><p class="app-sub">Paper Exam Grader</p></div></div><span class="chip" data-status="development"><i class="dot"></i>In development · Windows</span></div><p class="app-line">Grade paper exams one question at a time across the whole class, with scan splitting and score reports.</p><div class="app-foot"><a class="app-link" href="/checkyboard/">Details →</a></div></article><article class="app-card"><div class="app-card-top"><div class="app-card-head"><span class="tile" aria-hidden="true">SW</span><div><h3>StoneWars</h3><p class="app-sub">3D Tactical Five-in-a-Row</p></div></div><span class="chip" data-status="development"><i class="dot"></i>In development · iPhone</span></div><p class="app-line">Five in a row on a 15×15 3D board where eight stone classes each carry their own tactical skill.</p><div class="app-foot"><a class="app-link" href="/stonewars/">Details →</a></div></article></div>
 <!-- apps:end -->
     </div>
   </section>
@@ -140,22 +376,49 @@
     </div>
   </section>
 
-  <section class="studio-band" id="studio" aria-labelledby="studio-title">
-    <div class="wrap studio-grid">
-      <div>
-        <p class="eyebrow">Studio</p>
-        <h2 id="studio-title">Built independently in South Korea.</h2>
-        <p>We keep every product direct, fast, and free of bloat. Write to us anytime for app support, school adoption, or Ttoryeot commercial licensing.</p>
-        <div class="actions">
-          <a class="btn btn-primary btn-small" href="mailto:support@207studio.dev">support@207studio.dev</a>
-          <a class="btn btn-small" href="/about/">About 207 Studio</a>
+  <section class="principles-band" id="studio" aria-labelledby="principles-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="sec-index">04 / PRINCIPLES</span>
+          <h2 id="principles-title">How we engineer software.</h2>
+        </div>
+        <p class="sec-desc">Every product shares the same core bar: explicit boundaries, zero hidden telemetry, and verification against real-world ground truth.</p>
+      </div>
+      <div class="principles-grid">
+        <div class="principle-card">
+          <span class="principle-id">P-01</span>
+          <h3>Zero fallback</h3>
+          <p>Compilers, build caches, and document parsers enforce deterministic contracts instead of silently degrading when edge cases hit.</p>
+        </div>
+        <div class="principle-card">
+          <span class="principle-id">P-02</span>
+          <h3>Local-first &amp; air-gap safe</h3>
+          <p>User files stay on user hardware. Commercial servers run under <code>--network none</code> with offline signed keys and zero outbound traffic.</p>
+        </div>
+        <div class="principle-card">
+          <span class="principle-id">P-03</span>
+          <h3>Measured against reality</h3>
+          <p>We publish concrete measurements — 0.33 pt against Hancom 한글 12.30, 0.79 ms Linux cold start, and reproducible artifacts.</p>
         </div>
       </div>
-      <div class="studio-links">
-        <a href="/blog/"><span>Writing &amp; technical notes</span><span>/blog/ →</span></a>
-        <a href="/ttoryeot/quote/"><span>Ttoryeot 1-minute PDF quote</span><span>/ttoryeot/quote/ →</span></a>
-        <a href="/llms.txt"><span>Machine-readable site index</span><span>/llms.txt →</span></a>
-        <a href="/.well-known/poppy.json"><span>Poppy v1.0 &amp; OpenAPI discovery</span><span>/.well-known/poppy.json →</span></a>
+
+      <div class="studio-grid">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2>Built independently in South Korea.</h2>
+          <p>Write to us anytime for app support, school adoption, or Ttoryeot commercial licensing. We read every email directly.</p>
+          <div class="actions">
+            <a class="btn btn-primary btn-small" href="mailto:support@207studio.dev">support@207studio.dev</a>
+            <a class="btn btn-small" href="/about/">About 207 Studio</a>
+          </div>
+        </div>
+        <div class="studio-links">
+          <a href="/blog/"><span>Writing &amp; technical notes</span><span>/blog/ →</span></a>
+          <a href="/ttoryeot/quote/"><span>Ttoryeot 1-minute PDF quote</span><span>/ttoryeot/quote/ →</span></a>
+          <a href="/llms.txt"><span>Machine-readable site index</span><span>/llms.txt →</span></a>
+          <a href="/.well-known/poppy.json"><span>Poppy v1.0 &amp; OpenAPI discovery</span><span>/.well-known/poppy.json →</span></a>
+        </div>
       </div>
     </div>
   </section>
@@ -164,12 +427,13 @@
 </main>
 <!-- chrome:foot:start -->
 <footer class="foot"><div class="wrap"><div class="foot-grid">
-<div class="foot-brand"><a href="/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1c.4 5.6 2.6 8 11 11-8.4 3-10.6 5.4-11 11-.4-5.6-2.6-8-11-11 8.4-3 10.6-5.4 11-11z"/></svg>207 Studio</a><p>Independent software studio in South Korea building apps, classroom games, and open-source tools.</p></div>
+<div class="foot-brand"><a href="/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1c.4 5.6 2.6 8 11 11-8.4 3-10.6 5.4-11 11-.4-5.6-2.6-8-11-11 8.4-3 10.6-5.4 11-11z"/></svg>207 Studio</a><p>Independent software & systems lab in South Korea building document engines, apps, classroom web games, and open-source compilers.</p></div>
 <nav class="foot-work" aria-label="Apps"><h2>Apps</h2><a href="/ttoryeot/">Ttoryeot</a><a href="/constellation-app/">Constellation</a><a href="https://chalkieboard.207studio.dev/" target="_blank" rel="noopener">Chalkieboard</a><a href="/pairy/">Pairy</a><a href="/checkyboard/">CheckyBoard</a><a href="/stonewars/">StoneWars</a></nav>
 <nav aria-label="Studio"><h2>Studio</h2><a href="/#classroom">Classroom</a><a href="/#open-source">Open Source</a><a href="/about/">About</a><a href="/blog/">Writing</a><a href="https://github.com/207studio" target="_blank" rel="noopener">GitHub</a><a href="mailto:support@207studio.dev">Support</a><a href="/llms.txt">llms.txt</a></nav>
 <nav aria-label="Legal"><h2>Legal</h2><a href="/legal/privacy/">Privacy Policy</a><a href="/legal/terms/">Terms of Use</a><a href="/legal/refunds/">Refund Policy</a></nav>
 </div><div class="foot-bottom"><span>© 2026 207 Studio · South Korea</span><a href="/ko/" lang="ko" hreflang="ko">한국어</a></div></div></footer>
 <script src="/assets/site.js" defer></script>
+<script src="/assets/home-onboarding.js" defer></script>
 <!-- chrome:foot:end -->
 </body>
 </html>

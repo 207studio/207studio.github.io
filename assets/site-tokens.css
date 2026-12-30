@@ -21,8 +21,10 @@
   --cream-rgb: 242 240 234;
   --ash: #a4a199;
   --ochre: #b87d1a;
+  --ochre-rgb: 184 125 26;
   --ochre-deep: #854d0e;
   --gold: #e6bc5c;
+  --gold-rgb: 230 188 92;
   --pine: #1d6142;
   --sage: #7ac9a2;
   --cobalt: #2e4fa3;
@@ -40,6 +42,9 @@
   --hint-see: 92%;
   --line: rgb(var(--indigo-rgb) / 0.11);
   --line-strong: rgb(var(--indigo-rgb) / 0.22);
+  --grid-line: rgb(var(--indigo-rgb) / 0.048);
+  --glow-a: rgb(var(--ochre-rgb) / 0.11);
+  --glow-b: rgb(var(--ochre-rgb) / 0.03);
   --hover: rgb(var(--indigo-rgb) / 0.045);
   --selected: rgb(var(--indigo-rgb) / 0.085);
   --code: var(--paper-low);
@@ -67,6 +72,9 @@
   --hint-see: 86%;
   --line: rgb(var(--cream-rgb) / 0.11);
   --line-strong: rgb(var(--cream-rgb) / 0.24);
+  --grid-line: rgb(var(--cream-rgb) / 0.045);
+  --glow-a: rgb(var(--gold-rgb) / 0.12);
+  --glow-b: rgb(var(--gold-rgb) / 0.03);
   --hover: rgb(var(--cream-rgb) / 0.055);
   --selected: rgb(var(--cream-rgb) / 0.1);
   --code: var(--night-deep);
@@ -95,6 +103,9 @@
     --hint-see: 86%;
     --line: rgb(var(--cream-rgb) / 0.11);
     --line-strong: rgb(var(--cream-rgb) / 0.24);
+    --grid-line: rgb(var(--cream-rgb) / 0.045);
+    --glow-a: rgb(var(--gold-rgb) / 0.12);
+    --glow-b: rgb(var(--gold-rgb) / 0.03);
     --hover: rgb(var(--cream-rgb) / 0.055);
     --selected: rgb(var(--cream-rgb) / 0.1);
     --code: var(--night-deep);
@@ -154,10 +165,10 @@
   --lh-read-ko: 1.75;
   --lh-ui: 1.4;
   --display-s: clamp(26px, 3.6vw, 36px);
-  --display-m: clamp(34px, 5vw, 52px);
-  --display-l: clamp(44px, 7vw, 76px);
-  --display-hero: clamp(38px, 5.8vw, 64px);
-  --display-wordmark: clamp(44px, 6.8vw, 80px);
+  --display-m: clamp(32px, 4.6vw, 48px);
+  --display-l: clamp(42px, 6.4vw, 72px);
+  --display-hero: clamp(36px, 5.4vw, 60px);
+  --display-wordmark: clamp(40px, 5.4vw, 68px);
   --track-display: -0.03em;
   --track-eyebrow: 0.09em;
   --space-1: 2px;
@@ -190,7 +201,7 @@
   --menu-row: 38px;
   --row-gap: 8px;
   --avatar: 52px;
-  --page: 1120px;
+  --page: 1140px;
   --read: 680px;
   --gutter: clamp(18px, 4.5vw, 32px);
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);

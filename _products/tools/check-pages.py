@@ -178,7 +178,7 @@ def main() -> int:
                 bad(f"marker pair {m} must appear exactly once")
         if pr.styles or pr.style_attr:
             bad(f"{pr.styles} <style> and {pr.style_attr} style attribute(s): the look belongs in assets/site*.css")
-        names = {c.split("/")[-1] for c in pr.css}
+        names = {c.split("?")[0].split("/")[-1] for c in pr.css}
         old = [c for c in pr.css if c.split("?")[0].rsplit("/", 1)[-1] in OLD_CSS or c.split("?")[0].endswith("stonewars/style.css")]
         if old:
             bad(f"old stylesheet(s) linked: {old}")
@@ -187,7 +187,7 @@ def main() -> int:
                 bad(f"stylesheet {need} is not linked")
         if not names & {"site-home.css", "site-project.css", "site-read.css"}:
             bad("no page stylesheet (site-home, site-project or site-read) is linked")
-        if "look.js" not in {s.split("/")[-1] for s in pr.scripts}:
+        if "look.js" not in {s.split("?")[0].split("/")[-1] for s in pr.scripts}:
             bad("assets/look.js is not loaded")
         need_canon = rel != "404.html"   # the 404 page has no canonical on purpose (the guard keeps it that way)
         if not (pr.title and pr.desc and (pr.canonical or not need_canon) and pr.viewport):

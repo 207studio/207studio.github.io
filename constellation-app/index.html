@@ -16,9 +16,9 @@
 <link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/assets/look.js"></script>
 <link rel="stylesheet" href="/assets/fonts/pretendard.css">
-<link rel="stylesheet" href="/assets/site-tokens.css">
-<link rel="stylesheet" href="/assets/site.css">
-<link rel="stylesheet" href="/assets/site-project.css">
+<link rel="stylesheet" href="/assets/site-tokens.css?v=20261230-2">
+<link rel="stylesheet" href="/assets/site.css?v=20261230-2">
+<link rel="stylesheet" href="/assets/site-project.css?v=20261230-2">
 <!-- chrome:head:end -->
 </head>
 <body class="project">
@@ -26,15 +26,16 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="head" data-head><div class="head-in">
 <a class="pill brand" href="/" aria-label="207 Studio"><span class="brand-star"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1c.4 5.6 2.6 8 11 11-8.4 3-10.6 5.4-11 11-.4-5.6-2.6-8-11-11 8.4-3 10.6-5.4 11-11z"/></svg></span><span class="brand-word">207 Studio</span></a>
-<nav class="pill head-nav" aria-label="Main navigation"><a href="/#work">Apps</a><a href="/#classroom">Classroom</a><a href="/#open-source">Open Source</a><a href="/blog/">Writing</a><a href="/about/">About</a></nav>
+<nav class="pill head-nav" aria-label="Main navigation"><a href="/#onboarding">Start</a><a href="/#work">Apps</a><a href="/#classroom">Classroom</a><a href="/#open-source">Open Source</a><a href="/about/">About</a></nav>
 <span class="head-gap"></span>
 <a class="pill" href="/ko/constellation/" lang="ko" hreflang="ko">한국어</a>
 <details class="menu" data-menu><summary class="round" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14M5 12h14M5 16h14"/></svg></summary>
 <div class="menu-pop">
-<div class="menu-nav-only"><a href="/#work">Apps</a><a href="/#classroom">Classroom</a><a href="/#open-source">Open Source</a><a href="/blog/">Writing</a><a href="/about/">About</a></div>
+<div class="menu-nav-only"><a href="/#onboarding">Start</a><a href="/#work">Apps</a><a href="/#classroom">Classroom</a><a href="/#open-source">Open Source</a><a href="/about/">About</a></div>
 <p class="menu-label js-only">Theme</p>
 <div class="seg js-only" role="group" aria-label="Theme"><button type="button" data-look-set="system" aria-pressed="false">System</button><button type="button" data-look-set="paper" aria-pressed="false">Light</button><button type="button" data-look-set="night" aria-pressed="false">Dark</button></div>
 <p class="menu-label">Studio</p>
+<a href="/blog/">Writing</a>
 <a href="https://github.com/207studio" target="_blank" rel="noopener">GitHub</a><a href="mailto:support@207studio.dev">Support</a><a href="/llms.txt">llms.txt</a>
 <p class="menu-label">Legal</p>
 <a href="/legal/privacy/">Privacy Policy</a><a href="/legal/terms/">Terms of Use</a><a href="/legal/refunds/">Refund Policy</a>
@@ -52,11 +53,23 @@
     </div>
   </section>
   <!-- constellation-download:end -->
-<!-- constellation-video:start --><section class="constellation-video wrap" id="workshop" aria-labelledby="constellation-video-title"><h2 id="constellation-video-title">Inside the workshop</h2><p>How a person and AI bots make 207 Studio’s apps together.</p><video controls playsinline preload="none" width="1280" height="720" poster="/assets/constellation/poster-en.webp"><source src="/assets/constellation/constellation-v0.7.2-en-720p.mp4" type="video/mp4"><track kind="captions" src="/assets/constellation/captions-ko.vtt" srclang="ko" label="한국어"><track kind="captions" src="/assets/constellation/captions-en.vtt" srclang="en" label="English" default></video><p class="constellation-video-label">This video includes AI-generated imagery and people. No real people were filmed.</p><p class="constellation-video-label">Produced by 207 Studio with OpenAI-generated imagery, ElevenLabs-generated music and sound effects, and original coded animation and editing.</p><p class="constellation-video-links"><a href="/assets/constellation/transcript-en.txt">Read the transcript</a></p></section><!-- constellation-video:end -->
+<section class="project-content wrap" id="onboarding"><div class="card">
+  <h2>Three-step onboarding</h2>
+  <ol class="p-steps">
+    <li><h3>Download for your OS</h3><p>The button above picks the signed package for Apple Silicon macOS 14+ or Windows 10/11 x64 automatically.</p></li>
+    <li><h3>Run local-first with auto-updates</h3><p>Constellation executes on your own machine and updates itself in place as new desktop builds ship.</p></li>
+    <li><h3>Connect accounts safely</h3><p>Optional Google OAuth tokens are encrypted locally on your device and never pass through a 207 Studio relay server.</p></li>
+  </ol>
+</div></section>
+<section class="project-content wrap" id="privacy"><div class="card">
+  <h2>Local-first architecture &amp; privacy</h2>
+  <p>Constellation runs directly on your machine with no 207 Studio relay in the data path. Full Google API Limited Use details live in <a href="/legal/privacy/#constellation">Privacy Policy Section 7</a>.</p>
+</div></section>
+
 </main>
 <!-- chrome:foot:start -->
 <footer class="foot"><div class="wrap"><div class="foot-grid">
-<div class="foot-brand"><a href="/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1c.4 5.6 2.6 8 11 11-8.4 3-10.6 5.4-11 11-.4-5.6-2.6-8-11-11 8.4-3 10.6-5.4 11-11z"/></svg>207 Studio</a><p>Independent software studio in South Korea building apps, classroom games, and open-source tools.</p></div>
+<div class="foot-brand"><a href="/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1c.4 5.6 2.6 8 11 11-8.4 3-10.6 5.4-11 11-.4-5.6-2.6-8-11-11 8.4-3 10.6-5.4 11-11z"/></svg>207 Studio</a><p>Independent software & systems lab in South Korea building document engines, apps, classroom web games, and open-source compilers.</p></div>
 <nav class="foot-work" aria-label="Apps"><h2>Apps</h2><a href="/ttoryeot/">Ttoryeot</a><a href="/constellation-app/">Constellation</a><a href="https://chalkieboard.207studio.dev/" target="_blank" rel="noopener">Chalkieboard</a><a href="/pairy/">Pairy</a><a href="/checkyboard/">CheckyBoard</a><a href="/stonewars/">StoneWars</a></nav>
 <nav aria-label="Studio"><h2>Studio</h2><a href="/#classroom">Classroom</a><a href="/#open-source">Open Source</a><a href="/about/">About</a><a href="/blog/">Writing</a><a href="https://github.com/207studio" target="_blank" rel="noopener">GitHub</a><a href="mailto:support@207studio.dev">Support</a><a href="/llms.txt">llms.txt</a></nav>
 <nav aria-label="Legal"><h2>Legal</h2><a href="/legal/privacy/">Privacy Policy</a><a href="/legal/terms/">Terms of Use</a><a href="/legal/refunds/">Refund Policy</a></nav>

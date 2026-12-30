@@ -3,6 +3,7 @@ from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+ASSET_V = "20261230-2"
 CATALOG = json.loads((ROOT / "_products/apps.json").read_text(encoding="utf-8"))
 APPS = CATALOG["apps"]
 CLASSROOM = CATALOG["classroom"]
@@ -10,8 +11,8 @@ OSS = CATALOG["oss"]
 POSTS = json.loads((ROOT / "_blog/posts.json").read_text(encoding="utf-8"))
 
 PAGES = {
-    "/": {"kind": "home", "scripts": []},
-    "/ko/": {"kind": "home", "scripts": []},
+    "/": {"kind": "home", "scripts": ["home-onboarding.js"]},
+    "/ko/": {"kind": "home", "scripts": ["home-onboarding.js"]},
     "/404.html": {"kind": "read", "scripts": []},
     "/legal/privacy/": {"kind": "read", "scripts": []},
     "/legal/terms/": {"kind": "read", "scripts": []},
@@ -42,6 +43,7 @@ MENU = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14M5 12h14M5 1
 S = {
     "en": dict(
         home="/",
+        start="Start",
         apps="Apps",
         classroom="Classroom",
         oss="Open Source",
@@ -63,11 +65,12 @@ S = {
         privacy="Privacy Policy",
         terms="Terms of Use",
         refunds="Refund Policy",
-        tagline="Independent software studio in South Korea building apps, classroom games, and open-source tools.",
+        tagline="Independent software & systems lab in South Korea building document engines, apps, classroom web games, and open-source compilers.",
         copy="© 2026 207 Studio · South Korea",
     ),
     "ko": dict(
         home="/ko/",
+        start="시작하기",
         apps="앱",
         classroom="교실 웹게임",
         oss="오픈소스",
@@ -89,7 +92,7 @@ S = {
         privacy="개인정보 처리방침",
         terms="이용약관",
         refunds="환불 정책",
-        tagline="앱, 교실 웹게임, 오픈소스 시스템 도구를 만드는 대한민국의 독립 소프트웨어 스튜디오.",
+        tagline="문서 엔진, 로컬 AI 작업실, 교실 웹게임, 오픈소스 시스템 도구를 만드는 대한민국의 독립 소프트웨어 랩.",
         copy="© 2026 207 Studio · 대한민국",
     ),
 }
@@ -127,9 +130,9 @@ def head(kind, route):
 <link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/assets/look.js"></script>
 <link rel="stylesheet" href="/assets/fonts/pretendard.css">
-<link rel="stylesheet" href="/assets/site-tokens.css">
-<link rel="stylesheet" href="/assets/site.css">
-<link rel="stylesheet" href="/assets/site-{kind}.css">'''
+<link rel="stylesheet" href="/assets/site-tokens.css?v={ASSET_V}">
+<link rel="stylesheet" href="/assets/site.css?v={ASSET_V}">
+<link rel="stylesheet" href="/assets/site-{kind}.css?v={ASSET_V}">'''
 
 
 def language_link(strings, alternate=None, css_class=""):
@@ -157,10 +160,10 @@ def top(lang, route, alternate):
     s = S[lang]
     home = s["home"]
     links = (
+        (home + "#onboarding", s["start"]),
         (home + "#work", s["apps"]),
         (home + "#classroom", s["classroom"]),
         (home + "#open-source", s["oss"]),
-        (home + "blog/", s["writing"]),
         (home + "about/", s["about"]),
     )
     nav = []
@@ -183,6 +186,7 @@ def top(lang, route, alternate):
 <p class="menu-label js-only">{s['look']}</p>
 <div class="seg js-only" role="group" aria-label="{s['look']}"><button type="button" data-look-set="system" aria-pressed="false">{s['system']}</button><button type="button" data-look-set="paper" aria-pressed="false">{s['light']}</button><button type="button" data-look-set="night" aria-pressed="false">{s['night']}</button></div>
 <p class="menu-label">{s['studio']}</p>
+<a href="{home}blog/">{s['writing']}</a>
 {studio_links(s)}
 <p class="menu-label">{s['legal']}</p>
 {legal_links(s)}
