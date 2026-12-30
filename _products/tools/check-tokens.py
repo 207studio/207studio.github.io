@@ -197,15 +197,17 @@ PAIRS = [
     ("--danger", "--bg", 4.5), ("--danger", "--side", 4.5), ("--danger", "--bot-bubble", 4.5),
     ("--ok", "--bg", 4.5), ("--ok", "--side", 4.5), ("--ok", "--bot-bubble", 4.5),
     ("--on-danger", "--danger", 4.5),
+    ("--ink", "--sheet", 7.0), ("--muted", "--sheet", 4.5), ("--on-band", "--band", 4.5), ("--band-soft", "--band", 4.5),
 ]
 # Non-text: what must be seen as a shape (focus ring, the star, a status dot) against the page: 3 : 1.
-SHAPES = [("--ink", "--bg", 3.0), ("--star", "--bg", 1.0), ("--working", "--bg", 3.0)]
+SHAPES = [("--ink", "--bg", 3.0), ("--star", "--bg", 1.0), ("--working", "--bg", 3.0),
+          ("--ink-a", "--sheet", 3.0), ("--ink-b", "--sheet", 3.0), ("--band-a", "--band", 1.5), ("--band-b", "--band", 3.0)]
 
 
 # Words on the header's glass pass over whatever is behind the header: the painting, text, the page. The worst backdrops are
 # pure white, pure black and both looks' bright and dark page colours. The words (ink) must keep 4.5 : 1 on the glass over each,
 # also with the selected (current page) tint on top.
-BACKDROPS = [(255, 255, 255, 1.0), (0, 0, 0, 1.0), "--cream", "--night", "--paper", "--indigo"]
+BACKDROPS = [(255, 255, 255, 1.0), (0, 0, 0, 1.0), "--light-text", "--dark", "--paper", "--overprint"]
 
 
 def glass_pairs(env, look, failures):

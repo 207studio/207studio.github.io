@@ -1,54 +1,52 @@
 import json
+import sys
 from html import escape
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+sys.dont_write_bytecode = True
+from parts import ROOT, replace_block
+
 DATA = json.loads((ROOT / "_products/constellation-download.json").read_text(encoding="utf-8"))
-PAGE = next(a["page"] for a in json.loads((ROOT / "_products/apps.json").read_text(encoding="utf-8"))["apps"] if a["id"] == "byeolchae")
-START, END = "  <!-- constellation-download:start -->\n", "  <!-- constellation-download:end -->"
+T = {
+    "ko": {
+        "title": "설치",
+        "lead": "내려받아 열면 끝입니다. 새 버전은 앱이 알아서 받습니다.",
+        "steps": {
+            "mac": ("압축을 풀고 별채를 응용 프로그램 폴더로 옮깁니다.", "별채를 엽니다."),
+            "windows": ("설치 파일을 실행합니다.", "별채를 엽니다."),
+        },
+    },
+    "en": {
+        "title": "Install",
+        "lead": "Download it, open it, and you are done. The app fetches new versions itself.",
+        "steps": {
+            "mac": ("Unzip it and move Constellation to your Applications folder.", "Open Constellation."),
+            "windows": ("Run the installer.", "Open Constellation."),
+        },
+    },
+}
 
 
-def downloads(lang):
-    items = DATA["downloads"]
-    first = items[0]
-    rows = "".join(
-        f'<li><a href="{escape(d["href"])}" data-tt-os="{d["os"]}" data-tt-button="{escape(d["button"][lang])}">'
-        f'<b>{escape(d["name"][lang])}</b><span>{escape(d["detail"][lang])}</span></a>'
-        + (f'<p class="tt-dl-note">{escape(d["note"][lang])}</p>' if d.get("note") else "")
-        + "</li>"
-        for d in items)
-    releases, sums = DATA["releases"], DATA["checksums"]
-    return (f'<div class="tt-dl-block">'
-            f'<div class="tt-dl" data-tt-dl>'
-            f'<a class="btn btn-primary tt-dl-main" data-tt-main href="{escape(first["href"])}">'
-            f'<span data-tt-label>{escape(first["button"][lang])}</span> <span class="btn-arrow" aria-hidden="true">↓</span></a>'
-            f'<details class="tt-dl-more"><summary>{escape(DATA["more"][lang])}</summary><ul>{rows}</ul></details>'
-            f'</div>'
-            f'<p class="tt-dl-sums"><a href="{escape(sums["href"])}">{escape(sums[lang])}'
-            f' <span aria-hidden="true">↗</span></a></p>'
-            f'<p class="tt-dl-sums"><a href="{escape(releases["href"])}" target="_blank" rel="noopener">{escape(releases[lang])}'
-            f' <span aria-hidden="true">↗</span></a></p>'
-            f'</div>')
+def system(item, lang):
+    note = f'<p class="tt-dl-note">{escape(item["note"][lang])}</p>' if item.get("note") else ""
+    first, *rest = T[lang]["steps"][item["os"]]
+    return (
+        f'<li><h3>{escape(item["name"][lang])}</h3><p>{escape(item["detail"][lang])}</p>'
+        f'<ol class="steps"><li><a class="text-link" href="{escape(item["href"])}" data-tt-os="{item["os"]}" data-tt-button="{escape(item["button"][lang])}">{escape(item["button"][lang])}</a></li>'
+        f'<li>{escape(first)}{note}</li>'
+        + "".join(f"<li>{escape(step)}</li>" for step in rest)
+        + "</ol></li>"
+    )
 
 
 def render(lang):
-    return (f'  <section class="tt" id="download" aria-labelledby="download-title">\n'
-            f'    <div class="wrap">\n'
-            f'      <p class="eyebrow">{escape(DATA["eyebrow"][lang])}</p>\n'
-            f'      <h2 id="download-title">{escape(DATA["title"][lang])}</h2>\n'
-            f'      <div class="tt-body tt-text">\n'
-            f'        <div class="tt-copy"><p class="tt-lead">{escape(DATA["lead"][lang])}</p>{downloads(lang)}</div>\n'
-            f'      </div>\n'
-            f'    </div>\n'
-            f'  </section>\n')
+    t, sums, releases = T[lang], DATA["checksums"], DATA["releases"]
+    systems = "".join(system(item, lang) for item in DATA["downloads"])
+    return f'''<section class="split wrap" id="download"><h2>{t["title"]}</h2><div class="split-body" data-tt-dl><p class="split-lead">{t["lead"]}</p>
+<ul class="systems">{systems}</ul>
+<p class="links"><a class="text-link" href="{escape(sums["href"])}">{escape(sums[lang])}</a><a class="text-link" href="{escape(releases["href"])}" target="_blank" rel="noopener">{escape(releases[lang])}</a></p></div></section>'''
 
 
-def write(path, lang):
-    text = path.read_text(encoding="utf-8")
-    i, j = text.index(START) + len(START), text.index(END)
-    path.write_text(text[:i] + render(lang) + text[j:], encoding="utf-8")
-    print("wrote", path.relative_to(ROOT))
-
-
-write(ROOT / PAGE["href"].strip("/") / "index.html", "en")
-write(ROOT / PAGE["href_ko"].strip("/") / "index.html", "ko")
+for path, lang in (("constellation-app/index.html", "en"), ("ko/constellation/index.html", "ko")):
+    page = ROOT / path
+    page.write_text(replace_block(page.read_text(encoding="utf-8"), "constellation-download", render(lang)), encoding="utf-8")
+    print("wrote", path)

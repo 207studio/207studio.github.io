@@ -1,158 +1,87 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ttoryeot Document Engine (Commercial Server) | 207 Studio</title><meta name="description" content="Air-gapped Linux Docker container for HWP 5, HWPX, and HML structured RAG JSON/Markdown extraction, PDF/PNG rendering, and format-preserving text fill.">
+<title>Ttoryeot Document Engine | 207 Studio</title><meta name="description" content="A Linux Docker server that turns HWP 5, HWPX and HML into Markdown, JSON, PDF and PNG, and fills in forms. No 한글 needed, works air-gapped. Free for 30 days.">
 <link rel="canonical" href="https://207studio.dev/ttoryeot/engine/">
 <link rel="alternate" hreflang="en" href="https://207studio.dev/ttoryeot/engine/">
 <link rel="alternate" hreflang="ko" href="https://207studio.dev/ko/ttoryeot/engine/">
 <link rel="alternate" hreflang="x-default" href="https://207studio.dev/ttoryeot/engine/">
-<meta property="og:title" content="Ttoryeot Document Engine (Commercial Server) | 207 Studio"><meta property="og:description" content="Air-gapped Linux Docker HWP/HWPX/HML engine for RAG extraction, PDF/PNG rendering, and format-preserving fill. Start a 30-day evaluation in 30 seconds."><meta property="og:type" content="website"><meta property="og:url" content="https://207studio.dev/ttoryeot/engine/">
+<meta property="og:title" content="Ttoryeot Document Engine | 207 Studio"><meta property="og:description" content="A Linux Docker server that turns HWP 5, HWPX and HML into Markdown, JSON, PDF and PNG, and fills in forms. No 한글 needed, works air-gapped. Free for 30 days."><meta property="og:image" content="https://207studio.dev/assets/og-207studio.png"><meta name="twitter:card" content="summary_large_image"><meta property="og:type" content="website"><meta property="og:url" content="https://207studio.dev/ttoryeot/engine/">
 <link rel="icon" href="/favicon.ico">
 <!-- chrome:head:start -->
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d0e11" media="(prefers-color-scheme: dark)">
-<link rel="preload" href="/assets/fonts/dm-sans-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#eef2f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a1416" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/assets/look.js"></script>
 <link rel="stylesheet" href="/assets/fonts/pretendard.css">
-<link rel="stylesheet" href="/assets/site-tokens.css?v=20261230-2">
-<link rel="stylesheet" href="/assets/site.css?v=20261230-2">
-<link rel="stylesheet" href="/assets/site-project.css?v=20261230-2">
+<link rel="stylesheet" href="/assets/site-tokens.css?v=20261230-5">
+<link rel="stylesheet" href="/assets/site.css?v=20261230-5">
+<link rel="stylesheet" href="/assets/site-project.css?v=20261230-5">
 <!-- chrome:head:end -->
 </head>
 <body class="project">
 <!-- chrome:top:start -->
 <a class="skip" href="#main">Skip to content</a>
 <header class="head" data-head><div class="head-in">
-<a class="pill brand" href="/" aria-label="207 Studio"><span class="brand-star"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1c.4 5.6 2.6 8 11 11-8.4 3-10.6 5.4-11 11-.4-5.6-2.6-8-11-11 8.4-3 10.6-5.4 11-11z"/></svg></span><span class="brand-word">207 Studio</span></a>
-<nav class="pill head-nav" aria-label="Main navigation"><a href="/#onboarding">Start</a><a href="/#work">Apps</a><a href="/#classroom">Classroom</a><a href="/#open-source">Open Source</a><a href="/about/">About</a></nav>
+<a class="pill brand" href="/" aria-label="207 Studio"><span class="brand-star"><svg viewBox="-3 0 30 24" aria-hidden="true" focusable="false"><path class="fa" d="M12 1c.4 5.6 2.6 8 11 11-8.4 3-10.6 5.4-11 11-.4-5.6-2.6-8-11-11 8.4-3 10.6-5.4 11-11z"/><path class="fb" d="M12 1c.4 5.6 2.6 8 11 11-8.4 3-10.6 5.4-11 11-.4-5.6-2.6-8-11-11 8.4-3 10.6-5.4 11-11z"/></svg></span><span class="brand-word">207 Studio</span></a>
 <span class="head-gap"></span>
-<a class="pill" href="/ko/ttoryeot/engine/" lang="ko" hreflang="ko">한국어</a>
-<details class="menu" data-menu><summary class="round" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14M5 12h14M5 16h14"/></svg></summary>
-<div class="menu-pop">
-<div class="menu-nav-only"><a href="/#onboarding">Start</a><a href="/#work">Apps</a><a href="/#classroom">Classroom</a><a href="/#open-source">Open Source</a><a href="/about/">About</a></div>
-<p class="menu-label js-only">Theme</p>
-<div class="seg js-only" role="group" aria-label="Theme"><button type="button" data-look-set="system" aria-pressed="false">System</button><button type="button" data-look-set="paper" aria-pressed="false">Light</button><button type="button" data-look-set="night" aria-pressed="false">Dark</button></div>
-<p class="menu-label">Studio</p>
-<a href="/blog/">Writing</a>
-<a href="https://github.com/207studio" target="_blank" rel="noopener">GitHub</a><a href="mailto:support@207studio.dev">Support</a><a href="/llms.txt">llms.txt</a>
-<p class="menu-label">Legal</p>
-<a href="/legal/privacy/">Privacy Policy</a><a href="/legal/terms/">Terms of Use</a><a href="/legal/refunds/">Refund Policy</a>
-</div></details></div></header>
+<nav class="pill head-nav" aria-label="Main navigation"><a href="/#work">Apps</a><a href="/#classroom">Classroom</a><a href="/#open-source">Open source</a><a href="/blog/">Writing</a><a href="/about/">About</a></nav>
+<a class="pill head-lang" href="/ko/ttoryeot/engine/" lang="ko" hreflang="ko">한국어</a>
+<button type="button" class="round head-look js-only" data-look-toggle aria-label="Switch between light and dark"><svg viewBox="0 0 30 20" aria-hidden="true"><circle class="fa" cx="11" cy="10" r="8"/><circle class="fb" cx="19" cy="10" r="8"/></svg></button>
+<details class="menu menu-narrow" data-menu><summary class="round" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16M4 15h16"/></svg></summary>
+<div class="menu-pop"><a href="/#work">Apps</a><a href="/#classroom">Classroom</a><a href="/#open-source">Open source</a><a href="/blog/">Writing</a><a href="/about/">About</a><div class="seg js-only" role="group" aria-label="Theme"><button type="button" data-look-set="system" aria-pressed="false">System</button><button type="button" data-look-set="paper" aria-pressed="false">Light</button><button type="button" data-look-set="night" aria-pressed="false">Dark</button></div></div></details></div></header>
 <!-- chrome:top:end -->
+<!-- engine:start -->
 <main id="main">
-  <header class="project-hero wrap has-tile">
-    <span class="tile" aria-hidden="true"><img src="/assets/apps/ttoryeot/icon-216.webp" alt=""></span>
-    <div>
-      <p class="eyebrow">Ttoryeot Document Engine v1.0 · Commercial Server</p>
-      <h1>Ttoryeot Document Engine</h1>
-      <p>Convert HWP 5, HWPX, and HML inside air-gapped Linux Docker containers without Hancom Office — merged-cell RAG JSON/Markdown, PDF/PNG rendering, and format-preserving text fill.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="/ttoryeot/quote/">Instant Quote &amp; Trial Request</a>
-        <a class="btn" href="#eval">Usage Example ↓</a>
-      </div>
-    </div>
-  </header>
-  <nav class="project-sections wrap" aria-label="Ttoryeot Engine sections">
-    <a href="#eval">Evaluation</a>
-    <a href="#features">Architecture</a>
-    <a href="#pricing">Pricing</a>
-    <a href="#api">API &amp; SDKs</a>
-    <a href="/ttoryeot/">Free Desktop App →</a>
-  </nav>
-
-  <section class="project-content wrap" id="eval">
-    <div class="card">
-      <h2>30-day free evaluation · Docker usage</h2>
-      <p>Request a 30-day non-production evaluation Docker package via the quote page or <code>support@207studio.dev</code>. Documents stay on your own machine.</p>
-      <pre><code>docker run --rm -p 127.0.0.1:8080:8080 \
+<header class="project-hero wrap has-figure"><div><h1><span class="reg" data-t="Ttoryeot Document Engine">Ttoryeot Document Engine</span></h1><p class="project-line">A server that turns HWP into Markdown, JSON, PDF and PNG. No 한글, no internet connection.</p>
+<div class="actions"><a class="btn btn-primary" href="/ttoryeot/quote/">Get a quote in a minute</a><a class="text-link" href="#eval">Run it first</a></div><p class="project-tag">Linux Docker, v1.0. Reads HWP 5, HWPX and HML</p></div><div class="project-figure"><svg class="fig" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><path class="sb" stroke-width="24" d="M68 40h100v120H68z"/><path class="fa" d="M16 40h84v25h-58v70h58v25h-84z"/></svg></div></header>
+<section class="calls wrap" id="api" aria-labelledby="calls-title"><h2 id="calls-title">What do you need back?</h2>
+<div class="asks" data-finder>
+<h3 class="ask"><button type="button" data-ask aria-expanded="true" aria-controls="call-markdown">Markdown, tables intact</button></h3>
+<div class="ask-panel" id="call-markdown"><p class="ask-name">POST /v1/extract</p><div class="ask-body"><p class="ask-line">Returns Markdown that keeps merged cells, ready for search and RAG.</p><div class="term" data-copy><div class="term-bar"><button type="button" class="term-copy js-only" data-copy-button data-done="Copied">Copy</button></div><pre tabindex="0"><code>curl -s --data-binary @notice.hwp \
+  &quot;http://127.0.0.1:8080/v1/extract?format=markdown&amp;mode=layout&quot;</code></pre></div></div></div>
+<h3 class="ask"><button type="button" data-ask aria-expanded="true" aria-controls="call-json">Structured JSON</button></h3>
+<div class="ask-panel" id="call-json"><p class="ask-name">POST /v1/extract</p><div class="ask-body"><p class="ask-line">Returns the document structure as JSON in the ttoryeot.doc/v1 schema.</p><div class="term" data-copy><div class="term-bar"><button type="button" class="term-copy js-only" data-copy-button data-done="Copied">Copy</button></div><pre tabindex="0"><code>curl -s --data-binary @notice.hwp \
+  &quot;http://127.0.0.1:8080/v1/extract?format=json&amp;mode=layout&quot;</code></pre></div></div></div>
+<h3 class="ask"><button type="button" data-ask aria-expanded="true" aria-controls="call-pdf">PDF</button></h3>
+<div class="ask-panel" id="call-pdf"><p class="ask-name">POST /v1/render/pdf</p><div class="ask-body"><p class="ask-line">Renders the document to PDF. Use pages to pick only the ones you need.</p><div class="term" data-copy><div class="term-bar"><button type="button" class="term-copy js-only" data-copy-button data-done="Copied">Copy</button></div><pre tabindex="0"><code>curl -s --data-binary @notice.hwp \
+  &quot;http://127.0.0.1:8080/v1/render/pdf&quot; -o out.pdf</code></pre></div></div></div>
+<h3 class="ask"><button type="button" data-ask aria-expanded="true" aria-controls="call-png">Page images</button></h3>
+<div class="ask-panel" id="call-png"><p class="ask-name">POST /v1/render/png</p><div class="ask-body"><p class="ask-line">Renders one page to PNG, at up to 1200 dpi.</p><div class="term" data-copy><div class="term-bar"><button type="button" class="term-copy js-only" data-copy-button data-done="Copied">Copy</button></div><pre tabindex="0"><code>curl -s --data-binary @notice.hwp \
+  &quot;http://127.0.0.1:8080/v1/render/png?page=1&amp;dpi=144&quot; -o page1.png</code></pre></div></div></div>
+<h3 class="ask"><button type="button" data-ask aria-expanded="true" aria-controls="call-fill">Fill in a form</button></h3>
+<div class="ask-panel" id="call-fill"><p class="ask-name">POST /v1/fill</p><div class="ask-body"><p class="ask-line">Replaces the text you name, keeps character, paragraph and table formatting, and returns the same file format. Included from the Business plan.</p><div class="term" data-copy><div class="term-bar"><button type="button" class="term-copy js-only" data-copy-button data-done="Copied">Copy</button></div><pre tabindex="0"><code>{
+  &quot;document_base64&quot;: &quot;…&quot;,
+  &quot;replacements&quot;: [
+    { &quot;search&quot;: &quot;{{이름}}&quot;, &quot;replacement&quot;: &quot;홍길동&quot; }
+  ]
+}</code></pre></div></div></div>
+</div>
+<p class="links"><a class="text-link" href="/ttoryeot/openapi.json">OpenAPI 3.1 spec</a><a class="text-link" href="/ttoryeot/#compare">Output compared with 한글 12.30</a></p></section>
+<section class="zero" id="offline"><div class="wrap"><h2><b>0 B</b> <span>leaves your network.</span></h2><p>Neither the engine nor its offline signed licence file connects to an outside server. It runs as is under <code>docker run --network none</code>.</p></div></section>
+<section class="split wrap" id="eval"><h2>Free for 30 days</h2><div class="split-body"><p class="split-lead">Ask on the quote page or by email and we send a Docker image you can use for 30 days outside production. Try it on your own documents.</p><div class="term" data-copy><div class="term-bar"><span class="term-label">Start it and check its health</span><button type="button" class="term-copy js-only" data-copy-button data-done="Copied">Copy</button></div><pre tabindex="0"><code>docker run --rm -p 127.0.0.1:8080:8080 \
   -e TTORYEOT_EVAL_UNLICENSED=true \
-  ttoryeot/engine:1.0 serve</code></pre>
-      <p class="small">Test extraction and PDF/PNG output directly against your own HWP or HWPX files:</p>
-      <pre><code># Health &amp; loaded fonts
-curl -s http://127.0.0.1:8080/healthz
+  ttoryeot/engine:1.0 serve
 
-# Merged-cell RAG Markdown / structured JSON
-curl -s --data-binary @sample.hwp "http://127.0.0.1:8080/v1/extract?format=markdown&amp;mode=layout"
-curl -s --data-binary @sample.hwp "http://127.0.0.1:8080/v1/extract?format=json&amp;mode=layout"
-
-# PDF &amp; PNG render
-curl -s --data-binary @sample.hwp "http://127.0.0.1:8080/v1/render/pdf" -o out.pdf
-curl -s --data-binary @sample.hwp "http://127.0.0.1:8080/v1/render/png?page=1&amp;dpi=144" -o page1.png</code></pre>
-      <div class="actions small">
-        <a class="btn btn-small" href="/ttoryeot/openapi.json" target="_blank" rel="noopener">OpenAPI 3.1 Spec <span aria-hidden="true">↗</span></a>
-        <a class="text-link" href="/ttoryeot/#compare">Compare output vs Hancom 한글 →</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="project-content wrap" id="features">
-    <div class="card">
-      <h2>Built for air-gapped enterprise &amp; public-sector deployments</h2>
-      <ul>
-        <li><strong>Zero outbound calls:</strong> Offline Ed25519 license keys (<code>ttoryeot.lic</code>) and zero phone-home — runs under <code>docker run --network none</code>.</li>
-        <li><strong>Flat pricing, unlimited pages:</strong> No per-page metering, 0% revenue royalties, and no financial audit clauses.</li>
-        <li><strong>Open-core durability (zero lock-in):</strong> The core parser, layout, and renderer are open source under AGPL-3.0 on <a href="https://github.com/207studio-oss/ttoryeot" target="_blank" rel="noopener">GitHub</a>, removing single-vendor lock-in risk.</li>
-        <li><strong>Clean font boundary (BYOF):</strong> Ships with Noto CJK &amp; Liberation fonts and no Hancom fonts; mount your licensed fonts read-only at <code>/fonts:ro</code>.</li>
-        <li><strong>Format-preserving text fill (<code>/v1/fill</code>):</strong> Replaces placeholders in HWPX, HML, and unencrypted HWP 5 while preserving original layout and styles.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="project-content wrap" id="pricing">
-    <div class="card">
-      <h2>Pricing <span class="small">(excl. VAT)</span></h2>
-      <dl class="tt-pricing">
-        <div>
-          <dt>Evaluation</dt>
-          <dd>Free (30 days)</dd>
-          <dd class="muted">30-day non-production Docker evaluation package delivered upon email or quote request</dd>
-        </div>
-        <div>
-          <dt>Starter</dt>
-          <dd>KRW 19,000 / mo (card only)<br>KRW 190,000 / yr (2 months off)</dd>
-          <dd class="muted">1 production server (up to 8 vCPU), RAG JSON/Markdown, PDF/PNG, Python/Node SDK, C ABI v1, AGPL exemption · email reply within 3 business days</dd>
-        </div>
-        <div>
-          <dt>Business</dt>
-          <dd>KRW 99,000 / mo (card only)<br>KRW 990,000 / yr (2 months off)</dd>
-          <dd class="muted">4 production servers (up to 32 vCPU), Starter + HWP 5/HWPX/HML fill API (<code>/v1/fill</code>) · next-business-day reply &amp; priority repro review</dd>
-        </div>
-        <div>
-          <dt>Enterprise / SI / OEM</dt>
-          <dd>Custom</dd>
-          <dd class="muted">Unlimited deployment, air-gapped offline bundle, SI delivery &amp; OEM embedding/redistribution, source escrow &amp; LTS</dd>
-        </div>
-      </dl>
-      <p class="qt-note"><strong>Billing terms:</strong> Monthly plans (KRW 19,000 / 99,000) are card-checkout only (domestic KRW links coming soon). Tax invoices and bank transfers are supported for <strong>annual plans (2 months off)</strong> and Enterprise/SI/OEM.</p>
-      <div class="actions small">
-        <a class="btn btn-primary btn-small" href="/ttoryeot/quote/">Instant Quote &amp; Tax Invoice</a>
-        <a class="btn btn-small" href="mailto:support@207studio.dev?subject=%5BTtoryeot%20Commercial%5D%20Licensing%20Inquiry">Email Support</a>
-        <a class="text-link" href="https://github.com/207studio-oss/ttoryeot/blob/main/COMMERCIAL-LICENSE.md" target="_blank" rel="noopener">Full commercial license <span aria-hidden="true">↗</span></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="project-content wrap" id="api">
-    <div class="card">
-      <h2>Interfaces &amp; SDKs</h2>
-      <ul>
-        <li><strong>HTTP REST API (Docker):</strong> <code>/v1/extract</code>, <code>/v1/render/pdf</code>, <code>/v1/render/png</code>, <code>/v1/fill</code>, <code>/healthz</code>, <code>/metrics</code>, <code>/openapi.json</code> — callable from Java, Python, Node, or Go.</li>
-        <li><strong>Zero-dependency SDKs:</strong> <code>sdk/python</code> (with LangChain/LlamaIndex loaders) and <code>sdk/node</code>.</li>
-        <li><strong>C ABI v1 (<code>ttoryeot-capi</code>):</strong> Native shared/static library for direct embedding with panic-safe entrypoints.</li>
-      </ul>
-      <p class="small muted">Looking for the free personal viewer and HWPX editor? Visit the <a href="/ttoryeot/">Ttoryeot Desktop, CLI &amp; MCP page</a>.</p>
-    </div>
-  </section>
+curl -s http://127.0.0.1:8080/healthz</code></pre></div></div></section>
+<section class="split wrap" id="features"><h2>For the people who run it</h2><div class="split-body"><dl class="reasons"><div><dt>Flat price</dt><dd>No limit on documents or pages. No revenue royalty and no audit clause.</dd></div><div><dt>An open core</dt><dd>The parser, layout and renderer are public on GitHub under AGPL-3.0, which lowers the risk of depending on a single vendor.</dd></div><div><dt>Bring your own fonts</dt><dd>No Hancom fonts are included. Noto CJK and Liberation are built in, and a font folder mounted at /fonts:ro is picked up right away.</dd></div><div><dt>Call it from anything</dt><dd>It is an HTTP API, so Java, Python, Node and Go all work. The Python and Node SDKs have no dependencies, and the Python one includes LangChain and LlamaIndex loaders.</dd></div><div><dt>Embed it</dt><dd>C ABI v1 (ttoryeot-capi) goes straight into C, C++, C# or Python ctypes. Every entry point contains panics.</dd></div><div><dt>Watch it</dt><dd>/healthz reports status and licence. /metrics serves Prometheus metrics.</dd></div></dl></div></section>
+<section class="pricing wrap" id="pricing"><header class="compare-head"><h2>Pricing</h2><div><p>Excluding VAT. Annual prices already take two months off.</p></div></header>
+<ul class="plans"><li><h3>Evaluation</h3><p class="plan-price">Free</p><p class="plan-period">30 days</p><p>Every feature, outside production.</p><a class="text-link" href="/ttoryeot/quote/?plan=evaluation">Make a quote</a></li><li><h3>Starter</h3><p class="plan-price">KRW 190,000</p><p class="plan-period">a year, or 19,000 a month</p><p>One production server, up to 8 vCPU. Extraction, PDF and PNG, SDKs, C ABI, AGPL exemption. Email answered within 3 business days.</p><a class="text-link" href="/ttoryeot/quote/?plan=starter-year">Make a quote</a></li><li><h3>Business</h3><p class="plan-price">KRW 990,000</p><p class="plan-period">a year, or 99,000 a month</p><p>Four production servers, up to 32 vCPU. All of Starter plus the form-fill API. Answered the next business day, with your sample documents looked at first.</p><a class="text-link" href="/ttoryeot/quote/?plan=business-year">Make a quote</a></li><li><h3>Enterprise, SI, OEM</h3><p class="plan-price">Let’s talk</p><p class="plan-period">by contract</p><p>Unlimited deployment, offline install bundle, SI delivery and product embedding, source escrow, LTS.</p><a class="text-link" href="/ttoryeot/quote/?plan=enterprise">Make a quote</a></li></ul>
+<p class="pricing-note">Monthly plans will be paid by Korean card only, and card checkout is still being prepared. Tax invoices and bank transfer are available for annual plans and Enterprise.</p>
+<p class="links"><a class="text-link" href="https://github.com/207studio-oss/ttoryeot/blob/main/COMMERCIAL-LICENSE.md" target="_blank" rel="noopener">Full commercial licence</a><a class="text-link" href="mailto:support@207studio.dev?subject=%5BTtoryeot%20Commercial%5D%20Licensing%20Inquiry">Email us</a></p>
+<p class="pricing-note">Just opening or editing files on your own computer? The <a class="text-link" href="/ttoryeot/">free desktop app</a> does that.</p></section>
 </main>
+<!-- engine:end -->
 <!-- chrome:foot:start -->
 <footer class="foot"><div class="wrap"><div class="foot-grid">
-<div class="foot-brand"><a href="/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1c.4 5.6 2.6 8 11 11-8.4 3-10.6 5.4-11 11-.4-5.6-2.6-8-11-11 8.4-3 10.6-5.4 11-11z"/></svg>207 Studio</a><p>Independent software & systems lab in South Korea building document engines, apps, classroom web games, and open-source compilers.</p></div>
+<div class="foot-brand"><p>An independent software lab in South Korea.</p><a href="mailto:support@207studio.dev">support@207studio.dev</a></div>
 <nav class="foot-work" aria-label="Apps"><h2>Apps</h2><a href="/ttoryeot/">Ttoryeot</a><a href="/constellation-app/">Constellation</a><a href="https://chalkieboard.207studio.dev/" target="_blank" rel="noopener">Chalkieboard</a><a href="/pairy/">Pairy</a><a href="/checkyboard/">CheckyBoard</a><a href="/stonewars/">StoneWars</a></nav>
-<nav aria-label="Studio"><h2>Studio</h2><a href="/#classroom">Classroom</a><a href="/#open-source">Open Source</a><a href="/about/">About</a><a href="/blog/">Writing</a><a href="https://github.com/207studio" target="_blank" rel="noopener">GitHub</a><a href="mailto:support@207studio.dev">Support</a><a href="/llms.txt">llms.txt</a></nav>
+<nav aria-label="Studio"><h2>Studio</h2><a href="/#classroom">Classroom</a><a href="/#open-source">Open source</a><a href="/about/">About</a><a href="/blog/">Writing</a><a href="https://github.com/207studio" target="_blank" rel="noopener">GitHub</a><a href="/llms.txt">llms.txt</a></nav>
 <nav aria-label="Legal"><h2>Legal</h2><a href="/legal/privacy/">Privacy Policy</a><a href="/legal/terms/">Terms of Use</a><a href="/legal/refunds/">Refund Policy</a></nav>
-</div><div class="foot-bottom"><span>© 2026 207 Studio · South Korea</span><a href="/ko/" lang="ko" hreflang="ko">한국어</a></div></div></footer>
-<script src="/assets/site.js" defer></script>
+</div><div class="foot-bottom"><span>© 2026 207 Studio · South Korea</span><div class="seg js-only" role="group" aria-label="Theme"><button type="button" data-look-set="system" aria-pressed="false">System</button><button type="button" data-look-set="paper" aria-pressed="false">Light</button><button type="button" data-look-set="night" aria-pressed="false">Dark</button></div><a href="/ko/" lang="ko" hreflang="ko">한국어</a></div></div>
+<div class="foot-mark" aria-hidden="true"><span class="press" data-t="207">207</span></div></footer>
+<script src="/assets/site.js?v=20261230-5" defer></script>
+<script src="/assets/finder.js?v=20261230-5" defer></script>
 <!-- chrome:foot:end -->
 </body></html>

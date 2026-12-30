@@ -24,7 +24,7 @@ class ConstellationDownloadTest(unittest.TestCase):
                 self.assertIn(item["button"][lang], html)
                 self.assertIn(item["detail"][lang], html)
             self.assertIn(ITEMS["windows"]["note"][lang], html)
-            self.assertIn('src="/assets/tt-download.js"', html)
+            self.assertIn('src="/assets/tt-download.js?v=', html)
 
     def test_home_lists_constellation_as_available(self):
         apps = json.loads((ROOT / "_products/apps.json").read_text())["apps"]

@@ -10,24 +10,20 @@
         "ko": "또렷"
       },
       "sub": {
-        "en": "HWP · HWPX · HML Document Engine",
-        "ko": "HWP · HWPX · HML 문서 엔진"
+        "en": "Document engine for HWP, HWPX and HML",
+        "ko": "HWP·HWPX·HML 문서 엔진"
       },
       "tag": {
-        "en": "Free · macOS, Windows",
-        "ko": "무료 · macOS, Windows"
+        "en": "Free for macOS and Windows",
+        "ko": "무료, macOS·Windows"
       },
       "line": {
-        "en": "Open HWP files and edit HWPX as you see it, without 한글 installed.",
-        "ko": "한글 없이 HWP 문서를 열고, HWPX는 보이는 그대로 고쳐요."
-      },
-      "specs": {
-        "en": ["Desktop App", "CLI · MCP", "Commercial Docker Engine"],
-        "ko": ["무료 데스크톱 앱", "CLI · MCP", "기업용 Docker 엔진"]
+        "en": "Opens HWP files and edits HWPX right on the page, without 한글 installed.",
+        "ko": "한글 없이 HWP 문서를 열고, HWPX는 보이는 그대로 고칩니다."
       },
       "what": {
         "en": "Ttoryeot (또렷) is our HWP/HWPX document engine, written in Rust. It opens 한글 documents fast and renders them faithfully to PDF or images. In HWPX files it can also edit text and formatting in place.",
-        "ko": "또렷은 Rust로 만든 HWP/HWPX 문서 엔진이에요. 한글 문서를 빠르게 열고 원본 모양 그대로 PDF나 이미지로 그려요. HWPX는 서식을 그대로 두고 본문과 표를 고칠 수 있어요."
+        "ko": "또렷은 Rust로 만든 HWP·HWPX 문서 엔진입니다. 한글 문서를 빠르게 열고 원본 모양 그대로 PDF나 이미지로 그립니다. HWPX는 서식을 그대로 둔 채 본문과 표를 고칠 수 있습니다."
       },
       "for": {
         "en": "anyone who needs to read, edit, or process 한글 (HWP/HWPX) files without 한글 installed.",
@@ -48,14 +44,14 @@
       "page": {
         "href": "/ttoryeot/",
         "href_ko": "/ko/ttoryeot/",
-        "en": "Desktop & CLI",
-        "ko": "무료 앱 · CLI"
+        "en": "Desktop app and CLI",
+        "ko": "데스크톱 앱과 CLI"
       },
       "secondary": {
         "href": "/ttoryeot/engine/",
         "href_ko": "/ko/ttoryeot/engine/",
-        "en": "Commercial Engine",
-        "ko": "기업용 문서 엔진"
+        "en": "Server engine",
+        "ko": "서버용 엔진"
       }
     },
     {
@@ -68,26 +64,22 @@
         "ko": "별채"
       },
       "sub": {
-        "en": "Local-first Multi-Agent Workspace",
+        "en": "Local workspace for a team of AI bots",
         "ko": "로컬 멀티 에이전트 작업실"
       },
       "tag": {
-        "en": "macOS · Windows",
-        "ko": "macOS · Windows"
+        "en": "macOS and Windows",
+        "ko": "macOS·Windows"
       },
       "line": {
-        "en": "Our own workspace where a team of AI bots works together, on Mac and Windows.",
-        "ko": "AI 봇들이 한 팀으로 일하는 우리만의 작업실. 맥과 윈도우에서."
-      },
-      "specs": {
-        "en": ["Apple Silicon macOS", "Windows x64", "Auto-Updating"],
-        "ko": ["Apple Silicon macOS", "Windows x64", "자동 업데이트"]
+        "en": "A workspace on your own computer where AI bots work together as a team.",
+        "ko": "AI 봇들이 한 팀으로 일하는 작업실. 내 컴퓨터에서 돌아갑니다."
       },
       "page": {
         "href": "/constellation-app/",
         "href_ko": "/ko/constellation/",
-        "en": "Download & details",
-        "ko": "다운로드 · 자세히 보기"
+        "en": "Download",
+        "ko": "내려받기"
       }
     },
     {
@@ -100,16 +92,16 @@
         "ko": "초키보드"
       },
       "sub": {
-        "en": "Elementary Lesson Board",
+        "en": "Lesson board for elementary teachers",
         "ko": "초등 수업 판서 앱"
       },
       "tag": {
-        "en": "App Store · iPad",
-        "ko": "App Store · iPad"
+        "en": "iPad, on the App Store",
+        "ko": "iPad, App Store"
       },
       "line": {
-        "en": "An all-in-one lesson board app for elementary teachers on iPad — handwriting, PPTX/HWP files, and AirPlay.",
-        "ko": "초등 선생님을 위한 올인원 아이패드 수업 판서 앱. 판서, PPTX·HWP 열기, AirPlay를 하나로."
+        "en": "Handwriting, PPTX and HWP files, and AirPlay on one iPad lesson board.",
+        "ko": "판서와 PPTX·HWP 열기, AirPlay를 하나로 묶은 iPad 수업 앱."
       },
       "link": {
         "href": "https://apps.apple.com/kr/app/id6806718565",
@@ -126,29 +118,28 @@
     {
       "id": "pairy",
       "status": "available",
-      "icon": "/assets/apps/pairy/icon-168.webp",
       "name": {
         "en": "Pairy",
         "ko": "Pairy"
       },
       "sub": {
-        "en": "Mac-to-iPad Remote Desktop",
+        "en": "Mac screen on iPad",
         "ko": "Mac-iPad 원격 데스크톱"
       },
       "tag": {
-        "en": "App Store · Mac",
-        "ko": "App Store · Mac"
+        "en": "iPad, iPhone and Mac",
+        "ko": "iPad·iPhone·Mac"
       },
       "line": {
-        "en": "A live Mac screen on your iPad up to 120 Hz, with touch, keyboard, clipboard, and iPhone remote control.",
-        "ko": "Mac 화면을 iPad에 최대 120Hz로 띄우고 터치·키보드·클립보드와 iPhone 리모컨으로 조작해요."
+        "en": "Your Mac on an iPad at up to 120 Hz, with touch and keyboard. An iPhone becomes the remote.",
+        "ko": "Mac 화면을 iPad에 최대 120Hz로 띄우고 터치와 키보드로 조작합니다. iPhone은 리모컨이 됩니다."
       },
       "download": "pairy-mac",
       "page": {
         "href": "/pairy/",
         "href_ko": "/ko/pairy/",
-        "en": "Download & setup",
-        "ko": "자세히 보기"
+        "en": "Download and setup",
+        "ko": "다운로드와 설정"
       },
       "link": {
         "href": "https://apps.apple.com/app/id6815584225",
@@ -159,29 +150,25 @@
     {
       "id": "checkyboard",
       "status": "development",
-      "monogram": {
-        "en": "CB",
-        "ko": "체"
-      },
       "name": {
         "en": "CheckyBoard",
         "ko": "체키보드"
       },
       "sub": {
-        "en": "Paper Exam Grader",
-        "ko": "문항별 종이 시험 채점기"
+        "en": "Paper exam grading",
+        "ko": "종이 시험 채점기"
       },
       "tag": {
-        "en": "In development · Windows",
-        "ko": "개발 중 · Windows"
+        "en": "In development, Windows",
+        "ko": "개발 중, Windows"
       },
       "line": {
-        "en": "Grade paper exams one question at a time across the whole class, with scan splitting and score reports.",
-        "ko": "종이 시험을 문항별로 모아 보며 O/X로 채점하고 점수·문항 분석·성적표를 만들어요."
+        "en": "Grade a paper exam one question at a time across the whole class.",
+        "ko": "종이 시험을 반 전체의 같은 문항끼리 모아 채점합니다."
       },
       "what": {
         "en": "A Windows app for checking paper exams one question at a time. You mark each answer right or wrong. The app handles answer sheets, scan splitting, and score reports.",
-        "ko": "종이 시험을 문항별로 모아 보며 O/X로 체크하는 Windows 앱이에요. 판정은 사람이 하고, 답안지 제작·스캔 분할·집계는 프로그램이 맡아요."
+        "ko": "종이 시험을 문항별로 모아 보며 O/X로 채점하는 Windows 앱입니다. 판정은 사람이 하고, 답안지 제작과 스캔 분할, 집계는 프로그램이 맡습니다."
       },
       "for": {
         "en": "teachers who grade paper exams.",
@@ -194,9 +181,9 @@
           "Scores, item analysis and report cards"
         ],
         "ko": [
-          "답안지를 만들고, 스캔본을 학생별·문항별 칸으로 나눠요",
-          "한 문항을 반 전체에서 이어서 채점해요",
-          "점수, 문항 분석, 성적 통지표"
+          "답안지를 만들고, 스캔본을 학생별·문항별 칸으로 나눕니다",
+          "한 문항을 반 전체에서 이어서 채점합니다",
+          "점수, 문항 분석, 성적 통지표를 만듭니다"
         ]
       },
       "page": {
@@ -209,25 +196,21 @@
     {
       "id": "stonewars",
       "status": "development",
-      "monogram": {
-        "en": "SW",
-        "ko": "스"
-      },
       "name": {
         "en": "StoneWars",
         "ko": "스톤워즈"
       },
       "sub": {
-        "en": "3D Tactical Five-in-a-Row",
-        "ko": "3D 캐릭터 오목 게임"
+        "en": "Five in a row, with skills",
+        "ko": "스킬이 있는 3D 오목"
       },
       "tag": {
-        "en": "In development · iPhone",
-        "ko": "개발 중 · iPhone"
+        "en": "In development, iPhone",
+        "ko": "개발 중, iPhone"
       },
       "line": {
-        "en": "Five in a row on a 15×15 3D board where eight stone classes each carry their own tactical skill.",
-        "ko": "15×15 입체 보드에서 여덟 가지 병과 스킬을 써서 5목이나 10킬로 승리하는 오목 게임."
+        "en": "Five in a row on a 15×15 board in 3D. Eight classes of stone, each with its own skill.",
+        "ko": "15×15 입체 보드에서 두는 오목. 여덟 병과의 돌이 저마다 다른 스킬을 씁니다."
       },
       "page": {
         "href": "/stonewars/",
@@ -241,103 +224,121 @@
     {
       "id": "gas-island-play",
       "href": "https://207studio.dev/gas-island-play/",
-      "path": "/gas-island-play/",
-      "tag": {
-        "en": "Grade 4 Science · Gases",
-        "ko": "4-2 과학 · 여러 가지 기체"
-      },
       "name": {
         "en": "Gas Island Adventure",
         "ko": "기체섬 대모험"
       },
       "desc": {
-        "en": "Put oxygen, CO2, nitrogen, hydrogen, and helium to work in an adventure game to lift the Cloud Whale.",
-        "ko": "산소·이산화 탄소·질소·수소·헬륨의 성질과 쓰임새를 직접 써 보며 구름고래호를 띄우는 어드벤처 게임."
+        "en": "Use what oxygen, CO₂, nitrogen, hydrogen and helium can do to lift the Cloud Whale.",
+        "ko": "산소, 이산화 탄소, 질소, 수소, 헬륨의 성질을 직접 써서 구름고래호를 띄웁니다."
+      },
+      "subject": {
+        "en": "Science, grade 4",
+        "ko": "과학 4-2"
+      },
+      "unit": {
+        "en": "Gases",
+        "ko": "여러 가지 기체"
       }
     },
     {
       "id": "eco-rescue",
       "href": "https://207studio.dev/eco-rescue/",
-      "path": "/eco-rescue/",
-      "tag": {
-        "en": "Grade 4 Science · Ecosystems",
-        "ko": "4-2 과학 · 생물과 환경"
-      },
       "name": {
         "en": "Eco Rescue Squad",
         "ko": "긴급 출동! 생태계 구조대"
       },
       "desc": {
-        "en": "Mission-based lesson game exploring ecosystem balance and environmental conservation.",
-        "ko": "생태계 평형과 환경 보전을 주제로 미션을 해결하는 초등 과학 수업 게임."
+        "en": "Solve missions about ecosystem balance and conservation.",
+        "ko": "생태계 평형과 환경 보전을 주제로 미션을 해결합니다."
+      },
+      "subject": {
+        "en": "Science, grade 4",
+        "ko": "과학 4-2"
+      },
+      "unit": {
+        "en": "Living things and the environment",
+        "ko": "생물과 환경"
       }
     },
     {
       "id": "polar-bear-guard",
       "href": "https://207studio.dev/polar-bear-guard/",
-      "path": "/polar-bear-guard/",
-      "tag": {
-        "en": "Grade 4 Science · Climate",
-        "ko": "4-2 과학 · 기후변화"
-      },
       "name": {
         "en": "Protect the Polar Bear",
         "ko": "북극곰을 지켜라!"
       },
       "desc": {
-        "en": "Classroom game connecting climate change concepts with everyday conservation choices.",
-        "ko": "기후변화와 우리 생활 속 실천을 함께 다루는 4학년 과학 수업 게임."
+        "en": "Connect climate change with choices students make every day.",
+        "ko": "기후변화를 우리 생활 속 실천과 이어 봅니다."
+      },
+      "subject": {
+        "en": "Science, grade 4",
+        "ko": "과학 4-2"
+      },
+      "unit": {
+        "en": "Climate change",
+        "ko": "기후변화"
       }
     },
     {
       "id": "orbit-gate-academy",
       "href": "https://207studio.dev/orbit-gate-academy/",
-      "path": "/orbit-gate-academy/",
-      "tag": {
-        "en": "Grade 6 Tech · AI Defense",
-        "ko": "6학년 실과 · AI 학습"
-      },
       "name": {
         "en": "Orbit Gate",
         "ko": "오르빗 게이트"
       },
       "desc": {
-        "en": "Spaceport defense game introducing elementary students to how AI systems learn and decide.",
-        "ko": "제7 우주항을 지키며 인공지능의 학습과 판단 원리를 익히는 우주항 디펜스 게임."
+        "en": "Defend a spaceport and learn how an AI is trained and decides.",
+        "ko": "제7 우주항을 지키며 인공지능이 배우고 판단하는 원리를 익힙니다."
+      },
+      "subject": {
+        "en": "Practical arts, grade 6",
+        "ko": "실과 6"
+      },
+      "unit": {
+        "en": "How AI learns",
+        "ko": "AI 학습"
       }
     },
     {
       "id": "ongi-postbox",
       "href": "https://207studio.dev/ongi-postbox/",
-      "path": "/ongi-postbox/",
-      "tag": {
-        "en": "Elementary Korean · Writing",
-        "ko": "초등 국어 · 편지 쓰기"
-      },
       "name": {
         "en": "Ongi Postbox",
         "ko": "온기 우체통"
       },
       "desc": {
-        "en": "Classroom letter-writing and heartfelt reply activity for elementary Korean language lessons.",
-        "ko": "마음을 전하는 편지와 답장을 나누며 익히는 초등 국어 편지 쓰기 활동."
+        "en": "Write letters and warm replies to one another.",
+        "ko": "마음을 전하는 편지와 답장을 주고받습니다."
+      },
+      "subject": {
+        "en": "Korean",
+        "ko": "국어"
+      },
+      "unit": {
+        "en": "Letter writing",
+        "ko": "편지 쓰기"
       }
     },
     {
       "id": "toto-class",
       "href": "https://207studio.dev/toto-class/",
-      "path": "/toto-class/",
-      "tag": {
-        "en": "Classroom Project · Story Game",
-        "ko": "학급 활동 · 스토리 웹게임"
-      },
       "name": {
         "en": "Toto: 60-Year Promise",
         "ko": "내일을 달리는 토토: 60년의 약속"
       },
       "desc": {
-        "en": "Story-driven classroom running web game built for class participation and completion records.",
-        "ko": "이야기를 따라 완주하고 기록 사진을 남기는 학급 참여형 수업 웹게임."
+        "en": "Run the story to the finish and keep a photo of the record.",
+        "ko": "이야기를 따라 완주하고 기록 사진을 남깁니다."
+      },
+      "subject": {
+        "en": "Class activity",
+        "ko": "학급 활동"
+      },
+      "unit": {
+        "en": "Story game",
+        "ko": "스토리 게임"
       }
     }
   ],
@@ -345,68 +346,114 @@
     {
       "id": "aether",
       "name": "Aether",
-      "stack": "Blood · MIT",
-      "metric": "202 Turn-0 tok · 0.79 ms Linux cold start · 3.3–3.8 MB idle RSS",
       "desc": {
-        "en": "Native execution harness built for AI agent swarms with OS Seatbelt isolation and minimal token overhead.",
-        "ko": "AI 에이전트 스웜을 위해 설계한 네이티브 실행 하네스. OS 샌드박스와 극소한 토큰 오버헤드를 제공합니다."
+        "en": "Runs commands for swarms of AI agents, sandboxed by the OS, with very few tokens of overhead.",
+        "ko": "AI 에이전트 여럿이 명령을 실행하는 하네스. OS 샌드박스로 격리하고 토큰은 거의 쓰지 않습니다."
       },
       "links": [
-        { "href": "https://github.com/207studio-oss/aether", "en": "GitHub", "ko": "GitHub" },
-        { "href": "https://207studio-oss.github.io/aether/", "en": "Live Explorer", "ko": "Live Explorer" }
-      ]
+        {
+          "href": "https://github.com/207studio-oss/aether",
+          "en": "GitHub",
+          "ko": "GitHub"
+        },
+        {
+          "href": "https://207studio-oss.github.io/aether/",
+          "en": "Live Explorer",
+          "ko": "Live Explorer"
+        }
+      ],
+      "meta": "MIT",
+      "lane": "blood"
     },
     {
       "id": "houston",
-      "name": "Houston (hstn)",
-      "stack": "Rust · MIT",
-      "metric": "macOS · Linux · Windows · Zero-fallback driver · Warp Remote CAS",
+      "name": "Houston",
       "desc": {
-        "en": "Zero-fallback Rust compiler driver with built-in Warp Remote CAS for parallel worktrees, agent swarms, and cold CI.",
-        "ko": "병렬 워크트리·에이전트 스웜·콜드 CI를 위한 Zero-fallback Rust 컴파일러 드라이버와 내장 Warp Remote CAS."
+        "en": "A Rust compiler driver with no silent fallback, for parallel worktrees, agent swarms and cold CI.",
+        "ko": "조용한 폴백이 없는 Rust 컴파일러 드라이버. 병렬 워크트리와 에이전트 스웜, 콜드 CI에 맞췄습니다."
       },
       "links": [
-        { "href": "https://github.com/207studio-oss/houston", "en": "GitHub", "ko": "GitHub" }
-      ]
+        {
+          "href": "https://github.com/207studio-oss/houston",
+          "en": "GitHub",
+          "ko": "GitHub"
+        }
+      ],
+      "meta": "MIT",
+      "lane": "rust"
     },
     {
       "id": "vein",
       "name": "VEIN",
-      "stack": "Blood · MIT",
-      "metric": "Content-addressed cache · Singleflight coalescing · Warp Remote CAS",
       "desc": {
-        "en": "Content-addressed build cache and Warp Remote CAS driver for deterministic Blood compiler worktrees.",
-        "ko": "Blood 컴파일러 워크트리를 위한 콘텐츠 주소 기반 빌드 캐시, singleflight 병합, Warp Remote CAS 드라이버."
+        "en": "A content-addressed build cache for Blood compiler worktrees. Identical builds in flight are merged into one.",
+        "ko": "Blood 컴파일러 워크트리를 위한 콘텐츠 주소 기반 빌드 캐시. 동시에 들어온 같은 빌드는 하나로 합칩니다."
       },
       "links": [
-        { "href": "https://github.com/207studio-oss/vein", "en": "GitHub", "ko": "GitHub" }
-      ]
+        {
+          "href": "https://github.com/207studio-oss/vein",
+          "en": "GitHub",
+          "ko": "GitHub"
+        }
+      ],
+      "meta": "MIT",
+      "lane": "blood"
     },
     {
       "id": "word",
       "name": "WORD",
-      "stack": "Rust · v3.6.0",
-      "metric": "27 zero-dep crates · Built-in QF_LIA solver · Direct native & WASM",
       "desc": {
-        "en": "Witness-Oriented Refined Deterministic Language: checks contracts statically and emits direct native code and WebAssembly without LLVM.",
-        "ko": "내장 QF_LIA 솔버로 계약과 안전성을 컴파일 타임에 증명하고, LLVM 없이 네이티브·WASM을 직접 생성하는 시스템 언어."
+        "en": "A systems language that checks contracts at compile time with its own solver, then emits native code and WebAssembly without LLVM.",
+        "ko": "내장 솔버로 계약을 컴파일 타임에 검사하고, LLVM 없이 네이티브 코드와 WebAssembly를 만드는 시스템 언어."
       },
       "links": [
-        { "href": "https://github.com/207studio-oss/word", "en": "GitHub", "ko": "GitHub" }
-      ]
+        {
+          "href": "https://github.com/207studio-oss/word",
+          "en": "GitHub",
+          "ko": "GitHub"
+        }
+      ],
+      "meta": "v3.6.0",
+      "lane": "rust"
     },
     {
       "id": "starfall",
       "name": "Starfall",
-      "stack": "Blood · Native Shells",
-      "metric": "macOS · Windows · Linux · AX-first perception · Floating Web HUD",
       "desc": {
-        "en": "Local desktop perception, pointing, and execution runtime pairing a Blood core with thin native OS shells and a floating HUD.",
-        "ko": "Blood 코어와 경량 네이티브 OS 셸·플로팅 HUD를 결합한 로컬 데스크톱 인지·포인팅·실행 런타임."
+        "en": "Lets an agent see, point at and operate the local desktop. A Blood core with thin native shells.",
+        "ko": "에이전트가 로컬 데스크톱을 보고, 가리키고, 조작하게 합니다. Blood 코어에 얇은 네이티브 셸을 얹었습니다."
       },
       "links": [
-        { "href": "https://207studio.dev/starfall/", "en": "Website", "ko": "웹사이트" },
-        { "href": "https://github.com/207studio/starfall", "en": "GitHub", "ko": "GitHub" }
+        {
+          "href": "https://207studio.dev/starfall/",
+          "en": "Website",
+          "ko": "웹사이트"
+        },
+        {
+          "href": "https://github.com/207studio/starfall",
+          "en": "GitHub",
+          "ko": "GitHub"
+        }
+      ],
+      "meta": "macOS, Windows, Linux",
+      "lane": "blood"
+    },
+    {
+      "id": "ttoryeot",
+      "name": "Ttoryeot core",
+      "name_ko": "또렷 코어",
+      "lane": "rust",
+      "meta": "AGPL-3.0",
+      "desc": {
+        "en": "The parser, renderer, command line and MCP server behind our document engine.",
+        "ko": "또렷 문서 엔진의 파서, 렌더러, 명령줄 도구, MCP 서버."
+      },
+      "links": [
+        {
+          "href": "https://github.com/207studio-oss/ttoryeot",
+          "en": "GitHub",
+          "ko": "GitHub"
+        }
       ]
     }
   ]

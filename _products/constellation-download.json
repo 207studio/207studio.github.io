@@ -1,16 +1,4 @@
 {
-  "eyebrow": {
-    "en": "Constellation for Mac and Windows",
-    "ko": "별채 데스크톱"
-  },
-  "title": {
-    "en": "A workspace where a team of AI bots works together.",
-    "ko": "AI 봇들이 한 팀으로 일하는 작업실."
-  },
-  "lead": {
-    "en": "Download the app for Mac or Windows. The button picks the file for the system you are on, and the app updates itself after you install it.",
-    "ko": "Mac과 Windows용 앱을 내려받을 수 있어요. 버튼은 지금 쓰는 운영체제에 맞는 파일을 고르고, 설치한 뒤에는 앱이 스스로 업데이트해요."
-  },
   "more": {
     "en": "Other systems",
     "ko": "다른 운영체제"
@@ -24,7 +12,7 @@
       },
       "detail": {
         "en": "Apple silicon, macOS 14 or later. Notarized with Developer ID.",
-        "ko": "Apple 실리콘, macOS 14 이상. Developer ID로 공증했어요."
+        "ko": "Apple 실리콘, macOS 14 이상. Developer ID로 공증했습니다."
       },
       "button": {
         "en": "Download for Mac",

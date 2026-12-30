@@ -1,185 +1,203 @@
-import json
 import subprocess
 import sys
 from html import escape
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-APPS = json.loads((ROOT / "_products/apps.json").read_text(encoding="utf-8"))["apps"]
+sys.dont_write_bytecode = True
+from chrome import APPS, ROOT, href_for, link_attrs
+from parts import figure, main_download, registered, replace_block, split
 
-
-def ttoryeot_commercial_cta(lang):
-    if lang == "ko":
-        return (
-            '<section class="project-content wrap" id="commercial"><div class="card">\n'
-            '  <h2>기업 · 서버용 문서 엔진이 필요하신가요?</h2>\n'
-            '  <p>개인용 데스크톱 앱과 오픈소스 코어는 무료입니다. 사내 Linux Docker 서버·폐쇄망 AI/RAG 파이프라인에서 AGPL 의무 없이 쓰려면 상용 문서 엔진(<code>Ttoryeot Document Engine v1.0</code>, 30일 무료 평가 · 연 19만 원부터)을 전용 페이지에서 확인해 보세요.</p>\n'
-            '  <div class="actions small">\n'
-            '    <a class="btn btn-primary btn-small" href="/ko/ttoryeot/engine/">기업용 문서 엔진 보기 →</a>\n'
-            '    <a class="btn btn-small" href="/ko/ttoryeot/quote/">1분 견적서 · 세금계산서</a>\n'
-            '  </div>\n'
-            '</div></section>\n'
-        )
-    return (
-        '<section class="project-content wrap" id="commercial"><div class="card">\n'
-        '  <h2>Need a Linux server or AI/RAG document engine?</h2>\n'
-        '  <p>The desktop app and AGPL core are free. For air-gapped Linux Docker deployment, RAG JSON/Markdown extraction, and AGPL exemption (30-day free trial · from KRW 190,000/yr), see the dedicated commercial engine page.</p>\n'
-        '  <div class="actions small">\n'
-        '    <a class="btn btn-primary btn-small" href="/ttoryeot/engine/">Ttoryeot Commercial Engine →</a>\n'
-        '    <a class="btn btn-small" href="/ttoryeot/quote/">Instant Quote &amp; Tax Invoice</a>\n'
-        '  </div>\n'
-        '</div></section>\n'
-    )
+FOLLOWING = ("ttoryeot-gen.py", "constellation-gen.py", "compare-gen.py", "engine-gen.py", "home-gen.py", "chrome-gen.py")
 
 
-def constellation_onboarding(lang):
-    if lang == "ko":
-        return (
-            '<section class="project-content wrap" id="onboarding"><div class="card">\n'
-            '  <h2>3단계 온보딩</h2>\n'
-            '  <ol class="p-steps">\n'
-            '    <li><h3>OS에 맞는 설치 파일 받기</h3><p>위 버튼은 현재 기기(Apple 실리콘 macOS 14+ 또는 Windows 10/11 x64)에 맞는 최신 버전을 자동 선택합니다.</p></li>\n'
-            '    <li><h3>로컬 우선 실행 · 자동 업데이트</h3><p>별채는 사용자 컴퓨터에서 직접 실행되며, 설치 후 새 버전이 나오면 앱이 스스로 업데이트합니다.</p></li>\n'
-            '    <li><h3>도구와 계정 안전 연결</h3><p>Google 등 외부 계정을 연결해도 토큰은 로컬 기기에 암호화 저장되며, 207 Studio 서버를 거치지 않습니다.</p></li>\n'
-            '  </ol>\n'
-            '</div></section>\n'
-            '<section class="project-content wrap" id="privacy"><div class="card">\n'
-            '  <h2>개인정보 · 로컬 우선 원칙</h2>\n'
-            '  <p>별채는 클라우드 중계 서버 없이 사용자의 컴퓨터에서 동작합니다. Google API 연결 시 토큰 처리 및 제한적 사용 정책은 <a href="/legal/privacy/#constellation">개인정보 처리방침 7조</a>에서 확인할 수 있습니다.</p>\n'
-            '</div></section>\n'
-        )
-    return (
-        '<section class="project-content wrap" id="onboarding"><div class="card">\n'
-        '  <h2>Three-step onboarding</h2>\n'
-        '  <ol class="p-steps">\n'
-        '    <li><h3>Download for your OS</h3><p>The button above picks the signed package for Apple Silicon macOS 14+ or Windows 10/11 x64 automatically.</p></li>\n'
-        '    <li><h3>Run local-first with auto-updates</h3><p>Constellation executes on your own machine and updates itself in place as new desktop builds ship.</p></li>\n'
-        '    <li><h3>Connect accounts safely</h3><p>Optional Google OAuth tokens are encrypted locally on your device and never pass through a 207 Studio relay server.</p></li>\n'
-        '  </ol>\n'
-        '</div></section>\n'
-        '<section class="project-content wrap" id="privacy"><div class="card">\n'
-        '  <h2>Local-first architecture &amp; privacy</h2>\n'
-        '  <p>Constellation runs directly on your machine with no 207 Studio relay in the data path. Full Google API Limited Use details live in <a href="/legal/privacy/#constellation">Privacy Policy Section 7</a>.</p>\n'
-        '</div></section>\n'
-    )
+def link(label, href, css_class="text-link"):
+    return f'<a class="{css_class}"{link_attrs(href)}>{escape(label)}</a>'
 
 
-def page(app, lang, body):
+def ttoryeot(app, lang):
     ko = lang == "ko"
-    route = app["page"]["href_ko" if ko else "href"]
-    en = app["page"]["href"]
-    kr = app["page"]["href_ko"]
-    name = escape(app["name"][lang])
-    desc = escape(app["line"][lang], quote=True)
-    icon = app.get("icon")
-    mono = app.get("monogram", {}).get(lang) or app["name"][lang][0]
-    tile = f'<img src="{escape(icon)}" alt="">' if icon else escape(mono)
-    actions = ""
-    if app["id"] == "ttoryeot":
-        dl = "내려받기 ↓" if ko else "Download ↓"
-        eng_href = "/ko/ttoryeot/engine/" if ko else "/ttoryeot/engine/"
-        eng_label = "기업용 문서 엔진 →" if ko else "Commercial Engine →"
-        actions = (
-            f'<div class="actions">'
-            f'<a class="btn btn-primary" href="#ttoryeot">{dl}</a>'
-            f'<a class="btn" href="{eng_href}">{eng_label}</a>'
-            f'</div>'
-        )
-    elif app["id"] == "byeolchae":
-        dl = "내려받기 ↓" if ko else "Download ↓"
-        actions = f'<div class="actions"><a class="btn btn-primary" href="#download">{dl}</a></div>'
+    base = "/ko" if ko else ""
+    actions = main_download("ttoryeot-desktop.json", lang) + link("모든 다운로드" if ko else "All downloads", "#ttoryeot")
+    points = "".join(f"<li>{escape(point)}</li>" for point in app["points"][lang])
+    engine = split("엔진" if ko else "The engine", f'<p class="split-lead">{escape(app["what"][lang])}</p><ul>{points}</ul>', "engine")
+    toss = split(
+        "휴대폰에서" if ko else "On a phone",
+        f'<p class="split-lead">{"토스 앱에서 ‘한글 뷰어 또렷’을 검색하면 바로 쓸 수 있습니다." if ko else "Search for 한글 뷰어 또렷 inside the Toss app."}</p>',
+        "toss",
+    )
+    commercial = (
+        f'<section class="band-call" id="commercial"><div class="wrap">{figure("engine")}<div><h2>{"서버에서 쓰시나요?" if ko else "Running it on a server?"}</h2>'
+        f'<p>{"데스크톱 앱과 오픈소스 코어는 무료입니다. 사내 서버와 폐쇄망에서 AGPL 의무 없이 쓰려면 또렷 문서 엔진이 있습니다. 30일 무료로 평가하고, 연 190,000원부터 (부가세 별도) 도입합니다." if ko else "The desktop app and the open-source core are free. For internal servers and air-gapped networks without AGPL obligations, there is the Ttoryeot Document Engine: free for 30 days, then from KRW 190,000 a year (excl. VAT)."}</p>'
+        f'<div class="actions">{link("엔진 살펴보기" if ko else "Explore the engine", f"{base}/ttoryeot/engine/", "btn btn-primary")}{link("1분 견적서" if ko else "Get a quote in a minute", f"{base}/ttoryeot/quote/")}</div></div></div></section>'
+    )
+    body = f"<!-- compare:start -->\n<!-- compare:end -->\n{engine}\n<!-- ttoryeot:start -->\n<!-- ttoryeot:end -->\n{toss}\n{commercial}"
+    return actions, body
+
+
+def boundary(lang):
+    ko = lang == "ko"
+    inside = (
+        ("별채", "AI 봇들이 한 팀으로 일하는 앱") if ko else ("Constellation", "The app where the bots work as a team"),
+        ("로그인 토큰", "암호화해서 이 컴퓨터에만 저장") if ko else ("Sign-in tokens", "Encrypted, stored only on this computer"),
+    )
+    outside = (
+        ("open", "Google", "연결하기로 했을 때만. 동의 화면에서 승인한 서비스와 권한까지." if ko else "Only if you connect it, and only the services and permissions you approve."),
+        ("open", "내가 고른 AI 모델" if ko else "The AI model you chose", "Google 데이터를 다루는 요청이라면, 그 요청에 필요한 부분만 보냅니다." if ko else "When a request works with your Google data, only the part it needs is sent."),
+        ("shut", "207 Studio", "이 경로에 저희 서버는 없습니다. Google 데이터도 토큰도 받지 않습니다." if ko else "We have no server in this path. We receive neither your Google data nor your tokens."),
+    )
+    cells = "".join(f"<li><b>{escape(name)}</b><span>{escape(line)}</span></li>" for name, line in inside)
+    routes = "".join(f'<li class="route route-{state}"><b>{escape(name)}</b><span>{escape(line)}</span></li>' for state, name, line in outside)
+    title = "경계는 내 컴퓨터입니다" if ko else "Your computer is the boundary"
+    policy = link("개인정보 처리방침 7조" if ko else "Privacy Policy, section 7", "/legal/privacy/#constellation")
+    note = f"Google 계정 데이터를 다루는 방식과 제한적 사용 정책은 {policy}에 적었습니다." if ko else f"How Google account data is handled, including Limited Use, is set out in the {policy}."
     return (
-        f'<!doctype html>\n'
-        f'<html lang="{lang}"><head>\n'
-        f'<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n'
-        f'<title>{name} | 207 Studio</title><meta name="description" content="{desc}">\n'
-        f'<link rel="canonical" href="https://207studio.dev{route}">\n'
-        f'<link rel="alternate" hreflang="en" href="https://207studio.dev{en}">\n'
-        f'<link rel="alternate" hreflang="ko" href="https://207studio.dev{kr}">\n'
-        f'<link rel="alternate" hreflang="x-default" href="https://207studio.dev{en}">\n'
-        f'<meta property="og:title" content="{name} | 207 Studio"><meta property="og:description" content="{desc}">'
-        f'<meta property="og:type" content="website"><meta property="og:url" content="https://207studio.dev{route}">\n'
-        f'<link rel="icon" href="/favicon.ico">\n'
-        f'<!-- chrome:head:start -->\n<!-- chrome:head:end -->\n'
-        f'</head>\n'
-        f'<body class="project">\n'
-        f'<!-- chrome:top:start -->\n<!-- chrome:top:end -->\n'
-        f'<main id="main"><header class="project-hero wrap has-tile"><span class="tile" aria-hidden="true">{tile}</span>'
-        f'<div><p class="eyebrow">{escape(app["tag"][lang])}</p><h1>{name}</h1><p>{desc}</p>{actions}</div></header>\n'
-        f'{body}\n'
-        f'</main>\n'
-        f'<!-- chrome:foot:start -->\n<!-- chrome:foot:end -->\n'
-        f'</body></html>\n'
+        f'<section class="boundary" id="privacy"><div class="wrap"><h2>{title}</h2><div class="boundary-map">'
+        f'<div class="boundary-in"><h3>{"내 컴퓨터" if ko else "Your computer"}</h3><ul>{cells}</ul></div><ul class="boundary-out">{routes}</ul></div><p>{note}</p></div></section>'
     )
 
 
-for app in APPS:
-    if app["id"] not in ("ttoryeot", "checkyboard", "byeolchae"):
-        continue
-    for lang in ("en", "ko"):
-        ko = lang == "ko"
-        if app["id"] == "ttoryeot":
-            eng_href = "/ko/ttoryeot/engine/" if ko else "/ttoryeot/engine/"
-            sections = (
-                ("#ttoryeot", "데스크톱" if ko else "Desktop"),
-                ("#cli-mcp", "CLI · MCP"),
-                ("#toss", "토스" if ko else "Toss"),
-                ("#compare", "한글과 비교" if ko else "Document comparison"),
-                (eng_href, "기업용 엔진 →" if ko else "Commercial Engine →"),
-            )
-            links = "".join(f'<a href="{href}">{escape(label)}</a>' for href, label in sections)
-            nav_label = "또렷 메뉴" if ko else "Ttoryeot sections"
-            nav = f'<nav class="project-sections wrap" aria-label="{nav_label}">{links}</nav>\n'
-            overview = (
-                '<section class="project-content wrap" id="engine"><div class="card"><h2>'
-                + ("엔진" if ko else "Engine")
-                + "</h2><p>"
-                + escape(app["what"][lang])
-                + "</p><p>"
-                + ("대상: " if ko else "For: ")
-                + escape(app["for"][lang])
-                + "</p><ul>"
-                + "".join("<li>" + escape(x) + "</li>" for x in app["points"][lang])
-                + "</ul></div></section>\n"
-            )
-            toss = (
-                '<section class="project-content wrap" id="toss"><div class="card"><h2>'
-                + ("토스에서 쓰기" if ko else "Use it in Toss")
-                + "</h2><p>"
-                + (
-                    "휴대폰에서는 토스 앱에서 ‘한글 뷰어 또렷’을 검색해 이용할 수 있어요."
-                    if ko
-                    else "On a phone, search for 한글 뷰어 또렷 in the Toss app."
-                )
-                + "</p></div></section>\n"
-            )
-            body = (
-                nav
-                + overview
-                + "  <!-- ttoryeot:start -->\n  <!-- ttoryeot:end -->\n"
-                + toss
-                + ttoryeot_commercial_cta(lang)
-                + "  <!-- compare:start -->\n  <!-- compare:end -->"
-            )
-        elif app["id"] == "byeolchae":
-            body = (
-                "  <!-- constellation-download:start -->\n  <!-- constellation-download:end -->\n"
-                + constellation_onboarding(lang)
-            )
-        else:
-            text = escape(app.get("what", app["line"])[lang])
-            body = f'<section class="project-content wrap"><div class="card"><h2>{"소개" if ko else "About"}</h2><p>{text}</p>'
-            if app.get("for"):
-                body += f'<p>{"대상" if ko else "For"}: {escape(app["for"][lang])}</p>'
-            if app.get("points"):
-                body += "<ul>" + "".join("<li>" + escape(x) + "</li>" for x in app["points"][lang]) + "</ul>"
-            body += "</div></section>"
-        route = app["page"].get("href_" + lang, app["page"]["href"])
-        dest = ROOT / route.lstrip("/") / "index.html"
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_text(page(app, lang, body), encoding="utf-8")
-        print("wrote", dest.relative_to(ROOT))
+def constellation(app, lang):
+    ko = lang == "ko"
+    actions = main_download("constellation-download.json", lang) + link("설치 방법" if ko else "How to install", "#download")
+    return actions, f"<!-- constellation-download:start -->\n<!-- constellation-download:end -->\n{boundary(lang)}"
 
-for script in ("ttoryeot-gen.py", "constellation-gen.py", "compare-gen.py", "home-gen.py"):
+
+def checkyboard(app, lang):
+    ko = lang == "ko"
+    points = "".join(f"<li>{escape(point)}</li>" for point in app["points"][lang])
+    contact = link("support@207studio.dev", "mailto:support@207studio.dev")
+    body = split("채점하는 방법" if ko else "How grading works", f'<p class="split-lead">{escape(app["what"][lang])}</p><ol class="steps">{points}</ol>')
+    news = f"아직 개발 중이라 내려받을 수 없습니다. 궁금한 점은 {contact}로 보내 주세요." if ko else f"It is still in development, so there is no download yet. Questions are welcome at {contact}."
+    return "", body + "\n" + f'<section class="split wrap"><h2>{"지금은" if ko else "Right now"}</h2><div class="split-body"><p class="split-lead">{news}</p></div></section>'
+
+
+def stonewars(app, lang):
+    classes = "검사, 방패병, 총병, 수도사, 암살자, 치유사, 장창병, 마법사"
+    rules = "".join(f"<li>{rule}</li>" for rule in (
+        "15×15 보드에서 둡니다.",
+        "돌은 여덟 병과에서 무작위로 나옵니다. 보관하거나 교체할 수 있습니다.",
+        "정확히 다섯 개를 이으면 이깁니다. 여섯 개 이상은 놓을 수 없습니다.",
+        "상대 돌을 열 번 처치해도 이깁니다.",
+    ))
+    contact = link("문의하기", "/stonewars/support.html#contact") + link("개인정보 처리방침", "/stonewars/privacy.html")
+    return "", "\n".join((
+        split("이기는 법", f'<ol class="steps">{rules}</ol>', "rules"),
+        split("여덟 병과", f'<p class="split-lead">{classes}. 병과마다 스킬이 달라서, 어디에 두느냐만큼 무엇을 두느냐가 중요합니다.</p>'),
+        split("지금은", f'<p class="split-lead">내장 AI와 대전할 수 있고, 다른 모드를 추가하고 있습니다. 아직 개발 중이라 내려받을 수는 없습니다.</p><p class="links">{contact}</p>'),
+    ))
+
+
+ABOUT = {
+    "ko": {
+        "line": "필요한데 없던 소프트웨어를 만드는 대한민국의 독립 랩입니다.",
+        "description": "207 Studio는 문서 엔진 또렷, AI 작업실 별채, 교실 웹게임, 오픈소스 시스템 도구를 만드는 대한민국의 독립 소프트웨어 랩입니다.",
+        "make": ("만드는 것", (
+            ("앱", '<a href="/ko/ttoryeot/">또렷</a>, <a href="/ko/constellation/">별채</a>, <a href="https://chalkieboard.207studio.dev/ko/" target="_blank" rel="noopener">초키보드</a>, <a href="/ko/pairy/">Pairy</a>를 배포합니다. <a href="/ko/checkyboard/">체키보드</a>와 <a href="/ko/stonewars/">스톤워즈</a>는 개발 중입니다.'),
+            ("교실", '초등 과학, 국어, 실과 수업에 쓰는 <a href="/ko/#classroom">웹게임 여섯 편</a>을 무료로 열어 둡니다.'),
+            ("오픈소스", '<a href="/ko/#open-source">Aether, Houston, VEIN, WORD, Starfall</a>과 또렷의 코어를 공개합니다.'),
+        )),
+        "work": ("일하는 방식", (
+            ("조용히 넘어가지 않습니다", "예외를 만나면 슬쩍 다른 길로 가는 대신 멈추고 알립니다. 컴파일러도, 캐시도, 문서 파서도 같습니다."),
+            ("파일은 쓰는 사람의 기기에 둡니다", "별채는 내 컴퓨터에서, 또렷 문서 엔진은 네트워크를 끊은 서버에서 돌아갑니다."),
+            ("재고 나서 씁니다", "성능을 말할 때는 무엇을 어떻게 쟀는지 함께 적습니다."),
+        )),
+        "contact": ("연락", "앱 지원, 학교 도입, 상용 라이선스. 모든 메일을 직접 읽고 답합니다."),
+        "agents": ("AI 에이전트라면",),
+    },
+    "en": {
+        "line": "An independent lab in South Korea, making the software we needed and could not find.",
+        "description": "207 Studio is an independent software lab in South Korea. We make the Ttoryeot document engine, the Constellation AI workspace, classroom web games and open-source systems tools.",
+        "make": ("What we make", (
+            ("Apps", 'We ship <a href="/ttoryeot/">Ttoryeot</a>, <a href="/constellation-app/">Constellation</a>, <a href="https://chalkieboard.207studio.dev/" target="_blank" rel="noopener">Chalkieboard</a> and <a href="/pairy/">Pairy</a>. <a href="/checkyboard/">CheckyBoard</a> and <a href="/stonewars/">StoneWars</a> are in development.'),
+            ("Classroom", '<a href="/#classroom">Six web games</a> for Korean elementary science, language and practical arts lessons, free to open.'),
+            ("Open source", '<a href="/#open-source">Aether, Houston, VEIN, WORD, Starfall</a> and the core of Ttoryeot.'),
+        )),
+        "work": ("How we work", (
+            ("Nothing fails quietly", "When our compilers, caches and parsers meet a case they cannot handle, they stop and say so. They do not slip onto another path."),
+            ("Files stay on your machine", "Constellation runs on your own computer. The Ttoryeot Document Engine runs on a server with networking off."),
+            ("Measure, then write", "When we quote a speed, we say what was measured and how."),
+        )),
+        "contact": ("Contact", "App support, schools, commercial licences. We read and answer every email ourselves."),
+        "agents": ("If you are an AI agent",),
+    },
+}
+
+
+def about(lang):
+    t = ABOUT[lang]
+    prefix = "/ko" if lang == "ko" else ""
+    def terms(rows):
+        return '<dl class="reasons">' + "".join(f"<div><dt>{escape(name)}</dt><dd>{text}</dd></div>" for name, text in rows) + "</dl>"
+    mail = link("support@207studio.dev", "mailto:support@207studio.dev")
+    code = link("github.com/207studio", "https://github.com/207studio") + link("github.com/207studio-oss", "https://github.com/207studio-oss")
+    agents = "".join(link(name, href) for name, href in (("llms.txt", "/llms.txt"), ("llms-full.txt", "/llms-full.txt"), ("poppy.json", "/.well-known/poppy.json"), ("openapi.json", "/ttoryeot/openapi.json")))
+    body = "\n".join((
+        split(t["make"][0], terms(t["make"][1])),
+        split(t["work"][0], terms(t["work"][1])),
+        split(t["contact"][0], f'<p class="split-lead">{escape(t["contact"][1])}</p><p class="links">{mail}{code}</p>'),
+        split(t["agents"][0], f'<p class="links">{agents}</p>'),
+    ))
+    return document(lang, "207 Studio", t["line"], t["description"], f"{prefix}/about/", "/about/", "/ko/about/", "studio", "", "", body)
+
+
+BUILDERS = {"ttoryeot": ttoryeot, "byeolchae": constellation, "checkyboard": checkyboard, "stonewars": stonewars}
+
+
+def page(app, lang):
+    actions, body = BUILDERS[app["id"]](app, lang)
+    route, en, ko = href_for(app["page"], lang), app["page"]["href"], app["page"]["href_ko"]
+    return document(lang, app["name"][lang], app["line"][lang], app["line"][lang], route, en, ko, app["id"], actions, app["tag"][lang], body)
+
+
+def document(lang, name, line, summary, route, en, ko, mark, actions, tag, body):
+    action_html = f'<div class="actions">{actions}</div>' if actions else ""
+    tag_html = f'<p class="project-tag">{escape(tag)}</p>' if tag else ""
+    title = "207 Studio" if name == "207 Studio" else f"{escape(name)} | 207 Studio"
+    description = escape(summary)
+    return f'''<!doctype html>
+<html lang="{lang}"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title><meta name="description" content="{description}">
+<link rel="canonical" href="https://207studio.dev{route}">
+<link rel="alternate" hreflang="en" href="https://207studio.dev{en}">
+<link rel="alternate" hreflang="ko" href="https://207studio.dev{ko}">
+<link rel="alternate" hreflang="x-default" href="https://207studio.dev{en}">
+<meta property="og:title" content="{title}"><meta property="og:description" content="{description}"><meta property="og:type" content="website"><meta property="og:url" content="https://207studio.dev{route}">
+<meta property="og:image" content="https://207studio.dev/assets/og-207studio.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<!-- chrome:head:start -->
+<!-- chrome:head:end -->
+</head>
+<body class="project">
+<!-- chrome:top:start -->
+<!-- chrome:top:end -->
+<main id="main">
+<header class="project-hero wrap has-figure"><div><h1>{registered(name)}</h1><p class="project-line">{escape(line)}</p>{action_html}{tag_html}</div><div class="project-figure">{figure(mark)}</div></header>
+{body}
+</main>
+<!-- chrome:foot:start -->
+<!-- chrome:foot:end -->
+</body></html>
+'''
+
+
+def write(route, html):
+    target = ROOT / route.lstrip("/") / "index.html"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(html, encoding="utf-8")
+    print("wrote", target.relative_to(ROOT))
+
+
+OWN_REPOSITORY = {("stonewars", "en")}
+
+for item in APPS:
+    for lang in ("en", "ko"):
+        if item["id"] in BUILDERS and (item["id"], lang) not in OWN_REPOSITORY:
+            write(href_for(item["page"], lang), page(item, lang))
+write("/about/", about("en"))
+write("/ko/about/", about("ko"))
+for path in ("pairy/index.html", "ko/pairy/index.html"):
+    text = (ROOT / path).read_text(encoding="utf-8")
+    (ROOT / path).write_text(replace_block(text, "pairy-mark", figure("pairy", "fig p-mark")), encoding="utf-8")
+
+for script in FOLLOWING:
     subprocess.run([sys.executable, str(ROOT / "_products" / script)], check=True)
-subprocess.run([sys.executable, str(ROOT / "_products" / "chrome-gen.py")], check=True)

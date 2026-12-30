@@ -1,158 +1,87 @@
 <!doctype html>
 <html lang="ko"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>또렷 문서 엔진 (기업 · 서버용) | 207 Studio</title><meta name="description" content="한/글 없는 Linux Docker 컨테이너와 폐쇄망에서 HWP 5·HWPX·HML을 RAG JSON·Markdown·PDF·PNG로 변환하고 서식 유지 치환을 지원하는 상용 문서 엔진입니다.">
+<title>또렷 문서 엔진 | 207 Studio</title><meta name="description" content="HWP 5·HWPX·HML을 Markdown, JSON, PDF, PNG로 바꾸고 양식을 채우는 Linux Docker 서버입니다. 한글 없이, 폐쇄망에서 동작합니다. 30일 무료 평가.">
 <link rel="canonical" href="https://207studio.dev/ko/ttoryeot/engine/">
 <link rel="alternate" hreflang="en" href="https://207studio.dev/ttoryeot/engine/">
 <link rel="alternate" hreflang="ko" href="https://207studio.dev/ko/ttoryeot/engine/">
 <link rel="alternate" hreflang="x-default" href="https://207studio.dev/ttoryeot/engine/">
-<meta property="og:title" content="또렷 문서 엔진 (기업 · 서버용) | 207 Studio"><meta property="og:description" content="폐쇄망 Linux Docker 컨테이너용 HWP 5·HWPX·HML RAG 추출·PDF/PNG 렌더·서식 유지 치환 엔진. 30일 무료 평가 바로 실행."><meta property="og:type" content="website"><meta property="og:url" content="https://207studio.dev/ko/ttoryeot/engine/">
+<meta property="og:title" content="또렷 문서 엔진 | 207 Studio"><meta property="og:description" content="HWP 5·HWPX·HML을 Markdown, JSON, PDF, PNG로 바꾸고 양식을 채우는 Linux Docker 서버입니다. 한글 없이, 폐쇄망에서 동작합니다. 30일 무료 평가."><meta property="og:image" content="https://207studio.dev/assets/og-207studio.png"><meta name="twitter:card" content="summary_large_image"><meta property="og:type" content="website"><meta property="og:url" content="https://207studio.dev/ko/ttoryeot/engine/">
 <link rel="icon" href="/favicon.ico">
 <!-- chrome:head:start -->
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d0e11" media="(prefers-color-scheme: dark)">
-<link rel="preload" href="/assets/fonts/dm-sans-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#eef2f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a1416" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/assets/look.js"></script>
 <link rel="stylesheet" href="/assets/fonts/pretendard.css">
-<link rel="stylesheet" href="/assets/site-tokens.css?v=20261230-2">
-<link rel="stylesheet" href="/assets/site.css?v=20261230-2">
-<link rel="stylesheet" href="/assets/site-project.css?v=20261230-2">
+<link rel="stylesheet" href="/assets/site-tokens.css?v=20261230-5">
+<link rel="stylesheet" href="/assets/site.css?v=20261230-5">
+<link rel="stylesheet" href="/assets/site-project.css?v=20261230-5">
 <!-- chrome:head:end -->
 </head>
 <body class="project">
 <!-- chrome:top:start -->
 <a class="skip" href="#main">본문으로 건너뛰기</a>
 <header class="head" data-head><div class="head-in">
-<a class="pill brand" href="/ko/" aria-label="207 Studio"><span class="brand-star"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1c.4 5.6 2.6 8 11 11-8.4 3-10.6 5.4-11 11-.4-5.6-2.6-8-11-11 8.4-3 10.6-5.4 11-11z"/></svg></span><span class="brand-word">207 Studio</span></a>
-<nav class="pill head-nav" aria-label="주 메뉴"><a href="/ko/#onboarding">시작하기</a><a href="/ko/#work">앱</a><a href="/ko/#classroom">교실 웹게임</a><a href="/ko/#open-source">오픈소스</a><a href="/ko/about/">소개</a></nav>
+<a class="pill brand" href="/ko/" aria-label="207 Studio"><span class="brand-star"><svg viewBox="-3 0 30 24" aria-hidden="true" focusable="false"><path class="fa" d="M12 1c.4 5.6 2.6 8 11 11-8.4 3-10.6 5.4-11 11-.4-5.6-2.6-8-11-11 8.4-3 10.6-5.4 11-11z"/><path class="fb" d="M12 1c.4 5.6 2.6 8 11 11-8.4 3-10.6 5.4-11 11-.4-5.6-2.6-8-11-11 8.4-3 10.6-5.4 11-11z"/></svg></span><span class="brand-word">207 Studio</span></a>
 <span class="head-gap"></span>
-<a class="pill" href="/ttoryeot/engine/" lang="en" hreflang="en">English</a>
-<details class="menu" data-menu><summary class="round" aria-label="메뉴"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14M5 12h14M5 16h14"/></svg></summary>
-<div class="menu-pop">
-<div class="menu-nav-only"><a href="/ko/#onboarding">시작하기</a><a href="/ko/#work">앱</a><a href="/ko/#classroom">교실 웹게임</a><a href="/ko/#open-source">오픈소스</a><a href="/ko/about/">소개</a></div>
-<p class="menu-label js-only">화면</p>
-<div class="seg js-only" role="group" aria-label="화면"><button type="button" data-look-set="system" aria-pressed="false">시스템</button><button type="button" data-look-set="paper" aria-pressed="false">밝게</button><button type="button" data-look-set="night" aria-pressed="false">어둡게</button></div>
-<p class="menu-label">스튜디오</p>
-<a href="/ko/blog/">글</a>
-<a href="https://github.com/207studio" target="_blank" rel="noopener">GitHub</a><a href="mailto:support@207studio.dev">문의</a><a href="/llms.txt">llms.txt</a>
-<p class="menu-label">법적 고지</p>
-<a href="/legal/privacy/">개인정보 처리방침</a><a href="/legal/terms/">이용약관</a><a href="/legal/refunds/">환불 정책</a>
-</div></details></div></header>
+<nav class="pill head-nav" aria-label="주 메뉴"><a href="/ko/#work">앱</a><a href="/ko/#classroom">교실</a><a href="/ko/#open-source">오픈소스</a><a href="/ko/blog/">글</a><a href="/ko/about/">소개</a></nav>
+<a class="pill head-lang" href="/ttoryeot/engine/" lang="en" hreflang="en">English</a>
+<button type="button" class="round head-look js-only" data-look-toggle aria-label="밝은 화면과 어두운 화면 바꾸기"><svg viewBox="0 0 30 20" aria-hidden="true"><circle class="fa" cx="11" cy="10" r="8"/><circle class="fb" cx="19" cy="10" r="8"/></svg></button>
+<details class="menu menu-narrow" data-menu><summary class="round" aria-label="메뉴"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16M4 15h16"/></svg></summary>
+<div class="menu-pop"><a href="/ko/#work">앱</a><a href="/ko/#classroom">교실</a><a href="/ko/#open-source">오픈소스</a><a href="/ko/blog/">글</a><a href="/ko/about/">소개</a><div class="seg js-only" role="group" aria-label="화면"><button type="button" data-look-set="system" aria-pressed="false">시스템</button><button type="button" data-look-set="paper" aria-pressed="false">밝게</button><button type="button" data-look-set="night" aria-pressed="false">어둡게</button></div></div></details></div></header>
 <!-- chrome:top:end -->
+<!-- engine:start -->
 <main id="main">
-  <header class="project-hero wrap has-tile">
-    <span class="tile" aria-hidden="true"><img src="/assets/apps/ttoryeot/icon-216.webp" alt=""></span>
-    <div>
-      <p class="eyebrow">Ttoryeot Document Engine v1.0 · 기업 · 서버용 B2B</p>
-      <h1>또렷 문서 엔진</h1>
-      <p>한/글 없이 Linux Docker 컨테이너와 폐쇄망에서 HWP 5·HWPX·HML을 병합셀 보존 RAG JSON·Markdown·PDF·PNG로 바꾸고, 서식을 유지해 양식 텍스트를 채웁니다.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="/ko/ttoryeot/quote/">1분 견적서 · 평가판 신청</a>
-        <a class="btn" href="#eval">실행 예시 보기 ↓</a>
-      </div>
-    </div>
-  </header>
-  <nav class="project-sections wrap" aria-label="또렷 문서 엔진 메뉴">
-    <a href="#eval">평가 · 실행 예시</a>
-    <a href="#features">구조 · 신뢰성</a>
-    <a href="#pricing">요금표</a>
-    <a href="#api">API · SDK</a>
-    <a href="/ko/ttoryeot/">개인용 무료 앱 →</a>
-  </nav>
-
-  <section class="project-content wrap" id="eval">
-    <div class="card">
-      <h2>30일 무료 평가 · Docker 실행 예시</h2>
-      <p>아래 견적서 페이지나 이메일(<code>support@207studio.dev</code>)로 요청하시면 비운영 환경 30일 무료 평가용 Docker 이미지 패키지를 전달해 드립니다. 문서 파일은 외부로 전송되지 않습니다.</p>
-      <pre><code>docker run --rm -p 127.0.0.1:8080:8080 \
+<header class="project-hero wrap has-figure"><div><h1><span class="reg" data-t="또렷 문서 엔진">또렷 문서 엔진</span></h1><p class="project-line">HWP를 Markdown, JSON, PDF, PNG로 바꾸는 서버. 한글 없이, 인터넷 없이 돌아갑니다.</p>
+<div class="actions"><a class="btn btn-primary" href="/ko/ttoryeot/quote/">1분 견적서</a><a class="text-link" href="#eval">먼저 돌려 보기</a></div><p class="project-tag">Linux Docker, v1.0. HWP 5·HWPX·HML</p></div><div class="project-figure"><svg class="fig" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><path class="sb" stroke-width="24" d="M68 40h100v120H68z"/><path class="fa" d="M16 40h84v25h-58v70h58v25h-84z"/></svg></div></header>
+<section class="calls wrap" id="api" aria-labelledby="calls-title"><h2 id="calls-title">무엇으로 바꿀까요?</h2>
+<div class="asks" data-finder>
+<h3 class="ask"><button type="button" data-ask aria-expanded="true" aria-controls="call-markdown">표를 살려 Markdown으로</button></h3>
+<div class="ask-panel" id="call-markdown"><p class="ask-name">POST /v1/extract</p><div class="ask-body"><p class="ask-line">병합한 셀까지 보존한 Markdown을 돌려줍니다. 검색과 RAG에 바로 넣을 수 있습니다.</p><div class="term" data-copy><div class="term-bar"><button type="button" class="term-copy js-only" data-copy-button data-done="복사됨">복사</button></div><pre tabindex="0"><code>curl -s --data-binary @notice.hwp \
+  &quot;http://127.0.0.1:8080/v1/extract?format=markdown&amp;mode=layout&quot;</code></pre></div></div></div>
+<h3 class="ask"><button type="button" data-ask aria-expanded="true" aria-controls="call-json">구조를 담은 JSON으로</button></h3>
+<div class="ask-panel" id="call-json"><p class="ask-name">POST /v1/extract</p><div class="ask-body"><p class="ask-line">문서 구조를 ttoryeot.doc/v1 스키마의 JSON으로 돌려줍니다.</p><div class="term" data-copy><div class="term-bar"><button type="button" class="term-copy js-only" data-copy-button data-done="복사됨">복사</button></div><pre tabindex="0"><code>curl -s --data-binary @notice.hwp \
+  &quot;http://127.0.0.1:8080/v1/extract?format=json&amp;mode=layout&quot;</code></pre></div></div></div>
+<h3 class="ask"><button type="button" data-ask aria-expanded="true" aria-controls="call-pdf">PDF로</button></h3>
+<div class="ask-panel" id="call-pdf"><p class="ask-name">POST /v1/render/pdf</p><div class="ask-body"><p class="ask-line">문서를 PDF로 그립니다. pages로 필요한 쪽만 고를 수 있습니다.</p><div class="term" data-copy><div class="term-bar"><button type="button" class="term-copy js-only" data-copy-button data-done="복사됨">복사</button></div><pre tabindex="0"><code>curl -s --data-binary @notice.hwp \
+  &quot;http://127.0.0.1:8080/v1/render/pdf&quot; -o out.pdf</code></pre></div></div></div>
+<h3 class="ask"><button type="button" data-ask aria-expanded="true" aria-controls="call-png">쪽 이미지로</button></h3>
+<div class="ask-panel" id="call-png"><p class="ask-name">POST /v1/render/png</p><div class="ask-body"><p class="ask-line">한 쪽을 PNG로 그립니다. 해상도는 1200dpi까지 정할 수 있습니다.</p><div class="term" data-copy><div class="term-bar"><button type="button" class="term-copy js-only" data-copy-button data-done="복사됨">복사</button></div><pre tabindex="0"><code>curl -s --data-binary @notice.hwp \
+  &quot;http://127.0.0.1:8080/v1/render/png?page=1&amp;dpi=144&quot; -o page1.png</code></pre></div></div></div>
+<h3 class="ask"><button type="button" data-ask aria-expanded="true" aria-controls="call-fill">양식의 빈칸 채우기</button></h3>
+<div class="ask-panel" id="call-fill"><p class="ask-name">POST /v1/fill</p><div class="ask-body"><p class="ask-line">지정한 문구를 글자·문단·표 서식 그대로 바꿔 같은 형식의 파일로 돌려줍니다. Business 플랜부터 제공합니다.</p><div class="term" data-copy><div class="term-bar"><button type="button" class="term-copy js-only" data-copy-button data-done="복사됨">복사</button></div><pre tabindex="0"><code>{
+  &quot;document_base64&quot;: &quot;…&quot;,
+  &quot;replacements&quot;: [
+    { &quot;search&quot;: &quot;{{이름}}&quot;, &quot;replacement&quot;: &quot;홍길동&quot; }
+  ]
+}</code></pre></div></div></div>
+</div>
+<p class="links"><a class="text-link" href="/ttoryeot/openapi.json">OpenAPI 3.1 명세</a><a class="text-link" href="/ko/ttoryeot/#compare">한글 12.30과 출력 비교</a></p></section>
+<section class="zero" id="offline"><div class="wrap"><h2><b>0 B</b> <span>밖으로 나가는 데이터.</span></h2><p>엔진도, 오프라인 서명 라이선스 파일도 외부 서버에 연결하지 않습니다. <code>docker run --network none</code>에서 그대로 동작합니다.</p></div></section>
+<section class="split wrap" id="eval"><h2>30일 무료 평가</h2><div class="split-body"><p class="split-lead">견적서 페이지나 이메일로 요청하시면 비운영 환경에서 30일 동안 쓸 수 있는 Docker 이미지를 보내 드립니다. 가지고 계신 문서로 바로 품질을 확인해 보세요.</p><div class="term" data-copy><div class="term-bar"><span class="term-label">실행하고 상태 확인</span><button type="button" class="term-copy js-only" data-copy-button data-done="복사됨">복사</button></div><pre tabindex="0"><code>docker run --rm -p 127.0.0.1:8080:8080 \
   -e TTORYEOT_EVAL_UNLICENSED=true \
-  ttoryeot/engine:1.0 serve</code></pre>
-      <p class="small">컨테이너가 뜨면 보유 중인 HWP·HWPX 파일로 바로 추출·변환 품질을 확인해 보세요.</p>
-      <pre><code># 상태 확인
-curl -s http://127.0.0.1:8080/healthz
+  ttoryeot/engine:1.0 serve
 
-# 병합셀 보존 RAG Markdown / 구조화 JSON 추출
-curl -s --data-binary @공고문.hwp "http://127.0.0.1:8080/v1/extract?format=markdown&amp;mode=layout"
-curl -s --data-binary @공고문.hwp "http://127.0.0.1:8080/v1/extract?format=json&amp;mode=layout"
-
-# PDF · PNG 변환
-curl -s --data-binary @공고문.hwp "http://127.0.0.1:8080/v1/render/pdf" -o out.pdf
-curl -s --data-binary @공고문.hwp "http://127.0.0.1:8080/v1/render/png?page=1&amp;dpi=144" -o page1.png</code></pre>
-      <div class="actions small">
-        <a class="btn btn-small" href="/ttoryeot/openapi.json" target="_blank" rel="noopener">OpenAPI 3.1 명세 보기 <span aria-hidden="true">↗</span></a>
-        <a class="text-link" href="/ko/ttoryeot/#compare">한글 12.30과 출력 비교 보기 →</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="project-content wrap" id="features">
-    <div class="card">
-      <h2>기업 · 공공 폐쇄망에 맞춘 설계</h2>
-      <ul>
-        <li><strong>외부 통신 0 (완전 폐쇄망):</strong> 상용 엔진과 오프라인 서명 라이선스 파일(<code>ttoryeot.lic</code>)은 외부 서버에 일절 연결하지 않습니다. <code>docker run --network none</code> 환경에서 그대로 동작합니다.</li>
-        <li><strong>처리량 무제한 · 정액제:</strong> 문서 수·쪽 수 종량 과금이 없고, 매출 연동 로열티(0%)나 회계 감사권도 없습니다.</li>
-        <li><strong>오픈코어 지속성 (벤더 락인 0):</strong> 핵심 파서·레이아웃·렌더러 코어가 <a href="https://github.com/207studio-oss/ttoryeot" target="_blank" rel="noopener">GitHub(AGPL-3.0)</a>에 공개되어 있어, 1인 벤더 리스크나 포맷 락인 걱정 없이 장기 운용할 수 있습니다.</li>
-        <li><strong>글꼴 권리 분리 (BYOF):</strong> 한컴 글꼴을 포함하지 않습니다. Noto CJK·Liberation 기본 글꼴이 내장되어 있으며, 보유 글꼴 폴더를 <code>/fonts:ro</code>로 마운트하면 즉시 반영됩니다.</li>
-        <li><strong>서식 유지 양식 치환 (<code>/v1/fill</code>):</strong> HWPX·HML·비암호화 HWP 5 문서의 지정 문구를 글자·문단·표 서식을 유지한 채 치환해 같은 형식으로 반환합니다.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="project-content wrap" id="pricing">
-    <div class="card">
-      <h2>요금표 <span class="small">(부가세 별도)</span></h2>
-      <dl class="tt-pricing">
-        <div>
-          <dt>Evaluation</dt>
-          <dd>무료 (30일)</dd>
-          <dd class="muted">이메일 또는 견적서 페이지 요청 시 30일 평가용 Docker 이미지 전달 (비운영 환경)</dd>
-        </div>
-        <div>
-          <dt>Starter</dt>
-          <dd>월 19,000원 (카드 전용)<br>연 190,000원 (2개월 할인)</dd>
-          <dd class="muted">프로덕션 서버 1대 (8 vCPU 이하), RAG JSON/Markdown, PDF/PNG, Python/Node SDK, C ABI v1, AGPL 면제 · 이메일 3영업일 이내 답변</dd>
-        </div>
-        <div>
-          <dt>Business</dt>
-          <dd>월 99,000원 (카드 전용)<br>연 990,000원 (2개월 할인)</dd>
-          <dd class="muted">프로덕션 서버 4대 (32 vCPU 이하), Starter 전 기능 + HWP 5·HWPX·HML 치환 API(<code>/v1/fill</code>) · 이메일 익영업일 답변, 재현 문서 우선 검토</dd>
-        </div>
-        <div>
-          <dt>Enterprise / SI / OEM</dt>
-          <dd>별도 문의</dd>
-          <dd class="muted">단일 법인 무제한 배포, 폐쇄망 설치팩, SI 납품·제품 내장 재배포(OEM), 소스 에스크로(SW 임치), LTS</dd>
-        </div>
-      </dl>
-      <p class="qt-note"><strong>결제 안내:</strong> 월간 플랜(월 19,000원 · 99,000원)은 준비 중인 국내 원화 카드 자동결제 전용이며, 전자세금계산서·계좌이체는 <strong>연간 선납(2개월 할인) 및 Enterprise</strong>부터 지원합니다.</p>
-      <div class="actions small">
-        <a class="btn btn-primary btn-small" href="/ko/ttoryeot/quote/">1분 견적서 · 세금계산서 신청</a>
-        <a class="btn btn-small" href="mailto:support@207studio.dev?subject=%5B%EB%98%90%EB%A0%B7%20%EC%83%81%EC%9A%A9%5D%20%EB%8F%84%EC%9E%85%20%EB%AC%B8%EC%9D%98">이메일 문의</a>
-        <a class="text-link" href="https://github.com/207studio-oss/ttoryeot/blob/main/COMMERCIAL-LICENSE.md" target="_blank" rel="noopener">상용 라이선스 전문 <span aria-hidden="true">↗</span></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="project-content wrap" id="api">
-    <div class="card">
-      <h2>연동 인터페이스</h2>
-      <ul>
-        <li><strong>HTTP REST API (Docker):</strong> <code>/v1/extract</code>, <code>/v1/render/pdf</code>, <code>/v1/render/png</code>, <code>/v1/fill</code>, <code>/healthz</code>, <code>/metrics</code>, <code>/openapi.json</code> — Java(전자정부프레임워크)·Python·Node·Go 어디서든 바로 호출.</li>
-        <li><strong>Python · Node SDK (외부 의존성 0):</strong> <code>sdk/python</code>(LangChain·LlamaIndex 로더 포함)과 <code>sdk/node</code> 클라이언트 제공.</li>
-        <li><strong>C ABI v1 (<code>ttoryeot-capi</code>):</strong> C/C++/C#/Python <code>ctypes</code> 직접 임베딩용 네이티브 라이브러리(전 진입점 패닉 차단).</li>
-      </ul>
-      <p class="small muted">개인 PC에서 한글 파일을 무료로 열어 보거나 편집하려면 <a href="/ko/ttoryeot/">개인용 또렷 데스크톱·CLI·MCP 안내 페이지</a>를 이용해 주세요.</p>
-    </div>
-  </section>
+curl -s http://127.0.0.1:8080/healthz</code></pre></div></div></section>
+<section class="split wrap" id="features"><h2>운영하는 쪽에서 보면</h2><div class="split-body"><dl class="reasons"><div><dt>정액제</dt><dd>문서 수와 쪽 수에 제한이 없습니다. 매출 연동 로열티도, 회계 감사권도 없습니다.</dd></div><div><dt>공개된 코어</dt><dd>파서, 레이아웃, 렌더러가 GitHub에 AGPL-3.0으로 공개되어 있습니다. 공급사가 하나라서 생기는 위험을 줄입니다.</dd></div><div><dt>글꼴은 가져오는 대로</dt><dd>한컴 글꼴은 들어 있지 않습니다. Noto CJK와 Liberation을 내장했고, 보유한 글꼴 폴더를 /fonts:ro로 연결하면 바로 씁니다.</dd></div><div><dt>어디서든 호출</dt><dd>HTTP API라 Java(전자정부프레임워크), Python, Node, Go에서 바로 부릅니다. 외부 의존성 없는 Python·Node SDK가 있고, Python SDK에는 LangChain·LlamaIndex 로더가 들어 있습니다.</dd></div><div><dt>직접 내장</dt><dd>C ABI v1(ttoryeot-capi)로 C, C++, C#, Python ctypes에 넣을 수 있습니다. 모든 진입점에서 패닉을 막습니다.</dd></div><div><dt>관측</dt><dd>/healthz로 상태와 라이선스를, /metrics로 Prometheus 지표를 봅니다.</dd></div></dl></div></section>
+<section class="pricing wrap" id="pricing"><header class="compare-head"><h2>요금</h2><div><p>부가세 별도. 연간 요금은 2개월 할인가입니다.</p></div></header>
+<ul class="plans"><li><h3>Evaluation</h3><p class="plan-price">무료</p><p class="plan-period">30일</p><p>비운영 환경에서 모든 기능을 평가합니다.</p><a class="text-link" href="/ko/ttoryeot/quote/?plan=evaluation">견적서 만들기</a></li><li><h3>Starter</h3><p class="plan-price">190,000원</p><p class="plan-period">1년. 월 19,000원</p><p>운영 서버 1대, 8 vCPU까지. 추출, PDF·PNG, SDK, C ABI, AGPL 면제. 이메일은 3영업일 안에 답합니다.</p><a class="text-link" href="/ko/ttoryeot/quote/?plan=starter-year">견적서 만들기</a></li><li><h3>Business</h3><p class="plan-price">990,000원</p><p class="plan-period">1년. 월 99,000원</p><p>운영 서버 4대, 32 vCPU까지. Starter 전체에 양식 채우기 API. 다음 영업일에 답하고, 재현 문서를 먼저 봅니다.</p><a class="text-link" href="/ko/ttoryeot/quote/?plan=business-year">견적서 만들기</a></li><li><h3>Enterprise·SI·OEM</h3><p class="plan-price">문의</p><p class="plan-period">계약</p><p>단일 법인 무제한 배포, 폐쇄망 설치팩, 납품과 제품 내장, 소스 에스크로, LTS.</p><a class="text-link" href="/ko/ttoryeot/quote/?plan=enterprise">견적서 만들기</a></li></ul>
+<p class="pricing-note">월간 요금은 준비 중인 국내 카드 자동결제 전용입니다. 전자세금계산서와 계좌이체는 연간 선납과 Enterprise부터 됩니다.</p>
+<p class="links"><a class="text-link" href="https://github.com/207studio-oss/ttoryeot/blob/main/COMMERCIAL-LICENSE.md" target="_blank" rel="noopener">상용 라이선스 전문</a><a class="text-link" href="mailto:support@207studio.dev?subject=%5B%EB%98%90%EB%A0%B7%20%EC%83%81%EC%9A%A9%5D%20%EB%8F%84%EC%9E%85%20%EB%AC%B8%EC%9D%98">이메일로 문의</a></p>
+<p class="pricing-note">개인 PC에서 파일을 열거나 고치는 일이라면 <a class="text-link" href="/ko/ttoryeot/">무료 데스크톱 앱</a>이면 됩니다.</p></section>
 </main>
+<!-- engine:end -->
 <!-- chrome:foot:start -->
 <footer class="foot"><div class="wrap"><div class="foot-grid">
-<div class="foot-brand"><a href="/ko/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1c.4 5.6 2.6 8 11 11-8.4 3-10.6 5.4-11 11-.4-5.6-2.6-8-11-11 8.4-3 10.6-5.4 11-11z"/></svg>207 Studio</a><p>문서 엔진, 로컬 AI 작업실, 교실 웹게임, 오픈소스 시스템 도구를 만드는 대한민국의 독립 소프트웨어 랩.</p></div>
+<div class="foot-brand"><p>대한민국의 독립 소프트웨어 랩.</p><a href="mailto:support@207studio.dev">support@207studio.dev</a></div>
 <nav class="foot-work" aria-label="앱"><h2>앱</h2><a href="/ko/ttoryeot/">또렷</a><a href="/ko/constellation/">별채</a><a href="https://chalkieboard.207studio.dev/ko/" target="_blank" rel="noopener">초키보드</a><a href="/ko/pairy/">Pairy</a><a href="/ko/checkyboard/">체키보드</a><a href="/ko/stonewars/">스톤워즈</a></nav>
-<nav aria-label="스튜디오"><h2>스튜디오</h2><a href="/ko/#classroom">교실 웹게임</a><a href="/ko/#open-source">오픈소스</a><a href="/ko/about/">소개</a><a href="/ko/blog/">글</a><a href="https://github.com/207studio" target="_blank" rel="noopener">GitHub</a><a href="mailto:support@207studio.dev">문의</a><a href="/llms.txt">llms.txt</a></nav>
+<nav aria-label="스튜디오"><h2>스튜디오</h2><a href="/ko/#classroom">교실</a><a href="/ko/#open-source">오픈소스</a><a href="/ko/about/">소개</a><a href="/ko/blog/">글</a><a href="https://github.com/207studio" target="_blank" rel="noopener">GitHub</a><a href="/llms.txt">llms.txt</a></nav>
 <nav aria-label="법적 고지"><h2>법적 고지</h2><a href="/legal/privacy/">개인정보 처리방침</a><a href="/legal/terms/">이용약관</a><a href="/legal/refunds/">환불 정책</a></nav>
-</div><div class="foot-bottom"><span>© 2026 207 Studio · 대한민국</span><a href="/" lang="en" hreflang="en">English</a></div></div></footer>
-<script src="/assets/site.js" defer></script>
+</div><div class="foot-bottom"><span>© 2026 207 Studio · 대한민국</span><div class="seg js-only" role="group" aria-label="화면"><button type="button" data-look-set="system" aria-pressed="false">시스템</button><button type="button" data-look-set="paper" aria-pressed="false">밝게</button><button type="button" data-look-set="night" aria-pressed="false">어둡게</button></div><a href="/" lang="en" hreflang="en">English</a></div></div>
+<div class="foot-mark" aria-hidden="true"><span class="press" data-t="207">207</span></div></footer>
+<script src="/assets/site.js?v=20261230-5" defer></script>
+<script src="/assets/finder.js?v=20261230-5" defer></script>
 <!-- chrome:foot:end -->
 </body></html>
