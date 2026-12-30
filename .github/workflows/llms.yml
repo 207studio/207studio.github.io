@@ -13,6 +13,8 @@ jobs:
       - name: llms.txt matches site-data.json
         run: python3 _products/gen/check_llms.py
       - name: Redesigned page structure
-        run: python3 _products/tools/check-pages.py
+        run: python3 _products/tools/check-pages.py --all
       - name: Redesign colour tokens
         run: python3 _products/tools/check-tokens.py --colours
+      - name: Release tests
+        run: python3 -m unittest discover -s _products/tests -v
