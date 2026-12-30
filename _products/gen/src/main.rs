@@ -865,7 +865,19 @@ fn render_sitemap(data: &SiteData, posts: &[Post]) -> String {
             esc(&lastmod)
         ));
     }
-    for page in ["ttoryeot/", "ko/ttoryeot/", "constellation-app/", "ko/constellation/", "checkyboard/", "ko/checkyboard/", "cool-kiwi/", "ko/cool-kiwi/", "dekiduck/", "ko/dekiduck/", "ko/stonewars/"] {
+    for page in [
+        "ttoryeot/",
+        "ttoryeot/engine/",
+        "ttoryeot/quote/",
+        "ko/ttoryeot/",
+        "ko/ttoryeot/engine/",
+        "ko/ttoryeot/quote/",
+        "constellation-app/",
+        "ko/constellation/",
+        "checkyboard/",
+        "ko/checkyboard/",
+        "ko/stonewars/",
+    ] {
         out.push_str(&format!("<url><loc>{}</loc></url>\n", esc(&format!("{base}/{page}"))));
     }
     out.push_str("</urlset>\n");

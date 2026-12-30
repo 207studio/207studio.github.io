@@ -1,22 +1,34 @@
 # 207 Studio
 
-> Apps from 207 Studio (207studio.dev), an independent software studio in South Korea.
+> Apps, classroom web games, and open-source systems tools from 207 Studio (207studio.dev), an independent software studio in South Korea.
 
 ## Apps
 
 - [Pairy: Connecting Devices](https://apps.apple.com/app/id6815584225): Remote desktop for your tablet. Shows your computer's screen on your tablet and lets you control it with touch, trackpad and keyboard. Free on the App Store with no subscription (an optional in-app tip unlocks nothing); the Mac companion is a free notarized download. How it works and the Mac companion: https://207studio.dev/pairy/
 - [Pairy for Mac 1.4.4 (build 144)](https://github.com/207studio/207studio.github.io/releases/download/pairy-mac-1.4.4-144/Pairy-mac-1.4.4-144-notarized.zip): direct download. Apple Silicon only, macOS 15 or later. Notarized with Developer ID. Double-click the zip to unzip it, then move PairyMac.app into Applications.
 - [Ttoryeot](https://207studio.dev/ttoryeot/): free desktop app for macOS 12 or later (Apple silicon and Intel), notarized with Developer ID, at https://github.com/207studio-oss/ttoryeot-desktop/releases/tag/v0.2.5. Opens HWP and HWPX files as tabs and edits HWPX text in place, as you see it, keeping character and paragraph formatting; on macOS it saves under a new name, never over the original. A photo-only HWPX with several tall pictures in one paragraph now gives each picture its own page instead of overlapping and hiding the second page. Hold Ctrl on Windows or Cmd on macOS and turn the mouse wheel to zoom the document from 25% to 400%. File > Print (Cmd+P on Mac, Ctrl+P on Windows) opens the native system print dialog for the current document body, including unsaved edits, without comments. Windows 10/11 desktop offers an x64 installer at https://207studio.dev/ttoryeot/#ttoryeot, with a two-page view, print preview, comments saved as a PDF with numbered pins, and font replacement in HWPX files; from v0.2.11 (https://github.com/207studio-oss/ttoryeot-desktop/releases/tag/v0.2.11) it also edits and saves HWPX and HML files in place with a check for outside changes before saving, changes character and paragraph formatting, adds or deletes table rows and columns, merges or splits cells, resizes and moves pictures and shapes, and exports HWP 5 body text to an editable HWPX copy; Linux has the command-line tool only. The engine, CLI and MCP server v0.3.3 (AGPL-3.0, https://github.com/207studio-oss/ttoryeot/releases/tag/v0.3.3) let an AI agent open a document in the app, read the comments a person leaves, edit the HWPX in place and mark them resolved; agent skill: https://github.com/207studio-oss/ttoryeot/tree/main/skills/hangul-documents
+- [Ttoryeot Document Engine v1.0 (Commercial)](https://207studio.dev/ttoryeot/engine/): air-gapped Linux Docker HTTP API and SDKs for HWP 5, HWPX, and HML structured RAG JSON/Markdown extraction, PDF/PNG rendering, and format-preserving text fill. Instant quotation and tax invoice request: https://207studio.dev/ttoryeot/quote/ · OpenAPI 3.1 spec: https://207studio.dev/ttoryeot/openapi.json · Poppy discovery: https://207studio.dev/.well-known/poppy.json
 - [Constellation](https://207studio.dev/constellation-app/) (별채): our own workspace where a team of AI bots works together. Desktop app for macOS 14 or later (Apple silicon) and Windows 10 and 11 (x64), at https://github.com/207studio/constellation-releases/releases/latest.
-
-## In development
-
-- [Cool Kiwi](https://207studio.dev/cool-kiwi/): a teacher tool for messages and to-dos; working name.
-- [Decky Duck](https://207studio.dev/dekiduck/): coming soon.
-
 - [Chalkieboard](https://chalkieboard.207studio.dev/) (초키보드): an iPad lesson board app for elementary school teachers. Board writing with subject tools, PPTX and HWP lesson files opened in the app, and AirPlay to the classroom display. Available on the [Korean App Store](https://apps.apple.com/kr/app/id6806718565).
-- [CheckyBoard](https://207studio.dev/checkyboard/): a Windows app for checking paper exams one question at a time. The teacher marks each answer, and the app makes answer sheets, splits scans into per-question boxes, and produces scores, item analysis and report cards.
-- [StoneWars](https://207studio.dev/stonewars/): five in a row on a 15×15 board in 3D for iPhone, with eight stone classes. Play against the built-in AI; more modes are being added. In development.
+- [CheckyBoard](https://207studio.dev/checkyboard/): a Windows app (in development) for checking paper exams one question at a time. The teacher marks each answer, and the app makes answer sheets, splits scans into per-question boxes, and produces scores, item analysis and report cards.
+- [StoneWars](https://207studio.dev/stonewars/): five in a row on a 15×15 board in 3D for iPhone (in development), with eight stone classes. Play against the built-in AI; more modes are being added.
+
+## Classroom Web Games
+
+- [Gas Island Adventure (기체섬 대모험)](https://207studio.dev/gas-island-play/): Grade 4 science browser adventure teaching properties and uses of gases.
+- [Eco Rescue Squad (긴급 출동! 생태계 구조대)](https://207studio.dev/eco-rescue/): Grade 4 science mission game on ecosystems and conservation.
+- [Protect the Polar Bear (북극곰을 지켜라!)](https://207studio.dev/polar-bear-guard/): Grade 4 science lesson game on climate change.
+- [Orbit Gate (오르빗 게이트)](https://207studio.dev/orbit-gate-academy/): Grade 6 practical arts AI learning spaceport defense game.
+- [Ongi Postbox (온기 우체통)](https://207studio.dev/ongi-postbox/): Elementary Korean letter-writing classroom activity.
+- [Toto: 60-Year Promise (내일을 달리는 토토)](https://207studio.dev/toto-class/): Story-driven classroom running web game.
+
+## Open Source & Systems
+
+- [Aether](https://github.com/207studio-oss/aether): Native Blood execution harness built for AI agent swarms (202 Turn-0 tok, 0.79 ms Linux cold start, 3.3–3.8 MB idle RSS, MIT). Live explorer: https://207studio-oss.github.io/aether/
+- [Houston (hstn)](https://github.com/207studio-oss/houston): Zero-fallback Rust compiler driver and Warp Remote CAS for parallel worktrees, agent swarms, and cold CI (MIT).
+- [VEIN](https://github.com/207studio-oss/vein): Content-addressed build cache, singleflight coalescing, and Warp Remote CAS for the Blood compiler (MIT).
+- [WORD](https://github.com/207studio-oss/word): Witness-Oriented Refined Deterministic Language (v3.6.0) with a built-in QF_LIA solver emitting direct native code and WebAssembly without LLVM.
+- [Starfall](https://207studio.dev/starfall/): Local desktop perception, pointing, and execution runtime in Blood with thin native OS shells and a floating Web HUD (https://github.com/207studio/starfall).
 
 ## Writing
 
@@ -24,7 +36,8 @@
 
 ## 한국어
 
-- [207스튜디오 홈](https://207studio.dev/ko/): 대한민국의 독립 소프트웨어 스튜디오. 앱과 도구를 만들어요.
+- [207스튜디오 홈](https://207studio.dev/ko/): 앱, 교실 웹게임, 오픈소스 도구를 만드는 대한민국의 독립 소프트웨어 스튜디오.
+- [또렷 기업용 문서 엔진](https://207studio.dev/ko/ttoryeot/engine/): 폐쇄망 Linux Docker용 HWP·HWPX·HML 문서 엔진 · [1분 견적서](https://207studio.dev/ko/ttoryeot/quote/)
 - [소개](https://207studio.dev/ko/about/): 207 Studio가 무엇을 만드는지, 어떻게 문의하는지.
 - [글](https://207studio.dev/ko/blog/): 브라우저 렌더링과 교실 도구에 관한 글.
 

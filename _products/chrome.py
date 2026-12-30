@@ -1,16 +1,17 @@
-"""Build the shared head assets, navigation and footer for redesigned pages."""
-
 import json
 from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-APPS = json.loads((ROOT / "_products/apps.json").read_text(encoding="utf-8"))["apps"]
+CATALOG = json.loads((ROOT / "_products/apps.json").read_text(encoding="utf-8"))
+APPS = CATALOG["apps"]
+CLASSROOM = CATALOG["classroom"]
+OSS = CATALOG["oss"]
 POSTS = json.loads((ROOT / "_blog/posts.json").read_text(encoding="utf-8"))
 
 PAGES = {
-    "/": {"kind": "home", "scripts": ["walk.js"]},
-    "/ko/": {"kind": "home", "scripts": ["walk.js"]},
+    "/": {"kind": "home", "scripts": []},
+    "/ko/": {"kind": "home", "scripts": []},
     "/404.html": {"kind": "read", "scripts": []},
     "/legal/privacy/": {"kind": "read", "scripts": []},
     "/legal/terms/": {"kind": "read", "scripts": []},
@@ -20,6 +21,10 @@ PAGES = {
     "/stonewars/": {"kind": "project", "scripts": []},
     "/stonewars/support.html": {"kind": "read", "scripts": []},
     "/stonewars/privacy.html": {"kind": "read", "scripts": []},
+    "/ttoryeot/engine/": {"kind": "project", "scripts": []},
+    "/ko/ttoryeot/engine/": {"kind": "project", "scripts": []},
+    "/ttoryeot/quote/": {"kind": "project", "scripts": ["tt-quote.js"]},
+    "/ko/ttoryeot/quote/": {"kind": "project", "scripts": ["tt-quote.js"]},
 }
 PAGES.update({
     f"{prefix}/{section}/": {"kind": "read", "scripts": []}
@@ -33,22 +38,59 @@ PAGES.update({
 
 STAR = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1c.4 5.6 2.6 8 11 11-8.4 3-10.6 5.4-11 11-.4-5.6-2.6-8-11-11 8.4-3 10.6-5.4 11-11z"/></svg>'
 MENU = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14M5 12h14M5 16h14"/></svg>'
+
 S = {
     "en": dict(
-        home="/", work="Work", writing="Writing", about="About", menu="Menu",
-        main="Main navigation", skip="Skip to content", other_label="한국어",
-        other_lang="ko", other_href="/ko/", look="Look", system="System", light="Light",
-        night="Night", studio="Studio", support="Support", legal="Legal",
-        privacy="Privacy Policy", terms="Terms of Use", refunds="Refund Policy",
-        tagline="Software for making and teaching.", copy="© 2026 207 Studio · South Korea",
+        home="/",
+        apps="Apps",
+        classroom="Classroom",
+        oss="Open Source",
+        writing="Writing",
+        about="About",
+        menu="Menu",
+        main="Main navigation",
+        skip="Skip to content",
+        other_label="한국어",
+        other_lang="ko",
+        other_href="/ko/",
+        look="Theme",
+        system="System",
+        light="Light",
+        night="Dark",
+        studio="Studio",
+        support="Support",
+        legal="Legal",
+        privacy="Privacy Policy",
+        terms="Terms of Use",
+        refunds="Refund Policy",
+        tagline="Independent software studio in South Korea building apps, classroom games, and open-source tools.",
+        copy="© 2026 207 Studio · South Korea",
     ),
     "ko": dict(
-        home="/ko/", work="작업", writing="글", about="소개", menu="메뉴",
-        main="주 메뉴", skip="본문으로 건너뛰기", other_label="English",
-        other_lang="en", other_href="/", look="화면", system="시스템", light="밝게",
-        night="어둡게", studio="스튜디오", support="지원", legal="법적 고지",
-        privacy="개인정보 처리방침", terms="이용약관", refunds="환불 정책",
-        tagline="만들고 가르치는 일을 위한 소프트웨어.", copy="© 2026 207 Studio · 대한민국",
+        home="/ko/",
+        apps="앱",
+        classroom="교실 웹게임",
+        oss="오픈소스",
+        writing="글",
+        about="소개",
+        menu="메뉴",
+        main="주 메뉴",
+        skip="본문으로 건너뛰기",
+        other_label="English",
+        other_lang="en",
+        other_href="/",
+        look="화면",
+        system="시스템",
+        light="밝게",
+        night="어둡게",
+        studio="스튜디오",
+        support="문의",
+        legal="법적 고지",
+        privacy="개인정보 처리방침",
+        terms="이용약관",
+        refunds="환불 정책",
+        tagline="앱, 교실 웹게임, 오픈소스 시스템 도구를 만드는 대한민국의 독립 소프트웨어 스튜디오.",
+        copy="© 2026 207 Studio · 대한민국",
     ),
 }
 
@@ -70,7 +112,7 @@ for app in APPS:
             continue
         route = href_for(app["page"], lang)
         if "#" in route:
-            continue  # the row links into a home section; it has no page of its own
+            continue
         scripts = {"ttoryeot": ["compare.js", "tt-download.js"], "byeolchae": ["tt-download.js"]}.get(app["id"], [])
         PAGES[route] = {"kind": "project", "scripts": scripts}
 
@@ -78,9 +120,9 @@ for app in APPS:
 def head(kind, route):
     if PAGES[route]["kind"] != kind:
         raise ValueError(f"{route}: unexpected page kind {kind}")
-    return f'''<meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#0d1333" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#fdfcf8" media="(prefers-color-scheme: light)">
+    return f'''<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0e11" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="/assets/fonts/dm-sans-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/assets/look.js"></script>
@@ -97,7 +139,11 @@ def language_link(strings, alternate=None, css_class=""):
 
 
 def studio_links(strings):
-    return f'<a href="mailto:support@207studio.dev">{strings["support"]}</a><a href="/llms.txt">llms.txt</a>'
+    return (
+        f'<a href="https://github.com/207studio" target="_blank" rel="noopener">GitHub</a>'
+        f'<a href="mailto:support@207studio.dev">{strings["support"]}</a>'
+        f'<a href="/llms.txt">llms.txt</a>'
+    )
 
 
 def legal_links(strings):
@@ -111,7 +157,9 @@ def top(lang, route, alternate):
     s = S[lang]
     home = s["home"]
     links = (
-        (home + "#work", s["work"]),
+        (home + "#work", s["apps"]),
+        (home + "#classroom", s["classroom"]),
+        (home + "#open-source", s["oss"]),
         (home + "blog/", s["writing"]),
         (home + "about/", s["about"]),
     )
@@ -124,7 +172,6 @@ def top(lang, route, alternate):
         menu_nav.append(f'<a href="{href}">{label}</a>')
     language = language_link(s, alternate, ' class="pill"')
     return f'''<a class="skip" href="#main">{s['skip']}</a>
-<div class="sky" aria-hidden="true"><b class="sky-tile sky-still"></b><i class="sky-a"><b class="sky-tile sky-star"></b><b class="sky-tile sky-dots"></b></i><i class="sky-b"><b class="sky-tile sky-star"></b><b class="sky-tile sky-dots"></b></i></div>
 <header class="head" data-head><div class="head-in">
 <a class="pill brand" href="{home}" aria-label="207 Studio"><span class="brand-star">{STAR}</span><span class="brand-word">207 Studio</span></a>
 <nav class="pill head-nav" aria-label="{s['main']}">{"".join(nav)}</nav>
@@ -155,8 +202,8 @@ def foot(lang, route, kind):
     )
     return f'''<footer class="foot"><div class="wrap"><div class="foot-grid">
 <div class="foot-brand"><a href="{home}">{STAR}207 Studio</a><p>{s['tagline']}</p></div>
-<nav class="foot-work" aria-label="{s['work']}"><h2>{s['work']}</h2>{work}</nav>
-<nav aria-label="{s['studio']}"><h2>{s['studio']}</h2><a href="{home}about/">{s['about']}</a><a href="{home}blog/">{s['writing']}</a>{studio_links(s)}</nav>
+<nav class="foot-work" aria-label="{s['apps']}"><h2>{s['apps']}</h2>{work}</nav>
+<nav aria-label="{s['studio']}"><h2>{s['studio']}</h2><a href="{home}#classroom">{s['classroom']}</a><a href="{home}#open-source">{s['oss']}</a><a href="{home}about/">{s['about']}</a><a href="{home}blog/">{s['writing']}</a>{studio_links(s)}</nav>
 <nav aria-label="{s['legal']}"><h2>{s['legal']}</h2>{legal_links(s)}</nav>
 </div><div class="foot-bottom"><span>{s['copy']}</span>{language_link(s)}</div></div></footer>
 {scripts}'''

@@ -1,4 +1,3 @@
-/* 207 Studio: the header menu and the look choice. Load with defer on every page. Needs assets/look.js (window.__look). */
 (function () {
   var menu = document.querySelector("[data-menu]");
   function sync() {
@@ -20,44 +19,4 @@
     }
   });
   sync();
-})();
-
-/* The sky in depth: the apps' star parallax (유일 님, 2026-11-18: going down the page the stars rise a little behind it, going back
-   up they sink). Each .sky-tile moves by its share of the scroll (--depth, tokens) and wraps by its tile height (--wrap). Transform
-   only: one passive scroll listener, at most one animation frame waiting, one translate3d per layer. At rest nothing runs.
-   It does NOT follow "reduce motion" (유일 님, 2026-11-26: on Windows with animation effects off the stars stood still and the
-   owner wants them to move). The drift is slow and small (4 to 10 percent of the scroll, no zoom, no flashing); the twinkle still stops under
-   "reduce motion" (site.css) and so do the walk's depth moves (walk.js). */
-(function () {
-  var sky = document.querySelector(".sky");
-  if (!sky) return;
-  var layers = [], waiting = false, rest = 0;
-
-  function measure() {
-    layers = [].slice.call(sky.querySelectorAll(".sky-tile")).map(function (el) {
-      var cs = getComputedStyle(el);
-      return { el: el, on: cs.display !== "none", share: parseFloat(cs.getPropertyValue("--depth")) || 0, wrap: parseFloat(cs.getPropertyValue("--wrap")) || 0 };
-    }).filter(function (l) { return l.on && l.share > 0 && l.wrap > 0; });
-  }
-
-  function paint() {
-    waiting = false;
-    if (!layers.length) measure();   // the styles can arrive after this script on a slow connection: ask again until they have
-    var y = window.pageYOffset;
-    layers.forEach(function (l) { l.el.style.transform = "translate3d(0," + (-((y * l.share) % l.wrap)).toFixed(2) + "px,0)"; });
-  }
-
-  function onScroll() {
-    sky.setAttribute("data-moving", "");
-    clearTimeout(rest);
-    rest = setTimeout(function () { sky.removeAttribute("data-moving"); }, 160);
-    if (!waiting) { waiting = true; requestAnimationFrame(paint); }
-  }
-
-  function again() { measure(); paint(); }
-
-  again();
-  window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", again);
-  window.addEventListener("load", again);   // every stylesheet is in by now, whatever the connection was
 })();

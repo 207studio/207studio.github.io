@@ -1,62 +1,155 @@
 {
-  "_readme": "The eight apps on the home page walk, in order. Run python3 _products/walk-gen.py after editing. Each app's name sits on one line (en + ko), so a rename is a one-line change. A link may add href_ko for the Korean page. The download key names an entry in site-data.json downloads (URL, SHA-256, requirements). Facts come only from the repo, the site and the App Store. Anything marked TODO still needs facts from the owners. say is Mimi's one line for the app. icon (168 px webp) and shot (src without the -1200/-720.webp suffix, its size and alt) are real app images; an app without them shows text only.",
   "apps": [
+    {
+      "id": "ttoryeot",
+      "status": "available",
+      "featured": true,
+      "icon": "/assets/apps/ttoryeot/icon-216.webp",
+      "name": {
+        "en": "Ttoryeot",
+        "ko": "또렷"
+      },
+      "sub": {
+        "en": "HWP · HWPX · HML Document Engine",
+        "ko": "HWP · HWPX · HML 문서 엔진"
+      },
+      "tag": {
+        "en": "Free · macOS, Windows",
+        "ko": "무료 · macOS, Windows"
+      },
+      "line": {
+        "en": "Open HWP files and edit HWPX as you see it, without 한글 installed.",
+        "ko": "한글 없이 HWP 문서를 열고, HWPX는 보이는 그대로 고쳐요."
+      },
+      "specs": {
+        "en": ["Desktop App", "CLI · MCP", "Commercial Docker Engine"],
+        "ko": ["무료 데스크톱 앱", "CLI · MCP", "기업용 Docker 엔진"]
+      },
+      "what": {
+        "en": "Ttoryeot (또렷) is our HWP/HWPX document engine, written in Rust. It opens 한글 documents fast and renders them faithfully to PDF or images. In HWPX files it can also edit text and formatting in place.",
+        "ko": "또렷은 Rust로 만든 HWP/HWPX 문서 엔진이에요. 한글 문서를 빠르게 열고 원본 모양 그대로 PDF나 이미지로 그려요. HWPX는 서식을 그대로 두고 본문과 표를 고칠 수 있어요."
+      },
+      "for": {
+        "en": "anyone who needs to read, edit, or process 한글 (HWP/HWPX) files without 한글 installed.",
+        "ko": "한글 프로그램 없이 HWP·HWPX 파일을 읽거나 고치거나 서버에서 처리해야 하는 분."
+      },
+      "points": {
+        "en": [
+          "Layout checked page by page against 한글 12.30 on real documents",
+          "Fast and light: 80-image documents load images in 7 ms (down from 196 ms), and 20 consecutive opens peak around 125 MB",
+          "One engine across macOS, iOS, Windows, Linux servers, and WebAssembly"
+        ],
+        "ko": [
+          "실제 문서로 한글 12.30 출력과 쪽마다 대조한 레이아웃",
+          "빠르고 가벼운 성능: 이미지 80장 문서는 7ms, 대형 문서 20회 연속 열기 최대 메모리 약 125MB",
+          "macOS, iOS, Windows, Linux 서버, 웹(WASM)을 엔진 하나로"
+        ]
+      },
+      "page": {
+        "href": "/ttoryeot/",
+        "href_ko": "/ko/ttoryeot/",
+        "en": "Desktop & CLI",
+        "ko": "무료 앱 · CLI"
+      },
+      "secondary": {
+        "href": "/ttoryeot/engine/",
+        "href_ko": "/ko/ttoryeot/engine/",
+        "en": "Commercial Engine",
+        "ko": "기업용 문서 엔진"
+      }
+    },
+    {
+      "id": "byeolchae",
+      "status": "available",
+      "featured": true,
+      "icon": "/assets/apps/byeolchae/icon-216.webp",
+      "name": {
+        "en": "Constellation",
+        "ko": "별채"
+      },
+      "sub": {
+        "en": "Local-first Multi-Agent Workspace",
+        "ko": "로컬 멀티 에이전트 작업실"
+      },
+      "tag": {
+        "en": "macOS · Windows",
+        "ko": "macOS · Windows"
+      },
+      "line": {
+        "en": "Our own workspace where a team of AI bots works together, on Mac and Windows.",
+        "ko": "AI 봇들이 한 팀으로 일하는 우리만의 작업실. 맥과 윈도우에서."
+      },
+      "specs": {
+        "en": ["Apple Silicon macOS", "Windows x64", "Auto-Updating"],
+        "ko": ["Apple Silicon macOS", "Windows x64", "자동 업데이트"]
+      },
+      "page": {
+        "href": "/constellation-app/",
+        "href_ko": "/ko/constellation/",
+        "en": "Download & details",
+        "ko": "다운로드 · 자세히 보기"
+      }
+    },
+    {
+      "id": "chalkieboard",
+      "status": "available",
+      "home_install": true,
+      "icon": "/assets/apps/chalkieboard/icon-168.webp",
+      "name": {
+        "en": "Chalkieboard",
+        "ko": "초키보드"
+      },
+      "sub": {
+        "en": "Elementary Lesson Board",
+        "ko": "초등 수업 판서 앱"
+      },
+      "tag": {
+        "en": "App Store · iPad",
+        "ko": "App Store · iPad"
+      },
+      "line": {
+        "en": "An all-in-one lesson board app for elementary teachers on iPad — handwriting, PPTX/HWP files, and AirPlay.",
+        "ko": "초등 선생님을 위한 올인원 아이패드 수업 판서 앱. 판서, PPTX·HWP 열기, AirPlay를 하나로."
+      },
+      "link": {
+        "href": "https://apps.apple.com/kr/app/id6806718565",
+        "en": "App Store",
+        "ko": "App Store"
+      },
+      "page": {
+        "href": "https://chalkieboard.207studio.dev/",
+        "href_ko": "https://chalkieboard.207studio.dev/ko/",
+        "en": "Website",
+        "ko": "웹사이트"
+      }
+    },
     {
       "id": "pairy",
       "status": "available",
+      "icon": "/assets/apps/pairy/icon-168.webp",
       "name": {
         "en": "Pairy",
         "ko": "Pairy"
       },
+      "sub": {
+        "en": "Mac-to-iPad Remote Desktop",
+        "ko": "Mac-iPad 원격 데스크톱"
+      },
       "tag": {
-        "en": "On the App Store",
-        "ko": "App Store"
+        "en": "App Store · Mac",
+        "ko": "App Store · Mac"
       },
       "line": {
-        "en": "A live Mac screen on your iPad, with touch, keyboard and clipboard going back.",
-        "ko": "Mac 화면을 iPad에 띄우고, 터치와 키보드, 클립보드를 다시 Mac으로 보냅니다."
+        "en": "A live Mac screen on your iPad up to 120 Hz, with touch, keyboard, clipboard, and iPhone remote control.",
+        "ko": "Mac 화면을 iPad에 최대 120Hz로 띄우고 터치·키보드·클립보드와 iPhone 리모컨으로 조작해요."
       },
-      "say": {
-        "en": "This is Pairy. Your Mac screen, live on your iPad.",
-        "ko": "Pairy예요. Mac 화면이 iPad에 그대로 떠요."
-      },
-      "what": {
-        "en": "A remote desktop app for your tablet. See your computer screen and control it with touch, trackpad and keyboard.",
-        "ko": "태블릿용 원격 데스크톱 앱이에요. 컴퓨터 화면을 보면서 터치, 트랙패드, 키보드로 조작해요."
-      },
-      "for": {
-        "en": "iPad, iPhone and Vision Pro owners with an Apple silicon Mac.",
-        "ko": "Apple 실리콘 Mac과 iPad, iPhone, Vision Pro를 함께 쓰는 사람."
-      },
-      "points": {
-        "en": [
-          "Sharp, smooth streaming up to 120 Hz",
-          "Touch, trackpad and keyboard input",
-          "Encrypted connections between your devices"
-        ],
-        "ko": [
-          "최대 120Hz의 선명하고 부드러운 화면 전송",
-          "터치, 트랙패드, 키보드 입력",
-          "기기 사이 암호화 연결"
-        ]
-      },
-      "icon": "/assets/apps/pairy/icon-168.webp",
-      "shot": {
-        "src": "/assets/apps/pairy/remote",
-        "w": 1200,
-        "h": 690,
-        "alt": {
-          "en": "Pairy on an iPad showing a Mac desktop, with an iPhone beside it as the remote",
-          "ko": "iPad에 Mac 화면을 띄운 Pairy, 옆의 iPhone은 리모컨"
-        }
-      },
+      "download": "pairy-mac",
       "page": {
         "href": "/pairy/",
         "href_ko": "/ko/pairy/",
-        "en": "More about Pairy",
-        "ko": "Pairy 자세히 보기"
+        "en": "Download & setup",
+        "ko": "자세히 보기"
       },
-      "download": "pairy-mac",
       "link": {
         "href": "https://apps.apple.com/app/id6815584225",
         "en": "App Store",
@@ -64,89 +157,31 @@
       }
     },
     {
-      "id": "chalkieboard",
-      "status": "available",
-      "home_install": true,
-      "name": {
-        "en": "Chalkieboard",
-        "ko": "초키보드"
-      },
-      "tag": {
-        "en": "On the App Store · iPad",
-        "ko": "App Store · iPad"
-      },
-      "line": {
-        "en": "A lesson board app for teachers on iPad.",
-        "ko": "선생님을 위한 아이패드 수업 판서 앱."
-      },
-      "say": {
-        "en": "Chalkieboard is a lesson board for teachers on iPad.",
-        "ko": "초키보드는 선생님을 위한 iPad 판서 앱이에요."
-      },
-      "icon": "/assets/apps/chalkieboard/icon-168.webp",
-      "shot": {
-        "src": "/assets/apps/chalkieboard/home",
-        "w": 1200,
-        "h": 690,
-        "alt": {
-          "en": "Chalkieboard's lesson home on iPad: start a lesson, the timetable, a timer, a student picker and the clock",
-          "ko": "iPad의 초키보드 수업 홈: 수업 시작, 시간표, 타이머, 학생 뽑기, 시계"
-        }
-      },
-      "what": {
-        "en": "An all-in-one board and lesson app for elementary classes. It is built to cover a teacher's whole lesson day in one app.",
-        "ko": "초등 수업을 위한 올인원 판서·수업 앱이에요. 선생님의 하루 수업을 앱 하나로 해낼 수 있게 만들었어요."
-      },
-      "for": {
-        "en": "elementary school teachers who teach with an iPad.",
-        "ko": "아이패드로 수업하는 초등 선생님."
-      },
-      "points": {
-        "en": [
-          "Handwriting on the board, plus subject tools",
-          "Open lesson files, including PPTX and HWP, right in the app",
-          "Send the board to the classroom display with AirPlay"
-        ],
-        "ko": [
-          "판서와 교과별 도구",
-          "PPTX, HWP 같은 수업 파일을 앱에서 바로 열기",
-          "AirPlay로 교실 화면에 판서 띄우기"
-        ]
-      },
-      "link": {
-        "href": "https://apps.apple.com/kr/app/id6806718565",
-        "en": "Download on the App Store",
-        "ko": "App Store에서 받기"
-      },
-      "page": {
-        "href": "https://chalkieboard.207studio.dev/",
-        "href_ko": "https://chalkieboard.207studio.dev/ko/",
-        "en": "More about Chalkieboard",
-        "ko": "초키보드 자세히 보기"
-      }
-    },
-    {
       "id": "checkyboard",
       "status": "development",
+      "monogram": {
+        "en": "CB",
+        "ko": "체"
+      },
       "name": {
         "en": "CheckyBoard",
         "ko": "체키보드"
+      },
+      "sub": {
+        "en": "Paper Exam Grader",
+        "ko": "문항별 종이 시험 채점기"
       },
       "tag": {
         "en": "In development · Windows",
         "ko": "개발 중 · Windows"
       },
       "line": {
-        "en": "Check paper exams one question at a time.",
-        "ko": "종이 시험을 문항별로 모아 보며 채점해요."
-      },
-      "say": {
-        "en": "CheckyBoard checks paper exams one question at a time.",
-        "ko": "체키보드로 종이 시험을 문항별로 채점해요."
+        "en": "Grade paper exams one question at a time across the whole class, with scan splitting and score reports.",
+        "ko": "종이 시험을 문항별로 모아 보며 O/X로 채점하고 점수·문항 분석·성적표를 만들어요."
       },
       "what": {
-        "en": "A Windows app for checking paper exams one question at a time. You mark each answer right or wrong. The app handles the work around it.",
-        "ko": "종이 시험을 문항별로 모아 보며 O/X로 체크하는 Windows 앱이에요. 판정은 사람이 하고, 그 앞뒤 일은 프로그램이 맡아요."
+        "en": "A Windows app for checking paper exams one question at a time. You mark each answer right or wrong. The app handles answer sheets, scan splitting, and score reports.",
+        "ko": "종이 시험을 문항별로 모아 보며 O/X로 체크하는 Windows 앱이에요. 판정은 사람이 하고, 답안지 제작·스캔 분할·집계는 프로그램이 맡아요."
       },
       "for": {
         "en": "teachers who grade paper exams.",
@@ -167,190 +202,212 @@
       "page": {
         "href": "/checkyboard/",
         "href_ko": "/ko/checkyboard/",
-        "en": "More about CheckyBoard",
-        "ko": "체키보드 자세히 보기"
-      }
-    },
-    {
-      "id": "kiwi",
-      "status": "development",
-      "name": {
-        "en": "Cool Kiwi",
-        "ko": "쿨 키위"
-      },
-      "_name_note": "Working name, not final. Rename here (one line), then run walk-gen.py.",
-      "tag": {
-        "en": "Teacher tool · working name",
-        "ko": "선생님 도구 · 가칭"
-      },
-      "line": {
-        "en": "Messages and to-dos for teachers. More soon.",
-        "ko": "선생님의 메시지와 할 일을 돕는 도구예요. 곧 소개할게요."
-      },
-      "say": {
-        "en": "Messages and to-dos for teachers. More soon.",
-        "ko": "선생님의 메시지와 할 일을 돕는 도구예요. 곧 소개할게요."
-      },
-      "todo": "TODO: what it is (one line), who it is for, 3 key points, link or status.",
-      "page": {
-        "href": "/cool-kiwi/",
-        "href_ko": "/ko/cool-kiwi/",
-        "en": "More about Cool Kiwi",
-        "ko": "쿨 키위 자세히 보기"
+        "en": "Details",
+        "ko": "자세히 보기"
       }
     },
     {
       "id": "stonewars",
       "status": "development",
+      "monogram": {
+        "en": "SW",
+        "ko": "스"
+      },
       "name": {
         "en": "StoneWars",
         "ko": "스톤워즈"
+      },
+      "sub": {
+        "en": "3D Tactical Five-in-a-Row",
+        "ko": "3D 캐릭터 오목 게임"
       },
       "tag": {
         "en": "In development · iPhone",
         "ko": "개발 중 · iPhone"
       },
       "line": {
-        "en": "Five in a row, where every stone has a character.",
-        "ko": "돌마다 캐릭터가 있는 오목 게임."
-      },
-      "say": {
-        "en": "StoneWars is five in a row. Every stone has a character.",
-        "ko": "스톤워즈는 오목이에요. 돌마다 캐릭터가 있어요."
-      },
-      "what": {
-        "en": "A five-in-a-row game on a 15×15 board in 3D. Win with exactly five in a row or ten kills.",
-        "ko": "15×15 입체 보드에서 두는 오목 게임이에요. 정확히 다섯 줄을 만들거나 열 번 처치하면 이겨요."
-      },
-      "points": {
-        "en": [
-          "Eight stone classes, each with its own skill",
-          "Play against the built-in AI. More modes are being added."
-        ],
-        "ko": [
-          "스킬이 다른 여덟 가지 병과",
-          "내장 AI와 대전할 수 있어요. 모드를 추가하는 중입니다."
-        ]
-      },
-      "todo": "TODO: who it is for.",
-      "link": {
-        "href": "/stonewars/",
-        "en": "About StoneWars",
-        "ko": "스톤워즈 소개"
+        "en": "Five in a row on a 15×15 3D board where eight stone classes each carry their own tactical skill.",
+        "ko": "15×15 입체 보드에서 여덟 가지 병과 스킬을 써서 5목이나 10킬로 승리하는 오목 게임."
       },
       "page": {
         "href": "/stonewars/",
         "href_ko": "/ko/stonewars/",
-        "en": "More about StoneWars",
-        "ko": "스톤워즈 자세히 보기"
+        "en": "Details",
+        "ko": "자세히 보기"
+      }
+    }
+  ],
+  "classroom": [
+    {
+      "id": "gas-island-play",
+      "href": "https://207studio.dev/gas-island-play/",
+      "path": "/gas-island-play/",
+      "tag": {
+        "en": "Grade 4 Science · Gases",
+        "ko": "4-2 과학 · 여러 가지 기체"
+      },
+      "name": {
+        "en": "Gas Island Adventure",
+        "ko": "기체섬 대모험"
+      },
+      "desc": {
+        "en": "Put oxygen, CO2, nitrogen, hydrogen, and helium to work in an adventure game to lift the Cloud Whale.",
+        "ko": "산소·이산화 탄소·질소·수소·헬륨의 성질과 쓰임새를 직접 써 보며 구름고래호를 띄우는 어드벤처 게임."
       }
     },
     {
-      "id": "byeolchae",
-      "status": "available",
-      "icon": "/assets/apps/byeolchae/icon-216.webp",
-      "name": {
-        "en": "Constellation",
-        "ko": "별채"
-      },
-      "_name_note": "English name Constellation chosen by the owner (card, 2026-11-26). Change a name line, then run walk-gen.py and _products/build.sh.",
+      "id": "eco-rescue",
+      "href": "https://207studio.dev/eco-rescue/",
+      "path": "/eco-rescue/",
       "tag": {
-        "en": "Mac · Windows",
-        "ko": "Mac · Windows"
+        "en": "Grade 4 Science · Ecosystems",
+        "ko": "4-2 과학 · 생물과 환경"
       },
-      "line": {
-        "en": "Our own workspace where a team of AI bots works together, on iPhone, Mac and the web.",
-        "ko": "AI 봇들이 한 팀으로 일하는 우리만의 작업실. 아이폰, 맥, 웹에서."
+      "name": {
+        "en": "Eco Rescue Squad",
+        "ko": "긴급 출동! 생태계 구조대"
       },
-      "say": {
-        "en": "Constellation is our own workspace, where a team of AI bots works together.",
-        "ko": "별채는 AI 봇들이 한 팀으로 일하는 우리만의 작업실이에요."
-      },
-      "page": {
-        "href": "/constellation-app/",
-        "href_ko": "/ko/constellation/",
-        "en": "More about Constellation",
-        "ko": "별채 자세히 보기"
+      "desc": {
+        "en": "Mission-based lesson game exploring ecosystem balance and environmental conservation.",
+        "ko": "생태계 평형과 환경 보전을 주제로 미션을 해결하는 초등 과학 수업 게임."
       }
     },
     {
-      "id": "dekiduck",
-      "status": "soon",
-      "name": {
-        "en": "Decky Duck",
-        "ko": "데키덕"
-      },
+      "id": "polar-bear-guard",
+      "href": "https://207studio.dev/polar-bear-guard/",
+      "path": "/polar-bear-guard/",
       "tag": {
-        "en": "Coming soon",
-        "ko": "준비 중"
+        "en": "Grade 4 Science · Climate",
+        "ko": "4-2 과학 · 기후변화"
       },
-      "line": {
-        "en": "More soon.",
-        "ko": "곧 소개할게요."
+      "name": {
+        "en": "Protect the Polar Bear",
+        "ko": "북극곰을 지켜라!"
       },
-      "say": {
-        "en": "Decky Duck is coming soon.",
-        "ko": "데키덕은 준비 중이에요."
-      },
-      "todo": "TODO: what it is (one line), who it is for, 3 key points, link or status. Unconfirmed lead: the decky-duck repo name.",
-      "page": {
-        "href": "/dekiduck/",
-        "href_ko": "/ko/dekiduck/",
-        "en": "More about Decky Duck",
-        "ko": "데키덕 자세히 보기"
+      "desc": {
+        "en": "Classroom game connecting climate change concepts with everyday conservation choices.",
+        "ko": "기후변화와 우리 생활 속 실천을 함께 다루는 4학년 과학 수업 게임."
       }
     },
     {
-      "id": "ttoryeot",
-      "status": "available",
-      "icon": "/assets/apps/ttoryeot/icon-216.webp",
-      "name": {
-        "en": "Ttoryeot",
-        "ko": "또렷"
-      },
+      "id": "orbit-gate-academy",
+      "href": "https://207studio.dev/orbit-gate-academy/",
+      "path": "/orbit-gate-academy/",
       "tag": {
-        "en": "Free · macOS, Windows",
-        "ko": "무료 · macOS, Windows"
+        "en": "Grade 6 Tech · AI Defense",
+        "ko": "6학년 실과 · AI 학습"
       },
-      "line": {
-        "en": "Open HWP files and edit HWPX as you see it, without 한글 installed.",
-        "ko": "한글 없이 HWP 문서를 열고, HWPX는 보이는 그대로 고쳐요."
+      "name": {
+        "en": "Orbit Gate",
+        "ko": "오르빗 게이트"
       },
-      "say": {
-        "en": "Ttoryeot opens HWP files and edits HWPX without 한글 installed.",
-        "ko": "또렷은 한글 없이 HWP 파일을 열고, HWPX는 바로 고쳐요."
-      },
-      "what": {
-        "en": "Ttoryeot (또렷) is our HWP/HWPX document engine, written in Rust. It opens 한글 documents fast and renders them faithfully to PDF or images. In HWPX files it can also change short text and keep the formatting.",
-        "ko": "또렷은 Rust로 만든 HWP/HWPX 문서 엔진이에요. 한글 문서를 빠르게 열고 원본 모양 그대로 PDF나 이미지로 그려요. HWPX는 서식을 그대로 두고 짧은 글을 바꿀 수 있어요."
-      },
-      "for": {
-        "en": "anyone who needs to read or fix 한글 (HWP) files without 한글 installed.",
-        "ko": "한글 프로그램 없이 HWP 파일을 읽거나 고쳐야 하는 사람."
-      },
-      "link": {
-        "href": "https://github.com/207studio-oss/ttoryeot-desktop/releases/download/v0.2.5/ttoryeot-desktop-0.2.5-macos-universal.dmg",
-        "en": "Download for Mac",
-        "ko": "Mac용 다운로드"
-      },
-      "page": {
-        "href": "/ttoryeot/",
-        "href_ko": "/ko/ttoryeot/",
-        "en": "More about Ttoryeot",
-        "ko": "또렷 자세히 보기"
-      },
-      "points": {
-        "en": [
-          "Layout checked page by page against 한글 12.30 on real documents",
-          "Fast and light. Images in an 80-image file take 7 ms, down from 196 ms. Opening the same large document 20 times in a row in one program now peaks at about 125 MB, down from about 1 GB (one open: 165 MB → 118 MB)",
-          "One engine for Mac, iOS, Windows and the web (WASM)"
-        ],
-        "ko": [
-          "실제 문서로 한글 12.30 출력과 쪽마다 대조한 레이아웃",
-          "빠르고 가벼워요. 이미지 80장 문서는 196ms에서 7ms로, 같은 큰 문서를 한 프로그램에서 20번 연달아 열 때 최대 메모리는 약 1GB에서 125MB로 줄었어요(한 번 열 때 165MB → 118MB)",
-          "Mac, iOS, Windows, 웹(WASM)을 엔진 하나로"
-        ]
+      "desc": {
+        "en": "Spaceport defense game introducing elementary students to how AI systems learn and decide.",
+        "ko": "제7 우주항을 지키며 인공지능의 학습과 판단 원리를 익히는 우주항 디펜스 게임."
       }
+    },
+    {
+      "id": "ongi-postbox",
+      "href": "https://207studio.dev/ongi-postbox/",
+      "path": "/ongi-postbox/",
+      "tag": {
+        "en": "Elementary Korean · Writing",
+        "ko": "초등 국어 · 편지 쓰기"
+      },
+      "name": {
+        "en": "Ongi Postbox",
+        "ko": "온기 우체통"
+      },
+      "desc": {
+        "en": "Classroom letter-writing and heartfelt reply activity for elementary Korean language lessons.",
+        "ko": "마음을 전하는 편지와 답장을 나누며 익히는 초등 국어 편지 쓰기 활동."
+      }
+    },
+    {
+      "id": "toto-class",
+      "href": "https://207studio.dev/toto-class/",
+      "path": "/toto-class/",
+      "tag": {
+        "en": "Classroom Project · Story Game",
+        "ko": "학급 활동 · 스토리 웹게임"
+      },
+      "name": {
+        "en": "Toto: 60-Year Promise",
+        "ko": "내일을 달리는 토토: 60년의 약속"
+      },
+      "desc": {
+        "en": "Story-driven classroom running web game built for class participation and completion records.",
+        "ko": "이야기를 따라 완주하고 기록 사진을 남기는 학급 참여형 수업 웹게임."
+      }
+    }
+  ],
+  "oss": [
+    {
+      "id": "aether",
+      "name": "Aether",
+      "stack": "Blood · MIT",
+      "metric": "202 Turn-0 tok · 0.79 ms Linux cold start · 3.3–3.8 MB idle RSS",
+      "desc": {
+        "en": "Native execution harness built for AI agent swarms with OS Seatbelt isolation and minimal token overhead.",
+        "ko": "AI 에이전트 스웜을 위해 설계한 네이티브 실행 하네스. OS 샌드박스와 극소한 토큰 오버헤드를 제공합니다."
+      },
+      "links": [
+        { "href": "https://github.com/207studio-oss/aether", "en": "GitHub", "ko": "GitHub" },
+        { "href": "https://207studio-oss.github.io/aether/", "en": "Live Explorer", "ko": "Live Explorer" }
+      ]
+    },
+    {
+      "id": "houston",
+      "name": "Houston (hstn)",
+      "stack": "Rust · MIT",
+      "metric": "macOS · Linux · Windows · Zero-fallback driver · Warp Remote CAS",
+      "desc": {
+        "en": "Zero-fallback Rust compiler driver with built-in Warp Remote CAS for parallel worktrees, agent swarms, and cold CI.",
+        "ko": "병렬 워크트리·에이전트 스웜·콜드 CI를 위한 Zero-fallback Rust 컴파일러 드라이버와 내장 Warp Remote CAS."
+      },
+      "links": [
+        { "href": "https://github.com/207studio-oss/houston", "en": "GitHub", "ko": "GitHub" }
+      ]
+    },
+    {
+      "id": "vein",
+      "name": "VEIN",
+      "stack": "Blood · MIT",
+      "metric": "Content-addressed cache · Singleflight coalescing · Warp Remote CAS",
+      "desc": {
+        "en": "Content-addressed build cache and Warp Remote CAS driver for deterministic Blood compiler worktrees.",
+        "ko": "Blood 컴파일러 워크트리를 위한 콘텐츠 주소 기반 빌드 캐시, singleflight 병합, Warp Remote CAS 드라이버."
+      },
+      "links": [
+        { "href": "https://github.com/207studio-oss/vein", "en": "GitHub", "ko": "GitHub" }
+      ]
+    },
+    {
+      "id": "word",
+      "name": "WORD",
+      "stack": "Rust · v3.6.0",
+      "metric": "27 zero-dep crates · Built-in QF_LIA solver · Direct native & WASM",
+      "desc": {
+        "en": "Witness-Oriented Refined Deterministic Language: checks contracts statically and emits direct native code and WebAssembly without LLVM.",
+        "ko": "내장 QF_LIA 솔버로 계약과 안전성을 컴파일 타임에 증명하고, LLVM 없이 네이티브·WASM을 직접 생성하는 시스템 언어."
+      },
+      "links": [
+        { "href": "https://github.com/207studio-oss/word", "en": "GitHub", "ko": "GitHub" }
+      ]
+    },
+    {
+      "id": "starfall",
+      "name": "Starfall",
+      "stack": "Blood · Native Shells",
+      "metric": "macOS · Windows · Linux · AX-first perception · Floating Web HUD",
+      "desc": {
+        "en": "Local desktop perception, pointing, and execution runtime pairing a Blood core with thin native OS shells and a floating HUD.",
+        "ko": "Blood 코어와 경량 네이티브 OS 셸·플로팅 HUD를 결합한 로컬 데스크톱 인지·포인팅·실행 런타임."
+      },
+      "links": [
+        { "href": "https://207studio.dev/starfall/", "en": "Website", "ko": "웹사이트" },
+        { "href": "https://github.com/207studio/starfall", "en": "GitHub", "ko": "GitHub" }
+      ]
     }
   ]
 }
