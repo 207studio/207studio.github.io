@@ -1,1 +1,3 @@
 _products/gen/target/
+__pycache__/
+*.pyc
