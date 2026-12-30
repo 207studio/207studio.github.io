@@ -2,8 +2,10 @@ import sys
 from html import escape
 
 sys.dont_write_bytecode = True
-from parts import ROOT, copy_block, figure, registered, replace_block, split
+from chrome import APPS
+from parts import ROOT, app_icon, copy_block, replace_block, split
 
+ICON = next(app["icon"] for app in APPS if app["id"] == "ttoryeot")
 HOST = "http://127.0.0.1:8080"
 START = """docker run --rm -p 127.0.0.1:8080:8080 \\
   -e TTORYEOT_EVAL_UNLICENSED=true \\
@@ -42,16 +44,16 @@ T = {
         "tag": "Linux Docker, v1.0. HWP 5·HWPX·HML",
         "quote": "1분 견적서",
         "quote_href": "/ko/ttoryeot/quote/",
-        "try": "먼저 돌려 보기",
-        "calls": "무엇으로 바꿀까요?",
+        "try": "무료로 평가하기",
+        "calls": "호출 한 번으로 변환합니다.",
         "spec": "OpenAPI 3.1 명세",
         "compare": ("한글 12.30과 출력 비교", "/ko/ttoryeot/#compare"),
         "eval": "30일 무료 평가",
         "eval_lead": "견적서 페이지나 이메일로 요청하시면 비운영 환경에서 30일 동안 쓸 수 있는 Docker 이미지를 보내 드립니다. 가지고 계신 문서로 바로 품질을 확인해 보세요.",
         "eval_label": "실행하고 상태 확인",
-        "zero": "밖으로 나가는 데이터.",
+        "zero": "외부로 나가는 데이터",
         "zero_lead": "엔진도, 오프라인 서명 라이선스 파일도 외부 서버에 연결하지 않습니다. {code}에서 그대로 동작합니다.",
-        "why": "운영하는 쪽에서 보면",
+        "why": "운영 환경에 맞췄습니다",
         "reasons": (
             ("정액제", "문서 수와 쪽 수에 제한이 없습니다. 매출 연동 로열티도, 회계 감사권도 없습니다."),
             ("공개된 코어", "파서, 레이아웃, 렌더러가 GitHub에 AGPL-3.0으로 공개되어 있습니다. 공급사가 하나라서 생기는 위험을 줄입니다."),
@@ -82,8 +84,8 @@ T = {
         "tag": "Linux Docker, v1.0. Reads HWP 5, HWPX and HML",
         "quote": "Get a quote in a minute",
         "quote_href": "/ttoryeot/quote/",
-        "try": "Run it first",
-        "calls": "What do you need back?",
+        "try": "Evaluate for free",
+        "calls": "One call, any format.",
         "spec": "OpenAPI 3.1 spec",
         "compare": ("Output compared with 한글 12.30", "/ttoryeot/#compare"),
         "eval": "Free for 30 days",
@@ -91,7 +93,7 @@ T = {
         "eval_label": "Start it and check its health",
         "zero": "leaves your network.",
         "zero_lead": "Neither the engine nor its offline signed licence file connects to an outside server. It runs as is under {code}.",
-        "why": "For the people who run it",
+        "why": "Built for operations",
         "reasons": (
             ("Flat price", "No limit on documents or pages. No revenue royalty and no audit clause."),
             ("An open core", "The parser, layout and renderer are public on GitHub under AGPL-3.0, which lowers the risk of depending on a single vendor."),
@@ -145,17 +147,17 @@ def render(lang):
     t = T[lang]
     reasons = "".join(f"<div><dt>{escape(name)}</dt><dd>{escape(line)}</dd></div>" for name, line in t["reasons"])
     return f'''<main id="main">
-<header class="project-hero wrap has-figure"><div><h1>{registered(t["title"])}</h1><p class="project-line">{escape(t["line"])}</p>
-<div class="actions">{link(t["quote"], t["quote_href"], "btn btn-primary")}{link(t["try"], "#eval")}</div><p class="project-tag">{escape(t["tag"])}</p></div><div class="project-figure">{figure("engine")}</div></header>
-<section class="calls wrap" id="api" aria-labelledby="calls-title"><h2 id="calls-title">{escape(t["calls"])}</h2>
+<header class="project-hero wrap">{app_icon(ICON, "hero")}<h1>{escape(t["title"])}</h1><p class="project-line">{escape(t["line"])}</p>
+<div class="actions">{link(t["quote"], t["quote_href"], "btn btn-primary")}{link(t["try"], "#eval", "btn")}</div><p class="project-tag">{escape(t["tag"])}</p></header>
+<section class="calls wrap" id="api" aria-labelledby="calls-title"><header class="sec-head sec-head-center"><h2 id="calls-title">{escape(t["calls"])}</h2></header>
 <div class="asks" data-finder>
 {calls(lang)}
 </div>
 <p class="links">{link(t["spec"], "/ttoryeot/openapi.json")}{link(*t["compare"])}</p></section>
-<section class="zero" id="offline"><div class="wrap"><h2><b>0 B</b> <span>{escape(t["zero"])}</span></h2><p>{escape(t["zero_lead"]).format(code="<code>docker run --network none</code>")}</p></div></section>
+<section class="zero wrap" id="offline"><div class="panel panel-dark"><h2><b>0 B</b> <span>{escape(t["zero"])}</span></h2><p>{escape(t["zero_lead"]).format(code="<code>docker run --network none</code>")}</p></div></section>
 {split(t["eval"], f'<p class="split-lead">{escape(t["eval_lead"])}</p>{copy_block(START, lang, t["eval_label"])}', "eval")}
 {split(t["why"], f'<dl class="reasons">{reasons}</dl>', "features")}
-<section class="pricing wrap" id="pricing"><header class="compare-head"><h2>{escape(t["pricing"])}</h2><div><p>{escape(t["vat"])}</p></div></header>
+<section class="pricing wrap" id="pricing"><header class="sec-head sec-head-center"><h2>{escape(t["pricing"])}</h2><p>{escape(t["vat"])}</p></header>
 <ul class="plans">{"".join(plan(entry, t) for entry in t["plans"])}</ul>
 <p class="pricing-note">{escape(t["billing"])}</p>
 <p class="links">{link(t["license"], LICENSE)}{link(*t["mail"])}</p>

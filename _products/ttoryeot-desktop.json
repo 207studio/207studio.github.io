@@ -132,7 +132,7 @@
       },
       "note": {
         "en": "If Windows shows “Windows protected your PC”, choose More info, then Run anyway.",
-        "ko": "Windows가 ‘Windows의 PC 보호’를 띄우면 ‘추가 정보’를 누른 뒤 ‘실행’을 누르세요."
+        "ko": "‘Windows의 PC 보호’ 창이 뜨면 ‘추가 정보’, ‘실행’ 순서로 누르세요."
       },
       "href": "https://github.com/207studio-oss/ttoryeot-desktop/releases/latest"
     },
@@ -168,7 +168,7 @@
       },
       "note": {
         "en": "The installer is not code-signed yet, so Windows may show “Windows protected your PC”. Choose More info, then Run anyway.",
-        "ko": "아직 코드 서명을 하지 않아 Windows가 ‘Windows의 PC 보호’를 띄울 수 있습니다. ‘추가 정보’를 누른 뒤 ‘실행’을 누르세요."
+        "ko": "아직 코드 서명을 하지 않아 ‘Windows의 PC 보호’ 창이 뜰 수 있습니다. ‘추가 정보’, ‘실행’ 순서로 누르세요."
       },
       "href": "https://github.com/207studio-oss/ttoryeot/releases/download/v0.3.3/ttoryeot-v0.3.3-windows-x64-setup.exe"
     },

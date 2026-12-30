@@ -32,12 +32,12 @@
       "points": {
         "en": [
           "Layout checked page by page against 한글 12.30 on real documents",
-          "Fast and light: 80-image documents load images in 7 ms (down from 196 ms), and 20 consecutive opens peak around 125 MB",
+          "Reads HWP 5, HWPX and HML, and writes PDF and images",
           "One engine across macOS, iOS, Windows, Linux servers, and WebAssembly"
         ],
         "ko": [
           "실제 문서로 한글 12.30 출력과 쪽마다 대조한 레이아웃",
-          "빠르고 가벼운 성능: 이미지 80장 문서는 7ms, 대형 문서 20회 연속 열기 최대 메모리 약 125MB",
+          "HWP 5·HWPX·HML을 읽고 PDF와 이미지로 출력",
           "macOS, iOS, Windows, Linux 서버, 웹(WASM)을 엔진 하나로"
         ]
       },
@@ -73,7 +73,7 @@
       },
       "line": {
         "en": "A workspace on your own computer where AI bots work together as a team.",
-        "ko": "AI 봇들이 한 팀으로 일하는 작업실. 내 컴퓨터에서 돌아갑니다."
+        "ko": "AI 봇들이 한 팀으로 일하는, 내 컴퓨터 속 작업실."
       },
       "page": {
         "href": "/constellation-app/",
@@ -118,6 +118,7 @@
     {
       "id": "pairy",
       "status": "available",
+      "icon": "/assets/apps/pairy/icon-168.webp",
       "name": {
         "en": "Pairy",
         "ko": "Pairy"
@@ -131,7 +132,7 @@
         "ko": "iPad·iPhone·Mac"
       },
       "line": {
-        "en": "Your Mac on an iPad at up to 120 Hz, with touch and keyboard. An iPhone becomes the remote.",
+        "en": "Your Mac on an iPad at up to 120 Hz, with touch and keyboard. An iPhone becomes the remote.",
         "ko": "Mac 화면을 iPad에 최대 120Hz로 띄우고 터치와 키보드로 조작합니다. iPhone은 리모컨이 됩니다."
       },
       "download": "pairy-mac",
@@ -150,6 +151,7 @@
     {
       "id": "checkyboard",
       "status": "development",
+      "icon": "/assets/apps/checkyboard/icon-216.webp",
       "name": {
         "en": "CheckyBoard",
         "ko": "체키보드"
@@ -196,6 +198,7 @@
     {
       "id": "stonewars",
       "status": "development",
+      "icon": "/assets/apps/stonewars/icon-216.webp",
       "name": {
         "en": "StoneWars",
         "ko": "스톤워즈"
@@ -210,7 +213,7 @@
       },
       "line": {
         "en": "Five in a row on a 15×15 board in 3D. Eight classes of stone, each with its own skill.",
-        "ko": "15×15 입체 보드에서 두는 오목. 여덟 병과의 돌이 저마다 다른 스킬을 씁니다."
+        "ko": "15×15 입체 보드에서 두는 오목. 여덟 병과의 돌이 저마다 다른 스킬을 씁니다."
       },
       "page": {
         "href": "/stonewars/",
@@ -224,6 +227,7 @@
     {
       "id": "gas-island-play",
       "href": "https://207studio.dev/gas-island-play/",
+      "image": "/assets/games/gas-island-play.webp",
       "name": {
         "en": "Gas Island Adventure",
         "ko": "기체섬 대모험"
@@ -244,6 +248,7 @@
     {
       "id": "eco-rescue",
       "href": "https://207studio.dev/eco-rescue/",
+      "image": "/assets/games/eco-rescue.webp",
       "name": {
         "en": "Eco Rescue Squad",
         "ko": "긴급 출동! 생태계 구조대"
@@ -262,28 +267,9 @@
       }
     },
     {
-      "id": "polar-bear-guard",
-      "href": "https://207studio.dev/polar-bear-guard/",
-      "name": {
-        "en": "Protect the Polar Bear",
-        "ko": "북극곰을 지켜라!"
-      },
-      "desc": {
-        "en": "Connect climate change with choices students make every day.",
-        "ko": "기후변화를 우리 생활 속 실천과 이어 봅니다."
-      },
-      "subject": {
-        "en": "Science, grade 4",
-        "ko": "과학 4-2"
-      },
-      "unit": {
-        "en": "Climate change",
-        "ko": "기후변화"
-      }
-    },
-    {
       "id": "orbit-gate-academy",
       "href": "https://207studio.dev/orbit-gate-academy/",
+      "image": "/assets/games/orbit-gate-academy.webp",
       "name": {
         "en": "Orbit Gate",
         "ko": "오르빗 게이트"
@@ -302,28 +288,9 @@
       }
     },
     {
-      "id": "ongi-postbox",
-      "href": "https://207studio.dev/ongi-postbox/",
-      "name": {
-        "en": "Ongi Postbox",
-        "ko": "온기 우체통"
-      },
-      "desc": {
-        "en": "Write letters and warm replies to one another.",
-        "ko": "마음을 전하는 편지와 답장을 주고받습니다."
-      },
-      "subject": {
-        "en": "Korean",
-        "ko": "국어"
-      },
-      "unit": {
-        "en": "Letter writing",
-        "ko": "편지 쓰기"
-      }
-    },
-    {
       "id": "toto-class",
       "href": "https://207studio.dev/toto-class/",
+      "image": "/assets/games/toto-class.webp",
       "name": {
         "en": "Toto: 60-Year Promise",
         "ko": "내일을 달리는 토토: 60년의 약속"
@@ -347,8 +314,8 @@
       "id": "aether",
       "name": "Aether",
       "desc": {
-        "en": "Runs commands for swarms of AI agents, sandboxed by the OS, with very few tokens of overhead.",
-        "ko": "AI 에이전트 여럿이 명령을 실행하는 하네스. OS 샌드박스로 격리하고 토큰은 거의 쓰지 않습니다."
+        "en": "A command harness for swarms of AI agents. Every command runs inside the OS sandbox, with very few tokens of overhead.",
+        "ko": "AI 에이전트 여럿이 명령을 실행하는 하네스입니다. 모든 명령을 OS 샌드박스 안에서 돌리고, 토큰은 거의 쓰지 않습니다."
       },
       "links": [
         {
@@ -363,14 +330,15 @@
         }
       ],
       "meta": "MIT",
-      "lane": "blood"
+      "lane": "blood",
+      "image": "/assets/oss/aether.webp"
     },
     {
       "id": "houston",
       "name": "Houston",
       "desc": {
-        "en": "A Rust compiler driver with no silent fallback, for parallel worktrees, agent swarms and cold CI.",
-        "ko": "조용한 폴백이 없는 Rust 컴파일러 드라이버. 병렬 워크트리와 에이전트 스웜, 콜드 CI에 맞췄습니다."
+        "en": "A Rust compiler driver that shares build results across parallel worktrees, agent swarms and cold CI.",
+        "ko": "병렬 워크트리와 에이전트 스웜, 콜드 CI가 빌드 결과를 나눠 쓰는 Rust 컴파일러 드라이버."
       },
       "links": [
         {
@@ -380,14 +348,15 @@
         }
       ],
       "meta": "MIT",
-      "lane": "rust"
+      "lane": "rust",
+      "cli": "hstn"
     },
     {
       "id": "vein",
       "name": "VEIN",
       "desc": {
-        "en": "A content-addressed build cache for Blood compiler worktrees. Identical builds in flight are merged into one.",
-        "ko": "Blood 컴파일러 워크트리를 위한 콘텐츠 주소 기반 빌드 캐시. 동시에 들어온 같은 빌드는 하나로 합칩니다."
+        "en": "A content-addressed build cache for the Blood compiler. Identical builds in flight are merged into one.",
+        "ko": "Blood 컴파일러를 위한 콘텐츠 주소 기반 빌드 캐시. 동시에 들어온 같은 빌드는 하나로 합칩니다."
       },
       "links": [
         {
@@ -420,8 +389,8 @@
       "id": "starfall",
       "name": "Starfall",
       "desc": {
-        "en": "Lets an agent see, point at and operate the local desktop. A Blood core with thin native shells.",
-        "ko": "에이전트가 로컬 데스크톱을 보고, 가리키고, 조작하게 합니다. Blood 코어에 얇은 네이티브 셸을 얹었습니다."
+        "en": "Lets an agent see, point at and operate the local desktop, with a floating HUD that shows what it is doing.",
+        "ko": "에이전트가 로컬 데스크톱을 보고, 가리키고, 조작합니다. 지금 무엇을 하는지는 떠 있는 HUD가 보여 줍니다."
       },
       "links": [
         {
@@ -436,7 +405,8 @@
         }
       ],
       "meta": "macOS, Windows, Linux",
-      "lane": "blood"
+      "lane": "blood",
+      "image": "/assets/oss/starfall.webp"
     },
     {
       "id": "ttoryeot",
@@ -445,8 +415,8 @@
       "lane": "rust",
       "meta": "AGPL-3.0",
       "desc": {
-        "en": "The parser, renderer, command line and MCP server behind our document engine.",
-        "ko": "또렷 문서 엔진의 파서, 렌더러, 명령줄 도구, MCP 서버."
+        "en": "The parser, renderer, command line and MCP server behind Ttoryeot.",
+        "ko": "또렷을 움직이는 파서, 렌더러, 명령줄 도구, MCP 서버."
       },
       "links": [
         {

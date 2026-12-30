@@ -3,39 +3,18 @@ from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-STAR_PATH = "M12 1c.4 5.6 2.6 8 11 11-8.4 3-10.6 5.4-11 11-.4-5.6-2.6-8-11-11 8.4-3 10.6-5.4 11-11z"
-DIEUT = "h84v25h-58v70h58v25h-84z"
-
-FIGURES = {
-    "ttoryeot": f'<path class="fa" d="M36 40{DIEUT}"/><path class="fb" d="M82 40{DIEUT}"/>',
-    "byeolchae": '<path class="sb" stroke-width="30" d="M22 116 100 46l78 70"/><path class="fa" d="M100 50l15.5 34.7 37.8 4-28.3 25.4 8 37.2-33-19-33 19 8-37.2-28.3-25.4 37.8-4z"/>',
-    "chalkieboard": '<path class="fb" d="M30 46h140v96H30z"/><path class="sa round-line" stroke-width="17" d="M12 132C44 44 70 50 80 98s34 62 60 4 34-54 50-50"/>',
-    "pairy": '<path class="fb" d="M18 38h138v96H18z"/><path class="fa" d="M104 78h78v88h-78z"/>',
-    "checkyboard": '<circle class="sb" stroke-width="26" cx="82" cy="100" r="50"/><path class="sa" stroke-width="26" d="M74 54l92 92M166 54l-92 92"/>',
-    "stonewars": '<circle class="fa" cx="36" cy="164" r="27"/><circle class="fb" cx="68" cy="132" r="27"/><circle class="fa" cx="100" cy="100" r="27"/><circle class="fb" cx="132" cy="68" r="27"/><circle class="fa" cx="164" cy="36" r="27"/>',
-    "engine": f'<path class="sb" stroke-width="24" d="M68 40h100v120H68z"/><path class="fa" d="M16 40{DIEUT}"/>',
-    "studio": f'<g transform="translate(-4 4) scale(8)"><path class="fa" d="{STAR_PATH}"/><path class="fb" transform="translate(2)" d="{STAR_PATH}"/></g>',
-    "gas-island-play": '<circle class="fa" cx="74" cy="122" r="52"/><circle class="fb" cx="130" cy="92" r="42"/><circle class="fa" cx="106" cy="38" r="18"/>',
-    "eco-rescue": '<path class="fb" d="M100 24l82 142H18z"/><circle class="fa" cx="100" cy="118" r="46"/>',
-    "polar-bear-guard": '<circle class="fa" cx="120" cy="72" r="46"/><path class="fb" d="M14 110l56-24 46 18 70-10-22 76H38z"/>',
-    "orbit-gate-academy": '<circle class="fa" cx="100" cy="100" r="46"/><ellipse class="sb" stroke-width="17" cx="100" cy="100" rx="84" ry="27" transform="rotate(-24 100 100)"/>',
-    "ongi-postbox": '<path class="fb" d="M20 48h160v108H20z"/><path class="fa" d="M20 48h160l-80 76z"/>',
-    "toto-class": '<path class="fa" d="M10 156L62 44h42L52 156z"/><path class="fb" d="M52 156l52-112h42L94 156z"/><path class="fa" d="M94 156l52-112h42l-52 112z"/><path class="fb" d="M36 100h130v18H28z"/>',
-    "aether": '<path class="sb" stroke-width="13" d="M58 100h130M58 100l118-56M58 100l118 56M58 100l78-84M58 100l78 84"/><circle class="fa" cx="58" cy="100" r="42"/>',
-    "houston": '<path class="fa" d="M22 36l104 64-104 64z"/><path class="fb" d="M76 36l104 64-104 64z"/>',
-    "vein": '<path class="sb" stroke-width="24" d="M100 184v-70L42 34"/><path class="sa" stroke-width="24" d="M100 184v-70l58-80"/>',
-    "word": '<path class="sa" stroke-width="24" d="M18 44l46 104 46-104"/><path class="sb" stroke-width="24" d="M90 44l46 104 46-104"/>',
-    "starfall": '<path class="fb" d="M64 48v124l31-28 21 46 23-11-21-45 42-3z"/><path class="fa" d="M64 4c2 32 12 42 44 44-32 2-42 12-44 44-2-32-12-42-44-44 32-2 42-12 44-44z"/>',
-}
-
-BRAND = (
-    '<svg viewBox="-3 0 30 24" aria-hidden="true" focusable="false">'
-    f'<path class="fa" d="{STAR_PATH}"/><path class="fb" d="{STAR_PATH}"/></svg>'
-)
+BRAND = '<img src="/assets/logo.svg" width="26" height="26" alt="">'
+INSET_ICONS = {"/assets/apps/checkyboard/icon-216.webp"}
 
 
-def figure(name, css_class="fig"):
-    return f'<svg class="{css_class}" viewBox="0 0 200 200" aria-hidden="true" focusable="false">{FIGURES[name]}</svg>'
+def app_icon(src, size=""):
+    natural = 168 if "168" in src else 216
+    classes = " ".join(filter(None, ("app-icon", f"app-icon-{size}" if size else "", "app-icon-inset" if src in INSET_ICONS else "")))
+    return f'<span class="{classes}"><img src="{escape(src)}" width="{natural}" height="{natural}" alt="" decoding="async"></span>'
+
+
+def studio_mark():
+    return '<span class="app-icon app-icon-hero app-icon-studio"><img src="/assets/logo.svg" width="512" height="512" alt=""></span>'
 
 
 def replace_block(text, name, html):
@@ -47,10 +26,6 @@ def replace_block(text, name, html):
     if not found:
         raise ValueError(f"{name} end marker precedes start")
     return f"{before}{start}\n{html}\n{end}{after}"
-
-
-def registered(text):
-    return f'<span class="reg" data-t="{escape(text)}">{escape(text)}</span>'
 
 
 def desktop_downloads(name):
@@ -78,50 +53,60 @@ def copy_block(code, lang, label=""):
     )
 
 
-OVERPRINT = {
+COMPARATOR = {
     "ko": {
-        "label": "가정통신문 한 쪽을 한글 12.30과 또렷으로 각각 그려 서로 다른 색 잉크로 겹쳐 찍은 모습. 두 결과가 일치해 거의 모든 글자와 표 선에서 색이 사라진다.",
+        "grip": "비교 손잡이. 왼쪽은 한글 12.30, 오른쪽은 또렷입니다. 방향키로 움직입니다.",
         "hancom": "한글 12.30",
-        "both": "겹침",
         "ttoryeot": "또렷",
-        "views": "보이는 판",
-        "grip": "또렷 판을 움직여 어긋나게 하기. 방향키로 1pt씩 움직이고, 손을 떼면 제자리로 돌아갑니다.",
-        "hint": "끌어서 어긋나게 해 보세요",
-        "gap": "이 쪽에서 가장 크게 어긋난 곳",
-        "gap_link": "비교 과정 보기",
-        "href": "/ko/ttoryeot/#compare",
     },
     "en": {
-        "label": "One page of a Korean school notice drawn by Hancom 한글 12.30 and by Ttoryeot, printed over each other in two ink colours. The two agree, so the colour disappears from nearly every letter and table rule.",
+        "grip": "Comparison handle. Hancom 한글 12.30 is on the left and Ttoryeot on the right. Use the arrow keys to move it.",
         "hancom": "한글 12.30",
-        "both": "Overprint",
         "ttoryeot": "Ttoryeot",
-        "views": "Visible plate",
-        "grip": "Move the Ttoryeot plate out of register. Arrow keys move it 1 pt; let go and it returns.",
-        "hint": "Drag to pull them apart",
-        "gap": "Widest gap on this page",
-        "gap_link": "How we compared",
-        "href": "/ttoryeot/#compare",
     },
 }
-GRIP = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="10"/><path d="M20 2v36M2 20h36"/></svg>'
+HANDLE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 7.5 5 12l4.5 4.5M14.5 7.5 19 12l-4.5 4.5"/></svg>'
 
 
-def overprint(lang):
-    t = OVERPRINT[lang]
-    views = "".join(
-        f'<button type="button" data-op-view="{key}" aria-pressed="{str(key == "both").lower()}"><i class="ink ink-{key}" aria-hidden="true"></i>{escape(t[key])}</button>'
-        for key in ("hancom", "both", "ttoryeot")
+def comparator(hancom, ttoryeot, alts, lang, size=(1240, 1754), sample="notice", eager=False):
+    t = COMPARATOR[lang]
+    width, height = size
+    loading = "" if eager else ' loading="lazy"'
+    layers = "".join(
+        f'<div class="cmp-layer cmp-{name}"><img src="{escape(src)}" width="{width}" height="{height}" alt="{escape(alt)}" decoding="async" draggable="false"{loading}></div>'
+        for name, src, alt in (("a", hancom, alts[0]), ("b", ttoryeot, alts[1]))
     )
-    return f'''<div class="op" data-op data-view="both">
-<div class="op-stage" data-op-stage>
-<div class="op-sheet" role="img" aria-label="{escape(t["label"])}"><div class="op-plate op-a"></div><div class="op-plate op-b"></div><i class="op-spot"></i></div>
-</div>
-<div class="op-controls js-only"><div class="op-views" role="group" aria-label="{t["views"]}">{views}</div>
-<button type="button" class="op-grip" data-op-grip aria-label="{escape(t["grip"])}">{GRIP}<span class="op-read" data-op-read data-hint="{escape(t["hint"])}">{escape(t["hint"])}</span></button></div>
-<figure class="op-loupe"><div class="op-lens" aria-hidden="true"><div class="op-mark op-a"></div><div class="op-mark op-b"></div></div>
-<figcaption><b>0.33 pt</b><span>{escape(t["gap"])}</span><a href="{t["href"]}">{escape(t["gap_link"])}</a></figcaption></figure>
-</div>'''
+    return (
+        f'<div class="cmp" data-cmp data-sample="{escape(sample)}">'
+        f'<div class="cmp-tags"><span class="cmp-tag cmp-tag-a">{escape(t["hancom"])}</span><span class="cmp-tag cmp-tag-b">{escape(t["ttoryeot"])}</span></div>'
+        f'<div class="cmp-view">{layers}'
+        f'<input class="cmp-range js-only" type="range" min="0" max="100" step="1" value="50" aria-label="{escape(t["grip"])}">'
+        f'<span class="cmp-line" aria-hidden="true"><i>{HANDLE}</i></span></div></div>'
+    )
+
+
+METRICS = {
+    "ko": (
+        ("0.33", "pt", "가정통신문 예시에서 한글 12.30과 가장 크게 벌어진 위치 차이. 약~0.1~mm입니다."),
+        ("7", "ms", "이미지 80장이 든 문서의 이미지를 불러오는 시간. 이전에는 196~ms였습니다."),
+        ("125", "MB", "대형 문서를 20회 연속으로 열 때의 최대 메모리."),
+        ("무료", "", "macOS·Windows 데스크톱 앱. 서버용 엔진은 Linux Docker로 제공합니다."),
+    ),
+    "en": (
+        ("0.33", "pt", "The widest position offset from 한글 12.30 on the school notice. About 0.1~mm."),
+        ("7", "ms", "To load the images in an 80-image document. It used to take 196~ms."),
+        ("125", "MB", "Peak memory across 20 consecutive opens of large documents."),
+        ("Free", "", "Desktop app for macOS and Windows. The server engine ships as a Linux Docker image."),
+    ),
+}
+
+
+def metrics(lang):
+    rows = "".join(
+        f'<div><dt>{escape(value)}{f"<small>{escape(unit)}</small>" if unit else ""}</dt><dd>{escape(what).replace("~", "&nbsp;")}</dd></div>'
+        for value, unit, what in METRICS[lang]
+    )
+    return f'<dl class="metrics">{rows}</dl>'
 
 
 def split(title, body, section_id="", css_class="split"):

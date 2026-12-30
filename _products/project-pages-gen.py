@@ -4,7 +4,7 @@ from html import escape
 
 sys.dont_write_bytecode = True
 from chrome import APPS, ROOT, href_for, link_attrs
-from parts import figure, main_download, registered, replace_block, split
+from parts import app_icon, main_download, metrics, replace_block, split, studio_mark
 
 FOLLOWING = ("ttoryeot-gen.py", "constellation-gen.py", "compare-gen.py", "engine-gen.py", "home-gen.py", "chrome-gen.py")
 
@@ -18,18 +18,18 @@ def ttoryeot(app, lang):
     base = "/ko" if ko else ""
     actions = main_download("ttoryeot-desktop.json", lang) + link("모든 다운로드" if ko else "All downloads", "#ttoryeot")
     points = "".join(f"<li>{escape(point)}</li>" for point in app["points"][lang])
-    engine = split("엔진" if ko else "The engine", f'<p class="split-lead">{escape(app["what"][lang])}</p><ul>{points}</ul>', "engine")
+    engine = split("모든 플랫폼에 하나의 엔진" if ko else "One engine, every platform", f'<p class="split-lead">{escape(app["what"][lang])}</p><ul>{points}</ul>', "engine")
     toss = split(
         "휴대폰에서" if ko else "On a phone",
         f'<p class="split-lead">{"토스 앱에서 ‘한글 뷰어 또렷’을 검색하면 바로 쓸 수 있습니다." if ko else "Search for 한글 뷰어 또렷 inside the Toss app."}</p>',
         "toss",
     )
     commercial = (
-        f'<section class="band-call" id="commercial"><div class="wrap">{figure("engine")}<div><h2>{"서버에서 쓰시나요?" if ko else "Running it on a server?"}</h2>'
-        f'<p>{"데스크톱 앱과 오픈소스 코어는 무료입니다. 사내 서버와 폐쇄망에서 AGPL 의무 없이 쓰려면 또렷 문서 엔진이 있습니다. 30일 무료로 평가하고, 연 190,000원부터 (부가세 별도) 도입합니다." if ko else "The desktop app and the open-source core are free. For internal servers and air-gapped networks without AGPL obligations, there is the Ttoryeot Document Engine: free for 30 days, then from KRW 190,000 a year (excl. VAT)."}</p>'
-        f'<div class="actions">{link("엔진 살펴보기" if ko else "Explore the engine", f"{base}/ttoryeot/engine/", "btn btn-primary")}{link("1분 견적서" if ko else "Get a quote in a minute", f"{base}/ttoryeot/quote/")}</div></div></div></section>'
+        f'<section class="band-call wrap" id="commercial"><div class="panel"><h2>{"서버에는 또렷 문서 엔진." if ko else "For servers, the Ttoryeot Document Engine."}</h2>'
+        f'<p>{"사내 서버와 폐쇄망에서 AGPL 의무 없이 씁니다. HWP를 Markdown, JSON, PDF, PNG로 바꾸는 Linux Docker 이미지로 제공합니다. 30일 동안 무료로 평가하고, 연 190,000원(부가세 별도)부터 도입할 수 있습니다." if ko else "Made for internal servers and air-gapped networks, without AGPL obligations. A Linux Docker image that turns HWP into Markdown, JSON, PDF and PNG. Free to evaluate for 30 days, then from KRW 190,000 a year (excl. VAT)."}</p>'
+        f'<div class="actions">{link("엔진 살펴보기" if ko else "Explore the engine", f"{base}/ttoryeot/engine/", "btn btn-primary")}{link("1분 견적서" if ko else "Get a quote in a minute", f"{base}/ttoryeot/quote/", "btn")}</div></div></section>'
     )
-    body = f"<!-- compare:start -->\n<!-- compare:end -->\n{engine}\n<!-- ttoryeot:start -->\n<!-- ttoryeot:end -->\n{toss}\n{commercial}"
+    body = f"<!-- compare:start -->\n<!-- compare:end -->\n<div class='wrap'>{metrics(lang)}</div>\n{engine}\n<!-- ttoryeot:start -->\n<!-- ttoryeot:end -->\n{toss}\n{commercial}"
     return actions, body
 
 
@@ -46,12 +46,12 @@ def boundary(lang):
     )
     cells = "".join(f"<li><b>{escape(name)}</b><span>{escape(line)}</span></li>" for name, line in inside)
     routes = "".join(f'<li class="route route-{state}"><b>{escape(name)}</b><span>{escape(line)}</span></li>' for state, name, line in outside)
-    title = "경계는 내 컴퓨터입니다" if ko else "Your computer is the boundary"
+    title = "데이터가 오가는 곳은 분명합니다" if ko else "Clear about where your data goes"
     policy = link("개인정보 처리방침 7조" if ko else "Privacy Policy, section 7", "/legal/privacy/#constellation")
     note = f"Google 계정 데이터를 다루는 방식과 제한적 사용 정책은 {policy}에 적었습니다." if ko else f"How Google account data is handled, including Limited Use, is set out in the {policy}."
     return (
-        f'<section class="boundary" id="privacy"><div class="wrap"><h2>{title}</h2><div class="boundary-map">'
-        f'<div class="boundary-in"><h3>{"내 컴퓨터" if ko else "Your computer"}</h3><ul>{cells}</ul></div><ul class="boundary-out">{routes}</ul></div><p>{note}</p></div></section>'
+        f'<section class="boundary wrap" id="privacy"><header class="sec-head sec-head-center"><h2>{title}</h2><p>{note}</p></header><div class="boundary-map">'
+        f'<div class="boundary-in"><h3>{"내 컴퓨터" if ko else "Your computer"}</h3><ul>{cells}</ul></div><div class="boundary-out"><h3>{"컴퓨터 밖" if ko else "Outside it"}</h3><ul>{routes}</ul></div></div></section>'
     )
 
 
@@ -88,33 +88,33 @@ def stonewars(app, lang):
 
 ABOUT = {
     "ko": {
-        "line": "필요한데 없던 소프트웨어를 만드는 대한민국의 독립 랩입니다.",
-        "description": "207 Studio는 문서 엔진 또렷, AI 작업실 별채, 교실 웹게임, 오픈소스 시스템 도구를 만드는 대한민국의 독립 소프트웨어 랩입니다.",
+        "line": "필요한데 없던 소프트웨어를 만드는 대한민국의 독립 소프트웨어 스튜디오입니다.",
+        "description": "207 Studio는 문서 엔진 또렷, AI 작업실 별채, 교실 웹게임, 오픈소스 시스템 도구를 만드는 대한민국의 독립 소프트웨어 스튜디오입니다.",
         "make": ("만드는 것", (
             ("앱", '<a href="/ko/ttoryeot/">또렷</a>, <a href="/ko/constellation/">별채</a>, <a href="https://chalkieboard.207studio.dev/ko/" target="_blank" rel="noopener">초키보드</a>, <a href="/ko/pairy/">Pairy</a>를 배포합니다. <a href="/ko/checkyboard/">체키보드</a>와 <a href="/ko/stonewars/">스톤워즈</a>는 개발 중입니다.'),
-            ("교실", '초등 과학, 국어, 실과 수업에 쓰는 <a href="/ko/#classroom">웹게임 여섯 편</a>을 무료로 열어 둡니다.'),
+            ("교실", '초등 과학과 실과 수업, 학급 활동에 쓰는 <a href="/ko/#classroom">웹게임 네&nbsp;편</a>을 무료로 열어 둡니다.'),
             ("오픈소스", '<a href="/ko/#open-source">Aether, Houston, VEIN, WORD, Starfall</a>과 또렷의 코어를 공개합니다.'),
         )),
         "work": ("일하는 방식", (
-            ("조용히 넘어가지 않습니다", "예외를 만나면 슬쩍 다른 길로 가는 대신 멈추고 알립니다. 컴파일러도, 캐시도, 문서 파서도 같습니다."),
+            ("조용히 넘어가지 않습니다", "처리할 수 없는 경우를 만나면 멈추고 알립니다. 컴파일러도, 캐시도, 문서 파서도 같습니다."),
             ("파일은 쓰는 사람의 기기에 둡니다", "별채는 내 컴퓨터에서, 또렷 문서 엔진은 네트워크를 끊은 서버에서 돌아갑니다."),
-            ("재고 나서 씁니다", "성능을 말할 때는 무엇을 어떻게 쟀는지 함께 적습니다."),
+            ("숫자에는 근거를 붙입니다", "성능을 말할 때는 무엇을 어떻게 쟀는지 함께 적습니다."),
         )),
         "contact": ("연락", "앱 지원, 학교 도입, 상용 라이선스. 모든 메일을 직접 읽고 답합니다."),
         "agents": ("AI 에이전트라면",),
     },
     "en": {
-        "line": "An independent lab in South Korea, making the software we needed and could not find.",
-        "description": "207 Studio is an independent software lab in South Korea. We make the Ttoryeot document engine, the Constellation AI workspace, classroom web games and open-source systems tools.",
+        "line": "An independent studio in South Korea, making the software we needed and could not find.",
+        "description": "207 Studio is an independent software studio in South Korea. We make the Ttoryeot document engine, the Constellation AI workspace, classroom web games and open-source systems tools.",
         "make": ("What we make", (
             ("Apps", 'We ship <a href="/ttoryeot/">Ttoryeot</a>, <a href="/constellation-app/">Constellation</a>, <a href="https://chalkieboard.207studio.dev/" target="_blank" rel="noopener">Chalkieboard</a> and <a href="/pairy/">Pairy</a>. <a href="/checkyboard/">CheckyBoard</a> and <a href="/stonewars/">StoneWars</a> are in development.'),
-            ("Classroom", '<a href="/#classroom">Six web games</a> for Korean elementary science, language and practical arts lessons, free to open.'),
+            ("Classroom", '<a href="/#classroom">Four web games</a> for Korean elementary science, practical arts and class activities, free to open.'),
             ("Open source", '<a href="/#open-source">Aether, Houston, VEIN, WORD, Starfall</a> and the core of Ttoryeot.'),
         )),
         "work": ("How we work", (
             ("Nothing fails quietly", "When our compilers, caches and parsers meet a case they cannot handle, they stop and say so. They do not slip onto another path."),
             ("Files stay on your machine", "Constellation runs on your own computer. The Ttoryeot Document Engine runs on a server with networking off."),
-            ("Measure, then write", "When we quote a speed, we say what was measured and how."),
+            ("Numbers come with their source", "When we quote a speed, we say what was measured and how."),
         )),
         "contact": ("Contact", "App support, schools, commercial licences. We read and answer every email ourselves."),
         "agents": ("If you are an AI agent",),
@@ -136,7 +136,7 @@ def about(lang):
         split(t["contact"][0], f'<p class="split-lead">{escape(t["contact"][1])}</p><p class="links">{mail}{code}</p>'),
         split(t["agents"][0], f'<p class="links">{agents}</p>'),
     ))
-    return document(lang, "207 Studio", t["line"], t["description"], f"{prefix}/about/", "/about/", "/ko/about/", "studio", "", "", body)
+    return document(lang, "207 Studio", t["line"], t["description"], f"{prefix}/about/", "/about/", "/ko/about/", studio_mark(), "", "", body)
 
 
 BUILDERS = {"ttoryeot": ttoryeot, "byeolchae": constellation, "checkyboard": checkyboard, "stonewars": stonewars}
@@ -145,7 +145,7 @@ BUILDERS = {"ttoryeot": ttoryeot, "byeolchae": constellation, "checkyboard": che
 def page(app, lang):
     actions, body = BUILDERS[app["id"]](app, lang)
     route, en, ko = href_for(app["page"], lang), app["page"]["href"], app["page"]["href_ko"]
-    return document(lang, app["name"][lang], app["line"][lang], app["line"][lang], route, en, ko, app["id"], actions, app["tag"][lang], body)
+    return document(lang, app["name"][lang], app["line"][lang], app["line"][lang], route, en, ko, app_icon(app["icon"], "hero"), actions, app["tag"][lang], body)
 
 
 def document(lang, name, line, summary, route, en, ko, mark, actions, tag, body):
@@ -163,7 +163,7 @@ def document(lang, name, line, summary, route, en, ko, mark, actions, tag, body)
 <link rel="alternate" hreflang="x-default" href="https://207studio.dev{en}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{description}"><meta property="og:type" content="website"><meta property="og:url" content="https://207studio.dev{route}">
 <meta property="og:image" content="https://207studio.dev/assets/og-207studio.png"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/assets/logo.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <!-- chrome:head:start -->
 <!-- chrome:head:end -->
 </head>
@@ -171,7 +171,7 @@ def document(lang, name, line, summary, route, en, ko, mark, actions, tag, body)
 <!-- chrome:top:start -->
 <!-- chrome:top:end -->
 <main id="main">
-<header class="project-hero wrap has-figure"><div><h1>{registered(name)}</h1><p class="project-line">{escape(line)}</p>{action_html}{tag_html}</div><div class="project-figure">{figure(mark)}</div></header>
+<header class="project-hero wrap">{mark}<h1>{escape(name)}</h1><p class="project-line">{escape(line)}</p>{action_html}{tag_html}</header>
 {body}
 </main>
 <!-- chrome:foot:start -->
@@ -195,9 +195,10 @@ for item in APPS:
             write(href_for(item["page"], lang), page(item, lang))
 write("/about/", about("en"))
 write("/ko/about/", about("ko"))
+PAIRY = next(item for item in APPS if item["id"] == "pairy")
 for path in ("pairy/index.html", "ko/pairy/index.html"):
     text = (ROOT / path).read_text(encoding="utf-8")
-    (ROOT / path).write_text(replace_block(text, "pairy-mark", figure("pairy", "fig p-mark")), encoding="utf-8")
+    (ROOT / path).write_text(replace_block(text, "pairy-mark", app_icon(PAIRY["icon"], "hero")), encoding="utf-8")
 
 for script in FOLLOWING:
     subprocess.run([sys.executable, str(ROOT / "_products" / script)], check=True)

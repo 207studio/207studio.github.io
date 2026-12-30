@@ -4,17 +4,19 @@ import sys
 from html import escape
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+sys.dont_write_bytecode = True
+from parts import ROOT, comparator
+
 DATA = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "_products/compare.json"
 T = {
-    "title": {"en": "The same file, twice.", "ko": "같은 파일, 두 번."},
-    "hint": {"en": "Move over either page to enlarge the same spot from both, and see them overprinted.", "ko": "어느 쪽이든 짚어 보세요. 양쪽의 같은 자리를 확대하고, 겹쳐 찍어 보여 줍니다."},
-    "both": {"en": "Overprinted", "ko": "겹침"},
+    "title": {"en": "Side by side with Hancom 한글.", "ko": "한글 12.30과 나란히."},
+    "hint": {"en": "Drag the handle to move between the two outputs.", "ko": "손잡이를 밀어 두 출력을 비교해 보세요."},
     "docs": {"en": "Sample documents", "ko": "예시 문서"},
-    "full": {"en": "Full size", "ko": "원본 크기"},
+    "scale": {"en": "View", "ko": "보기"},
+    "close": {"en": "Close-up", "ko": "확대"},
+    "whole": {"en": "Whole page", "ko": "쪽 전체"},
     "page": {"en": "page", "ko": "쪽"},
-    "file": {"en": "Sample file (.hwpx)", "ko": "예시 파일(.hwpx)"},
-    "pdf": {"en": "PDF", "ko": "PDF"},
+    "file": {"en": "Sample .hwpx", "ko": "예시 .hwpx"},
     "how": {"en": "How these were made", "ko": "만든 방법"},
 }
 
@@ -42,18 +44,16 @@ def site_file(src):
     return path
 
 
-def side(key, sample, data, lang, size):
+def alt(key, sample, data, lang):
     who = {**data[key], **sample[key + "_meta"]}
-    label = (f'<b>{escape(who["label"][lang])}</b> <span>{escape(who["version"][lang])}</span>'
-             f'<span class="compare-made">{escape(who["made"][lang])}</span>')
-    alt = f'{who["label"][lang]} {who["version"][lang]}: {sample["title"][lang]}, {T["page"][lang]} {sample["page"]}'
-    w, h = size
-    return (f'<figure class="compare-side" data-side="{key}">'
-            f'<figcaption>{label}</figcaption>'
-            f'<div class="compare-shot"><img src="{escape(sample[key])}" width="{w}" height="{h}" alt="{escape(alt)}" loading="lazy" decoding="async"></div>'
-            f'<p class="compare-links"><a href="{escape(sample[key])}" target="_blank" rel="noopener">{T["full"][lang]}</a>'
-            f'<a href="{escape(sample[key + "_pdf"])}" target="_blank" rel="noopener">{T["pdf"][lang]}</a></p>'
-            f'</figure>')
+    return f'{who["label"][lang]} {who["version"][lang]}: {sample["title"][lang]}, {T["page"][lang]} {sample["page"]}'
+
+
+def source(key, sample, data, lang):
+    who = {**data[key], **sample[key + "_meta"]}
+    return (f'<li><b>{escape(who["label"][lang])} {escape(who["version"][lang])}</b><span class="compare-made">{escape(who["made"][lang])}</span>'
+            f'<span class="compare-files"><a class="text-link" href="{escape(sample[key + "_pdf"])}" target="_blank" rel="noopener">PDF</a>'
+            f'<a class="text-link" href="{escape(sample[key])}" target="_blank" rel="noopener">PNG</a></span></li>')
 
 
 def render(data, lang):
@@ -67,25 +67,17 @@ def render(data, lang):
             raise SystemExit(f'{s["id"]}: renders differ in size {a} vs {b}; export both at the same pixel size')
         for k in ("file", "hancom_pdf", "ttoryeot_pdf"):
             site_file(s[k])
-        fx, fy = s["focus"]
-        out.append(f'<div class="compare-page" data-compare-page data-focus="{fx} {fy}" data-n="{escape(s["id"])}">'
-                   f'<p class="compare-note"><b>{escape(s["title"][lang])}</b> {escape(s["note"][lang]) if s.get("note") else ""} '
-                   f'<a class="text-link" href="{escape(s["file"])}" download>{T["file"][lang]}</a></p>'
-                   f'<div class="compare-pair" tabindex="0" aria-describedby="compare-hint">{side("hancom", s, data, lang, a)}{side("ttoryeot", s, data, lang, b)}</div>'
-                   f'</div>')
-    names = {key: escape(data[key]["label"][lang]) for key in ("hancom", "ttoryeot")}
-    lens = (
-        '<div class="compare-lens" data-compare-lens aria-hidden="true">'
-        '<div class="lens lens-both"><span class="lens-ply lens-a"><i data-pane="hancom"></i></span><span class="lens-ply lens-b"><i data-pane="ttoryeot"></i></span>'
-        f'<b>{T["both"][lang]}</b></div>'
-        f'<div class="lens"><i data-pane="hancom"></i><b>{names["hancom"]}</b></div>'
-        f'<div class="lens"><i data-pane="ttoryeot"></i><b>{names["ttoryeot"]}</b></div></div>'
-    )
-    tabs = "".join(f'<button type="button" data-n="{escape(s["id"])}">{escape(s["title"][lang])}</button>' for s in samples)
-    return f'''<section class="compare" id="compare" aria-labelledby="compare-title" data-compare><div class="wrap">
-<header class="compare-head"><h2 id="compare-title">{T["title"][lang]}</h2><div><p>{escape(data["caption"][lang])}</p><p class="js-only" id="compare-hint">{T["hint"][lang]}</p></div></header>
-<div class="compare-tabs js-only" role="group" aria-label="{T["docs"][lang]}" data-compare-tabs>{tabs}</div>
-<div class="compare-body"><div class="compare-pages">{"".join(out)}</div>{lens}</div>
+        note = f'<p class="compare-note">{escape(s["note"][lang])}</p>' if s.get("note") else ""
+        view = comparator(s["hancom"], s["ttoryeot"], (alt("hancom", s, data, lang), alt("ttoryeot", s, data, lang)), lang, a, s["id"])
+        out.append(f'<div class="compare-page" data-compare-page><h3 class="compare-name">{escape(s["title"][lang])}</h3>{view}'
+                   f'<div class="compare-info">{note}<ul class="compare-sources">{source("hancom", s, data, lang)}{source("ttoryeot", s, data, lang)}'
+                   f'<li><b>{T["file"][lang]}</b><span class="compare-files"><a class="text-link" href="{escape(s["file"])}" download>{escape(s["file"].rsplit("/", 1)[1])}</a></span></li></ul></div></div>')
+    tabs = "".join(f'<button type="button" aria-pressed="{str(not n).lower()}">{escape(s["title"][lang])}</button>' for n, s in enumerate(samples))
+    scales = "".join(f'<button type="button" value="{key}" aria-pressed="{str(key == "close").lower()}">{T[key][lang]}</button>' for key in ("close", "whole"))
+    return f'''<section class="compare" id="compare" aria-labelledby="compare-title" data-compare data-scale="close"><div class="wrap">
+<header class="sec-head sec-head-center"><h2 id="compare-title">{T["title"][lang]}</h2><p>{escape(data["caption"][lang])} <span class="js-only">{T["hint"][lang]}</span></p></header>
+<div class="compare-bar js-only"><div class="seg" role="group" aria-label="{T["docs"][lang]}" data-compare-tabs>{tabs}</div><div class="seg" role="group" aria-label="{T["scale"][lang]}" data-compare-scale>{scales}</div></div>
+<div class="compare-pages">{"".join(out)}</div>
 <details class="compare-how"><summary>{T["how"][lang]}</summary><p>{escape(data["method"][lang])}</p></details>
 </div></section>
 '''

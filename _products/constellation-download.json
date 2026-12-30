@@ -37,7 +37,7 @@
       "href": "https://github.com/207studio/constellation-releases/releases/latest/download/Constellation-windows-x64-setup.exe",
       "note": {
         "en": "If Windows shows “Windows protected your PC”, choose More info, then Run anyway.",
-        "ko": "Windows가 ‘Windows의 PC 보호’를 띄우면 ‘추가 정보’를 누른 뒤 ‘실행’을 누르세요."
+        "ko": "‘Windows의 PC 보호’ 창이 뜨면 ‘추가 정보’, ‘실행’ 순서로 누르세요."
       }
     }
   ],

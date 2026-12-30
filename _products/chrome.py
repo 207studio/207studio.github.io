@@ -3,7 +3,7 @@ from html import escape
 
 from parts import BRAND, ROOT
 
-ASSET_V = "20261230-5"
+ASSET_V = "20261230-6"
 CATALOG = json.loads((ROOT / "_products/apps.json").read_text(encoding="utf-8"))
 APPS = CATALOG["apps"]
 CLASSROOM = CATALOG["classroom"]
@@ -11,8 +11,8 @@ OSS = CATALOG["oss"]
 POSTS = json.loads((ROOT / "_blog/posts.json").read_text(encoding="utf-8"))
 
 PAGES = {
-    "/": {"kind": "home", "scripts": ["overprint.js", "finder.js"]},
-    "/ko/": {"kind": "home", "scripts": ["overprint.js", "finder.js"]},
+    "/": {"kind": "home", "scripts": ["compare.js"]},
+    "/ko/": {"kind": "home", "scripts": ["compare.js"]},
     "/404.html": {"kind": "read", "scripts": []},
     "/legal/privacy/": {"kind": "read", "scripts": []},
     "/legal/terms/": {"kind": "read", "scripts": []},
@@ -38,8 +38,12 @@ PAGES.update({
     for post in POSTS
 })
 
-MENU = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16M4 15h16"/></svg>'
-LOOK = '<svg viewBox="0 0 30 20" aria-hidden="true"><circle class="fa" cx="11" cy="10" r="8"/><circle class="fb" cx="19" cy="10" r="8"/></svg>'
+MENU = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 9h15M4.5 15h15"/></svg>'
+LOOK = (
+    '<svg class="look-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.2A7.8 7.8 0 0 1 9.8 4.5a7.8 7.8 0 1 0 9.7 9.7z"/></svg>'
+    '<svg class="look-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.8"/>'
+    '<path d="M12 3.5v1.8M12 18.7v1.8M3.5 12h1.8M18.7 12h1.8M6 6l1.3 1.3M16.7 16.7 18 18M18 6l-1.3 1.3M7.3 16.7 6 18"/></svg>'
+)
 
 S = {
     "en": dict(
@@ -65,7 +69,9 @@ S = {
         privacy="Privacy Policy",
         terms="Terms of Use",
         refunds="Refund Policy",
-        tagline="An independent software lab in South Korea.",
+        engine="Ttoryeot Engine",
+        engine_links=(("/ttoryeot/engine/", "Server engine"), ("/ttoryeot/quote/", "Get a quote"), ("/ttoryeot/#compare", "Output comparison"), ("/ttoryeot/openapi.json", "OpenAPI 3.1")),
+        tagline="An independent software studio in South Korea.",
         copy="© 2026 207 Studio · South Korea",
     ),
     "ko": dict(
@@ -91,7 +97,9 @@ S = {
         privacy="개인정보 처리방침",
         terms="이용약관",
         refunds="환불 정책",
-        tagline="대한민국의 독립 소프트웨어 랩.",
+        engine="또렷 엔진",
+        engine_links=(("/ko/ttoryeot/engine/", "서버용 엔진"), ("/ko/ttoryeot/quote/", "1분 견적서"), ("/ko/ttoryeot/#compare", "출력 비교"), ("/ttoryeot/openapi.json", "OpenAPI 3.1")),
+        tagline="대한민국의 독립 소프트웨어 스튜디오.",
         copy="© 2026 207 Studio · 대한민국",
     ),
 }
@@ -123,8 +131,8 @@ def head(kind, route):
     if PAGES[route]["kind"] != kind:
         raise ValueError(f"{route}: unexpected page kind {kind}")
     return f'''<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#eef2f2" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0a1416" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/assets/look.js"></script>
 <link rel="stylesheet" href="/assets/fonts/pretendard.css">
@@ -179,13 +187,10 @@ def top(lang, route, alternate):
     language = language_link(s, alternate, ' class="pill head-lang"')
     return f'''<a class="skip" href="#main">{s['skip']}</a>
 <header class="head" data-head><div class="head-in">
-<a class="pill brand" href="{home}" aria-label="207 Studio"><span class="brand-star">{BRAND}</span><span class="brand-word">207 Studio</span></a>
-<span class="head-gap"></span>
+<div class="head-side"><a class="pill brand" href="{home}" aria-label="207 Studio"><span class="brand-mark">{BRAND}</span><span class="brand-word">207 Studio</span></a></div>
 <nav class="pill head-nav" aria-label="{s['main']}">{nav}</nav>
-{language}
-<button type="button" class="round head-look js-only" data-look-toggle aria-label="{s['look_toggle']}">{LOOK}</button>
-<details class="menu menu-narrow" data-menu><summary class="round" aria-label="{s['menu']}">{MENU}</summary>
-<div class="menu-pop">{nav}{look_control(s)}</div></details></div></header>'''
+<div class="head-side head-end">{language}<button type="button" class="round head-look js-only" data-look-toggle aria-label="{s['look_toggle']}">{LOOK}</button><details class="menu menu-narrow" data-menu><summary class="round" aria-label="{s['menu']}">{MENU}</summary>
+<div class="menu-pop">{nav}{look_control(s)}</div></details></div></div></header>'''
 
 
 def current(route, href):
@@ -204,11 +209,13 @@ def foot(lang, route, kind):
         f'<script src="/assets/{name}?v={ASSET_V}" defer></script>'
         for name in ("site.js", *PAGES[route]["scripts"])
     )
-    return f'''<footer class="foot"><div class="wrap"><div class="foot-grid">
-<div class="foot-brand"><p>{s['tagline']}</p><a href="mailto:support@207studio.dev">support@207studio.dev</a></div>
+    engine = "".join(f'<a href="{href}">{label}</a>' for href, label in s["engine_links"])
+    return f'''<footer class="foot"><div class="wrap">
+<div class="foot-brand"><a class="foot-home" href="{home}"><span class="brand-mark">{BRAND}</span>207 Studio</a><p>{s['tagline']}</p><a class="foot-mail" href="mailto:support@207studio.dev">support@207studio.dev</a></div>
+<div class="foot-grid">
 <nav class="foot-work" aria-label="{s['apps']}"><h2>{s['apps']}</h2>{work}</nav>
-<nav aria-label="{s['studio']}"><h2>{s['studio']}</h2><a href="{home}#classroom">{s['classroom']}</a><a href="{home}#open-source">{s['oss']}</a><a href="{home}about/">{s['about']}</a><a href="{home}blog/">{s['writing']}</a>{studio_links(s)}</nav>
+<nav aria-label="{s['engine']}"><h2>{s['engine']}</h2>{engine}</nav>
+<nav aria-label="{s['studio']}"><h2>{s['studio']}</h2><a href="{home}#classroom">{s['classroom']}</a><a href="{home}#open-source">{s['oss']}</a><a href="{home}blog/">{s['writing']}</a><a href="{home}about/">{s['about']}</a>{studio_links(s)}</nav>
 <nav aria-label="{s['legal']}"><h2>{s['legal']}</h2>{legal_links(s)}</nav>
-</div><div class="foot-bottom"><span>{s['copy']}</span>{look_control(s)}{language_link(s)}</div></div>
-<div class="foot-mark" aria-hidden="true"><span class="press" data-t="207">207</span></div></footer>
+</div><div class="foot-bottom"><span>{s['copy']}</span>{look_control(s)}{language_link(s)}</div></div></footer>
 {scripts}'''

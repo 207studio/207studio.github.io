@@ -89,7 +89,6 @@ def declarations(body: str) -> dict:
     return decl
 
 
-# ── colour maths ─────────────────────────────────────────────────────────────────────────────
 def split_args(s: str):
     args, depth, cur = [], 0, ""
     for c in s:
@@ -182,32 +181,22 @@ def ratio(c1, c2):
     return (l1 + 0.05) / (l2 + 0.05)
 
 
-# ── pairs ────────────────────────────────────────────────────────────────────────────────────
-# (words colour, ground colour, minimum). Grounds are what words sit on in the design (the redesign spec, section 4).
 PAIRS = [
-    ("--ink", "--bg", 7.0), ("--ink", "--side", 7.0), ("--ink", "--bot-bubble", 7.0), ("--ink", "--card-quiet", 7.0),
-    ("--ink", "--raised", 7.0), ("--ink", "--code", 7.0), ("--ink", "--selected", 4.5),
-    ("--muted", "--bg", 4.5), ("--muted", "--side", 4.5), ("--muted", "--bot-bubble", 4.5), ("--muted", "--card-quiet", 4.5),
-    ("--muted", "--code", 4.5),
-    # --hint, --danger and --ok words stand on the page grounds and on --bot-bubble (a page's cards), never on --card-quiet,
-    # the lighter ground for things set inside a card: at night they fall under 4.5 there.
+    ("--ink", "--bg", 7.0), ("--ink", "--side", 7.0), ("--ink", "--card", 7.0), ("--ink", "--bot-bubble", 7.0), ("--ink", "--card-quiet", 7.0),
+    ("--ink", "--raised", 7.0), ("--ink", "--sheet", 7.0), ("--ink", "--code", 7.0), ("--ink", "--selected", 4.5),
+    ("--muted", "--bg", 4.5), ("--muted", "--side", 4.5), ("--muted", "--card", 4.5), ("--muted", "--bot-bubble", 4.5), ("--muted", "--card-quiet", 4.5),
+    ("--muted", "--raised", 4.5), ("--muted", "--sheet", 4.5), ("--muted", "--code", 4.5),
     ("--hint", "--bg", 4.5), ("--hint", "--side", 4.5), ("--hint", "--bot-bubble", 4.5),
-    ("--accent-ink", "--bg", 4.5), ("--accent-ink", "--side", 4.5), ("--accent-ink", "--bot-bubble", 4.5), ("--accent-ink", "--card-quiet", 4.5),
+    ("--accent-ink", "--bg", 4.5), ("--accent-ink", "--side", 4.5), ("--accent-ink", "--card", 4.5), ("--accent-ink", "--bot-bubble", 4.5),
+    ("--accent-ink", "--card-quiet", 4.5), ("--accent-ink", "--raised", 4.5), ("--accent-ink", "--sheet", 4.5),
     ("--on-accent", "--accent", 7.0),
     ("--danger", "--bg", 4.5), ("--danger", "--side", 4.5), ("--danger", "--bot-bubble", 4.5),
-    ("--ok", "--bg", 4.5), ("--ok", "--side", 4.5), ("--ok", "--bot-bubble", 4.5),
+    ("--ok", "--bg", 4.5), ("--ok", "--side", 4.5), ("--ok", "--bot-bubble", 4.5), ("--ok", "--sheet", 4.5),
     ("--on-danger", "--danger", 4.5),
-    ("--ink", "--sheet", 7.0), ("--muted", "--sheet", 4.5), ("--on-band", "--band", 4.5), ("--band-soft", "--band", 4.5),
+    ("--on-band", "--band", 7.0), ("--band-soft", "--band", 4.5),
 ]
-# Non-text: what must be seen as a shape (focus ring, the star, a status dot) against the page: 3 : 1.
-SHAPES = [("--ink", "--bg", 3.0), ("--star", "--bg", 1.0), ("--working", "--bg", 3.0),
-          ("--ink-a", "--sheet", 3.0), ("--ink-b", "--sheet", 3.0), ("--band-a", "--band", 1.5), ("--band-b", "--band", 3.0)]
-
-
-# Words on the header's glass pass over whatever is behind the header: the painting, text, the page. The worst backdrops are
-# pure white, pure black and both looks' bright and dark page colours. The words (ink) must keep 4.5 : 1 on the glass over each,
-# also with the selected (current page) tint on top.
-BACKDROPS = [(255, 255, 255, 1.0), (0, 0, 0, 1.0), "--light-text", "--dark", "--paper", "--overprint"]
+SHAPES = [("--ink", "--bg", 3.0), ("--accent-ink", "--bg", 3.0), ("--accent-ink", "--side", 3.0), ("--star", "--bg", 3.0), ("--star", "--side", 3.0), ("--working", "--bg", 3.0)]
+BACKDROPS = [(255, 255, 255, 1.0), (0, 0, 0, 1.0), "--light-text", "--dark", "--paper", "--obsidian"]
 
 
 def glass_pairs(env, look, failures):
@@ -231,7 +220,6 @@ def main() -> int:
     rules = blocks(css)
     failures = []
 
-    # 1. the night block, twice
     attr = [d for s, d in rules if s == ':root[data-look="night"]']
     media = [d for s, d in rules if s.startswith("@media (prefers-color-scheme: dark) ::") and ":root:not([data-look])" in s]
     if len(attr) != 1 or len(media) != 1:
@@ -245,7 +233,6 @@ def main() -> int:
         else:
             print(f"ok: the two night blocks are identical ({len(a)} roles)")
 
-    # base env: all plain :root blocks in order
     base = {}
     for s, d in rules:
         if s == ":root":
@@ -275,7 +262,6 @@ def main() -> int:
         worst = min(results, key=lambda r: r[2] / r[3])
         print(f"{look}: {len(results)} text pairs measured; tightest {worst[0]} on {worst[1]} = {worst[2]:.2f} : 1 (needs {worst[3]})")
 
-    # 3. colours outside the tokens file: hex, rgb(), hsl(), named colours, and color-mix() with anything but var(), transparent or in srgb
     if "--colours" in sys.argv:
         named = re.compile(r"(?<![\w-])(white|black|red|green|blue|yellow|orange|purple|gray|grey|silver|navy|gold|cream|tan|pink|brown|teal|cyan|magenta|lime|maroon|olive|aqua|fuchsia)(?![\w-])")
         count = 0

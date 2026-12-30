@@ -24,27 +24,24 @@
 <meta name="twitter:image" content="https://207studio.dev/assets/blog/play-pptx-in-browser.jpg">
 <!-- chrome:head:start -->
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#eef2f2" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0a1416" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="/assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/assets/look.js"></script>
 <link rel="stylesheet" href="/assets/fonts/pretendard.css">
-<link rel="stylesheet" href="/assets/site-tokens.css?v=20261230-5">
-<link rel="stylesheet" href="/assets/site.css?v=20261230-5">
-<link rel="stylesheet" href="/assets/site-read.css?v=20261230-5">
+<link rel="stylesheet" href="/assets/site-tokens.css?v=20261230-6">
+<link rel="stylesheet" href="/assets/site.css?v=20261230-6">
+<link rel="stylesheet" href="/assets/site-read.css?v=20261230-6">
 <!-- chrome:head:end -->
 </head>
 <body>
 <!-- chrome:top:start -->
 <a class="skip" href="#main">Skip to content</a>
 <header class="head" data-head><div class="head-in">
-<a class="pill brand" href="/" aria-label="207 Studio"><span class="brand-star"><svg viewBox="-3 0 30 24" aria-hidden="true" focusable="false"><path class="fa" d="M12 1c.4 5.6 2.6 8 11 11-8.4 3-10.6 5.4-11 11-.4-5.6-2.6-8-11-11 8.4-3 10.6-5.4 11-11z"/><path class="fb" d="M12 1c.4 5.6 2.6 8 11 11-8.4 3-10.6 5.4-11 11-.4-5.6-2.6-8-11-11 8.4-3 10.6-5.4 11-11z"/></svg></span><span class="brand-word">207 Studio</span></a>
-<span class="head-gap"></span>
+<div class="head-side"><a class="pill brand" href="/" aria-label="207 Studio"><span class="brand-mark"><img src="/assets/logo.svg" width="26" height="26" alt=""></span><span class="brand-word">207 Studio</span></a></div>
 <nav class="pill head-nav" aria-label="Main navigation"><a href="/#work">Apps</a><a href="/#classroom">Classroom</a><a href="/#open-source">Open source</a><a href="/blog/" aria-current="page">Writing</a><a href="/about/">About</a></nav>
-<a class="pill head-lang" href="/ko/blog/" lang="ko" hreflang="ko">한국어</a>
-<button type="button" class="round head-look js-only" data-look-toggle aria-label="Switch between light and dark"><svg viewBox="0 0 30 20" aria-hidden="true"><circle class="fa" cx="11" cy="10" r="8"/><circle class="fb" cx="19" cy="10" r="8"/></svg></button>
-<details class="menu menu-narrow" data-menu><summary class="round" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16M4 15h16"/></svg></summary>
-<div class="menu-pop"><a href="/#work">Apps</a><a href="/#classroom">Classroom</a><a href="/#open-source">Open source</a><a href="/blog/" aria-current="page">Writing</a><a href="/about/">About</a><div class="seg js-only" role="group" aria-label="Theme"><button type="button" data-look-set="system" aria-pressed="false">System</button><button type="button" data-look-set="paper" aria-pressed="false">Light</button><button type="button" data-look-set="night" aria-pressed="false">Dark</button></div></div></details></div></header>
+<div class="head-side head-end"><a class="pill head-lang" href="/ko/blog/" lang="ko" hreflang="ko">한국어</a><button type="button" class="round head-look js-only" data-look-toggle aria-label="Switch between light and dark"><svg class="look-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.2A7.8 7.8 0 0 1 9.8 4.5a7.8 7.8 0 1 0 9.7 9.7z"/></svg><svg class="look-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.8"/><path d="M12 3.5v1.8M12 18.7v1.8M3.5 12h1.8M18.7 12h1.8M6 6l1.3 1.3M16.7 16.7 18 18M18 6l-1.3 1.3M7.3 16.7 6 18"/></svg></button><details class="menu menu-narrow" data-menu><summary class="round" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 9h15M4.5 15h15"/></svg></summary>
+<div class="menu-pop"><a href="/#work">Apps</a><a href="/#classroom">Classroom</a><a href="/#open-source">Open source</a><a href="/blog/" aria-current="page">Writing</a><a href="/about/">About</a><div class="seg js-only" role="group" aria-label="Theme"><button type="button" data-look-set="system" aria-pressed="false">System</button><button type="button" data-look-set="paper" aria-pressed="false">Light</button><button type="button" data-look-set="night" aria-pressed="false">Dark</button></div></div></details></div></div></header>
 <!-- chrome:top:end -->
 <main id="main" class="wrap read">
 <nav class="crumbs" aria-label="Breadcrumb"><span>Writing</span></nav>
@@ -55,14 +52,15 @@
 </ul>
 </main>
 <!-- chrome:foot:start -->
-<footer class="foot"><div class="wrap"><div class="foot-grid">
-<div class="foot-brand"><p>An independent software lab in South Korea.</p><a href="mailto:support@207studio.dev">support@207studio.dev</a></div>
+<footer class="foot"><div class="wrap">
+<div class="foot-brand"><a class="foot-home" href="/"><span class="brand-mark"><img src="/assets/logo.svg" width="26" height="26" alt=""></span>207 Studio</a><p>An independent software studio in South Korea.</p><a class="foot-mail" href="mailto:support@207studio.dev">support@207studio.dev</a></div>
+<div class="foot-grid">
 <nav class="foot-work" aria-label="Apps"><h2>Apps</h2><a href="/ttoryeot/">Ttoryeot</a><a href="/constellation-app/">Constellation</a><a href="https://chalkieboard.207studio.dev/" target="_blank" rel="noopener">Chalkieboard</a><a href="/pairy/">Pairy</a><a href="/checkyboard/">CheckyBoard</a><a href="/stonewars/">StoneWars</a></nav>
-<nav aria-label="Studio"><h2>Studio</h2><a href="/#classroom">Classroom</a><a href="/#open-source">Open source</a><a href="/about/">About</a><a href="/blog/">Writing</a><a href="https://github.com/207studio" target="_blank" rel="noopener">GitHub</a><a href="/llms.txt">llms.txt</a></nav>
+<nav aria-label="Ttoryeot Engine"><h2>Ttoryeot Engine</h2><a href="/ttoryeot/engine/">Server engine</a><a href="/ttoryeot/quote/">Get a quote</a><a href="/ttoryeot/#compare">Output comparison</a><a href="/ttoryeot/openapi.json">OpenAPI 3.1</a></nav>
+<nav aria-label="Studio"><h2>Studio</h2><a href="/#classroom">Classroom</a><a href="/#open-source">Open source</a><a href="/blog/">Writing</a><a href="/about/">About</a><a href="https://github.com/207studio" target="_blank" rel="noopener">GitHub</a><a href="/llms.txt">llms.txt</a></nav>
 <nav aria-label="Legal"><h2>Legal</h2><a href="/legal/privacy/">Privacy Policy</a><a href="/legal/terms/">Terms of Use</a><a href="/legal/refunds/">Refund Policy</a></nav>
-</div><div class="foot-bottom"><span>© 2026 207 Studio · South Korea</span><div class="seg js-only" role="group" aria-label="Theme"><button type="button" data-look-set="system" aria-pressed="false">System</button><button type="button" data-look-set="paper" aria-pressed="false">Light</button><button type="button" data-look-set="night" aria-pressed="false">Dark</button></div><a href="/ko/" lang="ko" hreflang="ko">한국어</a></div></div>
-<div class="foot-mark" aria-hidden="true"><span class="press" data-t="207">207</span></div></footer>
-<script src="/assets/site.js?v=20261230-5" defer></script>
+</div><div class="foot-bottom"><span>© 2026 207 Studio · South Korea</span><div class="seg js-only" role="group" aria-label="Theme"><button type="button" data-look-set="system" aria-pressed="false">System</button><button type="button" data-look-set="paper" aria-pressed="false">Light</button><button type="button" data-look-set="night" aria-pressed="false">Dark</button></div><a href="/ko/" lang="ko" hreflang="ko">한국어</a></div></div></footer>
+<script src="/assets/site.js?v=20261230-6" defer></script>
 <!-- chrome:foot:end -->
 </body>
 </html>

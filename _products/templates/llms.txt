@@ -17,9 +17,7 @@
 
 - [Gas Island Adventure (기체섬 대모험)](https://207studio.dev/gas-island-play/): Grade 4 science browser adventure teaching properties and uses of gases.
 - [Eco Rescue Squad (긴급 출동! 생태계 구조대)](https://207studio.dev/eco-rescue/): Grade 4 science mission game on ecosystems and conservation.
-- [Protect the Polar Bear (북극곰을 지켜라!)](https://207studio.dev/polar-bear-guard/): Grade 4 science lesson game on climate change.
 - [Orbit Gate (오르빗 게이트)](https://207studio.dev/orbit-gate-academy/): Grade 6 practical arts AI learning spaceport defense game.
-- [Ongi Postbox (온기 우체통)](https://207studio.dev/ongi-postbox/): Elementary Korean letter-writing classroom activity.
 - [Toto: 60-Year Promise (내일을 달리는 토토)](https://207studio.dev/toto-class/): Story-driven classroom running web game.
 
 ## Open Source & Systems
