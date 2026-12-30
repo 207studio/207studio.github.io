@@ -5,7 +5,7 @@
   function all(selector, scope) { return [].slice.call((scope || document).querySelectorAll(selector)); }
   function clamp(v, lo, hi) { return Math.min(Math.max(v, lo), hi); }
 
-  var RISE = ".sec-head, .stage-head, .metrics > div, .flagship .actions, .app, .game, .show, .tool, .notes-head, .notes li, .split, .panel, .plans li, .boundary-map > div, .systems > li, .p-steps li, .p-sec > h2, .compare .cmp, .zero";
+  var RISE = ".sec-head, .opener, .metrics > div, .flagship .actions, .caption, .room, .slate, .keys, .grade, .arena, .theater-info, .filmstrip li, .portal-window, .portal-text, .ledger li, .shell, .split, .panel, .plans li, .boundary-map > div, .systems > li, .p-steps li, .p-sec > h2, .compare .cmp, .zero";
   if ("IntersectionObserver" in window && !calm.matches) {
     var watcher = new IntersectionObserver(function (entries) {
       entries.filter(function (entry) { return entry.isIntersecting; }).forEach(function (entry, order) {
@@ -22,28 +22,14 @@
     addEventListener("beforeprint", function () { all(".will-rise").forEach(function (el) { el.classList.add("has-risen"); }); });
   }
 
-  all(".app, .show, .game .media, .plans li, .systems > li, .boundary-map > div").forEach(function (card) {
+  all(".plans li, .systems > li, .boundary-map > div").forEach(function (card) {
     card.classList.add("lit");
-    var goal = { x: 0, y: 0 }, now = { x: 0, y: 0 }, request = 0;
-    var lean = card.matches(".app, .show, .media") ? 5 : 0;
-    function step() {
-      now.x += (goal.x - now.x) * 0.14;
-      now.y += (goal.y - now.y) * 0.14;
-      card.style.setProperty("--lean-x", (-now.y * lean).toFixed(3) + "deg");
-      card.style.setProperty("--lean-y", (now.x * lean).toFixed(3) + "deg");
-      request = Math.abs(goal.x - now.x) + Math.abs(goal.y - now.y) > 0.002 ? requestAnimationFrame(step) : 0;
-    }
-    function follow() { if (lean && !calm.matches && !request) request = requestAnimationFrame(step); }
     card.addEventListener("pointermove", function (e) {
       if (!hover.matches) return;
       var box = card.getBoundingClientRect(), x = clamp((e.clientX - box.left) / box.width, 0, 1), y = clamp((e.clientY - box.top) / box.height, 0, 1);
       card.style.setProperty("--mx", (x * 100).toFixed(1) + "%");
       card.style.setProperty("--my", (y * 100).toFixed(1) + "%");
-      goal.x = x - 0.5;
-      goal.y = y - 0.5;
-      follow();
     });
-    card.addEventListener("pointerleave", function () { goal.x = goal.y = 0; follow(); });
   });
 
   var monitor = document.querySelector("[data-monitor]"), rail = document.querySelector("[data-rail]");

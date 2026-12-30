@@ -3,7 +3,7 @@ from html import escape
 
 from parts import BRAND, ROOT
 
-ASSET_V = "20261230-7"
+ASSET_V = "20261230-8"
 CATALOG = json.loads((ROOT / "_products/apps.json").read_text(encoding="utf-8"))
 APPS = CATALOG["apps"]
 CLASSROOM = CATALOG["classroom"]
@@ -11,8 +11,8 @@ OSS = CATALOG["oss"]
 POSTS = json.loads((ROOT / "_blog/posts.json").read_text(encoding="utf-8"))
 
 PAGES = {
-    "/": {"kind": "home", "scripts": ["compare.js"]},
-    "/ko/": {"kind": "home", "scripts": ["compare.js"]},
+    "/": {"kind": "home", "scripts": ["compare.js", "live.js"]},
+    "/ko/": {"kind": "home", "scripts": ["compare.js", "live.js"]},
     "/404.html": {"kind": "read", "scripts": []},
     "/legal/privacy/": {"kind": "read", "scripts": []},
     "/legal/terms/": {"kind": "read", "scripts": []},

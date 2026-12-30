@@ -216,6 +216,22 @@ def glass_pairs(env, look, failures):
     print(f"{look}: header glass, words over {len(BACKDROPS)} backdrops (x2 with the selected tint): tightest {worst:.2f} : 1 (needs 4.5)")
 
 
+def float_pairs(env, look, failures):
+    worst = 99.0
+    glass = parse_color(expand(env, env["--float-glass"]))
+    dim = re.search(r"brightness\(([\d.]+)\)", env["--float-blur"])
+    dim = float(dim.group(1)) if dim else 1.0
+    for bd in BACKDROPS:
+        back = bd if isinstance(bd, tuple) else parse_color(expand(env, env[bd]))
+        ground = over(glass, (*(min(255, part * dim) for part in back[:3]), 1.0))
+        for words in ("--ink", "--muted"):
+            c = ratio(over(parse_color(expand(env, env[words])), ground), ground)
+            worst = min(worst, c)
+            if c < 4.5:
+                failures.append(f"{look}: {words} on floating glass over backdrop {bd if isinstance(bd, str) else bd[:3]} is {c:.2f} : 1, needs 4.5")
+    print(f"{look}: floating glass over {len(BACKDROPS)} backdrops: tightest {worst:.2f} : 1 (needs 4.5)")
+
+
 def card_pairs(env, look, failures):
     worst = 99.0
     card = parse_color(expand(env, env["--card"]))
@@ -267,6 +283,7 @@ def main() -> int:
             if c < need:
                 failures.append(f"{look}: {fg_name} against {bg_name} is {c:.2f} : 1, needs {need}")
         glass_pairs(env, look, failures)
+        float_pairs(env, look, failures)
         card_pairs(env, look, failures)
         worst = min(results, key=lambda r: r[2] / r[3])
         print(f"{look}: {len(results)} text pairs measured; tightest {worst[0]} on {worst[1]} = {worst[2]:.2f} : 1 (needs {worst[3]})")

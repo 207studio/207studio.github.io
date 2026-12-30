@@ -173,7 +173,7 @@
 .qt-parties { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: var(--space-7); margin-block: var(--space-7); }
 .qt-party h3 { margin-bottom: var(--space-3); font-size: var(--text-l); letter-spacing: 0; }
 .qt-party dl { display: grid; gap: var(--space-2); margin: 0; font-size: var(--text-m); line-height: 1.55; }
-.qt-party dl > div { display: grid; grid-template-columns: 5.6em minmax(0, 1fr); gap: var(--space-3); }
+.qt-party dl > div { display: grid; grid-template-columns: 6.6em minmax(0, 1fr); gap: var(--space-3); }
 .qt-party dt { color: var(--muted); }
 .qt-party dd { margin: 0; overflow-wrap: anywhere; }
 .qt-table { font-size: var(--text-m); font-variant-numeric: tabular-nums; }
@@ -199,6 +199,7 @@
   .files span { grid-row: 2; }
   .files a::after { grid-area: 1 / 2; }
   .compare-bar .seg button { padding-inline: var(--space-4); }
+  .compare-bar .seg { flex-wrap: wrap; justify-content: center; border-radius: 23px; }
   .compare-made { order: 1; flex-basis: 100%; }
   .qt-table thead { display: none; }
   .qt-table tr { display: grid; grid-template-columns: repeat(3, auto); gap: var(--space-3); padding-block: var(--space-4); border-bottom: 1px solid var(--line); }

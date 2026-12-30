@@ -37,6 +37,27 @@
   --hue-stonewars: #34bca0;
   --hue-aether: #e2684a;
   --hue-starfall: #f0be54;
+  --metal-top: #4a4b50;
+  --metal: #1c1d21;
+  --metal-low: #121316;
+  --metal-deep: #0b0c0e;
+  --metal-edge: #8d8a84;
+  --night-room: #0c1033;
+  --night-room-low: #080a20;
+  --board: #28463d;
+  --board-low: #4b7478;
+  --chalk-white: #f7f5ec;
+  --chalk-gold: #f9cf4a;
+  --chalk-mint: #93e6c4;
+  --light-red: #ff5f57;
+  --light-amber: #febc2e;
+  --light-green: #28c840;
+  --mac-blue: #0a84ff;
+  --paper-ink: #22262b;
+  --pen-red: #d9342b;
+  --wood: #a9743f;
+  --wood-low: #7a4f27;
+  --foe: #6d7482;
 }
 
 :root {
@@ -80,6 +101,8 @@
   --glow: rgb(var(--ember-rgb) / 0.42);
   --title-top: var(--ivory);
   --title-low: #e8c78c;
+  --float-glass: color-mix(in srgb, var(--abyss) 48%, transparent);
+  --float-blur: blur(26px) brightness(0.48) saturate(170%);
   --still-sky: radial-gradient(120% 60% at 50% 108%, rgb(var(--ember-rgb) / 0.34), rgb(var(--ember-rgb) / 0.07) 46%, transparent 72%), radial-gradient(70% 60% at 12% 70%, color-mix(in srgb, var(--hue-byeolchae) 14%, transparent), transparent 70%);
   color-scheme: dark;
 }
@@ -125,6 +148,8 @@
   --glow: rgb(var(--ember-rgb) / 0.30);
   --title-top: var(--obsidian);
   --title-low: #7a4a12;
+  --float-glass: color-mix(in srgb, var(--paper) 84%, transparent);
+  --float-blur: blur(26px) saturate(150%);
   --still-sky: linear-gradient(to bottom, transparent 40%, rgb(var(--ember-rgb) / 0.26));
   color-scheme: light;
 }
@@ -135,6 +160,7 @@
   --head-glass: color-mix(in srgb, var(--bg) var(--head-see), transparent);
   --head-blur: saturate(180%) blur(20px);
   --card-light: inset 0 1px 0 var(--specular);
+  --cast: rgb(var(--shade));
   --shadow-soft: 0 1px 2px rgb(var(--shade) / 0.05), 0 12px 32px -16px rgb(var(--shade) / var(--drop-shadow));
   --shadow-sheet: 0 1px 2px rgb(var(--shade) / 0.06), 0 30px 70px -30px rgb(var(--shade) / calc(var(--drop-shadow) * 1.8));
   --shadow-chip: 0 1px 3px rgb(var(--shade) / 0.12);
@@ -161,7 +187,8 @@
   --display-m: clamp(32px, 3.9vw, 52px);
   --display-l: clamp(40px, 5vw, 68px);
   --display-xl: clamp(38px, 6.2vw, 96px);
-  --display-hero: min(9.6vw, 17.4svh, 184px);
+  --display-hero: min(10.4vw, 19svh, 208px);
+  --display-mega: clamp(44px, 7.6vw, 124px);
   --glass: blur(22px) saturate(150%);
   --weight-display: 600;
   --track-display: -0.042em;
@@ -191,6 +218,7 @@
   --control: 48px;
   --head-h: 56px;
   --page: 1200px;
+  --wide: 1280px;
   --read: 700px;
   --gutter: clamp(20px, 4vw, 48px);
   --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
@@ -209,6 +237,9 @@
   --track-display: -0.045em;
 }
 
-@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-  :root { --head-glass: var(--bg); --head-blur: none; --card: var(--raised); --glass: none; }
+@media (prefers-reduced-transparency: reduce) {
+  :root { --head-glass: var(--bg); --head-blur: none; --card: var(--raised); --glass: none; --float-glass: color-mix(in srgb, var(--bg) 88%, transparent); }
+}
+@media (prefers-contrast: more) {
+  :root { --head-glass: var(--bg); --head-blur: none; --card: var(--raised); --glass: none; --float-glass: var(--bg); --float-blur: none; }
 }
