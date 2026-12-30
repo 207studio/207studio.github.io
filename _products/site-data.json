@@ -31,15 +31,15 @@
     {
       "id": "pairy-mac",
       "name": "Pairy for Mac",
-      "version": "1.4.4",
-      "build": "144",
+      "version": "1.4.10",
+      "build": "150",
       "platform": "Apple Silicon only, macOS 15 or later. Notarized with Developer ID.",
-      "requires": {"en": "Apple Silicon · macOS 15+ · Version 1.4.4", "ko": "Apple Silicon · macOS 15 이상 · 버전 1.4.4"},
+      "requires": {"en": "Apple Silicon · macOS 15+ · Version 1.4.10", "ko": "Apple Silicon · macOS 15 이상 · 버전 1.4.10"},
       "install": {"en": "Double-click the zip to unzip it, then move PairyMac.app into Applications.", "ko": "zip 파일을 더블클릭해 압축을 풀고 PairyMac.app을 응용 프로그램 폴더로 옮기세요."},
-      "file": "Pairy-mac-1.4.4-144-notarized.zip",
-      "url": "https://github.com/207studio/207studio.github.io/releases/download/pairy-mac-1.4.4-144/Pairy-mac-1.4.4-144-notarized.zip",
-      "sha256": "a622410bd42bb49f1fbc12a398463ffcf52f4644dd5cb7aa41f587162644d2f5",
-      "size": 22286848
+      "file": "Pairy-mac-1.4.10-150-notarized.zip",
+      "url": "https://pairy-downloads.207studio.dev/Pairy-mac-1.4.10-150-notarized.zip",
+      "sha256": "5abaad72734c17895a3d9e1d4e1ffc904425ac4641532f4ea6dd8d6100fcd6f7",
+      "size": 23385022
     }
   ],
   "organization": {
