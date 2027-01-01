@@ -10,8 +10,8 @@
         "ko": "또렷"
       },
       "sub": {
-        "en": "Document engine for HWP, HWPX and HML",
-        "ko": "HWP·HWPX·HML 문서 엔진"
+        "en": "Document engine for HWP, HWPX, HML, DOCX, DOC and RTF",
+        "ko": "HWP·HWPX·HML·DOCX·DOC·RTF 문서 엔진"
       },
       "tag": {
         "en": "Free for macOS and Windows",
@@ -32,12 +32,12 @@
       "points": {
         "en": [
           "Layout checked page by page against 한글 12.30 on real documents",
-          "Reads HWP 5, HWPX and HML, and writes PDF and images",
+          "Reads HWP 5, HWP 3.0, HWPX, HML, HWT/HWTX, DOCX/DOCM/DOTX, DOC and RTF, and writes PDF and images",
           "One engine across macOS, iOS, Windows, Linux servers, and WebAssembly"
         ],
         "ko": [
           "실제 문서로 한글 12.30 출력과 쪽마다 대조한 레이아웃",
-          "HWP 5·HWPX·HML을 읽고 PDF와 이미지로 출력",
+          "HWP 5·HWP 3.0·HWPX·HML·HWT/HWTX·DOCX·DOC·RTF를 읽고 PDF와 이미지로 출력",
           "macOS, iOS, Windows, Linux 서버, 웹(WASM)을 엔진 하나로"
         ]
       },

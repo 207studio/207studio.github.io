@@ -41,7 +41,7 @@ T = {
     "ko": {
         "title": "또렷 문서 엔진",
         "line": "HWP를 Markdown, JSON, PDF, PNG로 바꾸는 서버. 한글 없이, 인터넷 없이 돌아갑니다.",
-        "tag": "Linux Docker, v1.0. HWP 5·HWPX·HML",
+        "tag": "Linux Docker, v1.0. HWP 5·HWP 3.0·HWPX·HML·HWT·DOCX·DOC·RTF",
         "quote": "1분 견적서",
         "quote_href": "/ko/ttoryeot/quote/",
         "try": "무료로 평가하기",
@@ -81,7 +81,7 @@ T = {
     "en": {
         "title": "Ttoryeot Document Engine",
         "line": "A server that turns HWP into Markdown, JSON, PDF and PNG. No 한글, no internet connection.",
-        "tag": "Linux Docker, v1.0. Reads HWP 5, HWPX and HML",
+        "tag": "Linux Docker, v1.0. Reads HWP 5, HWP 3.0, HWPX, HML, HWT, DOCX, DOC and RTF",
         "quote": "Get a quote in a minute",
         "quote_href": "/ttoryeot/quote/",
         "try": "Evaluate for free",
